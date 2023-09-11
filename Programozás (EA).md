@@ -14,3 +14,57 @@ https://progalam.elte.hu
 8. Dokumentálás
 9. Használat, karbantartás
 
+### Specifikáció
+Példafeladat: autóból kilóméter táblákkal és stopperrel sebességet mérünk.
+Feladat: Az út, idő ismeretében határozd meg a sebességet
+Példa: 120km; 1 óra -> 120 km/óra
+
+### Adatok köre
+- Megkapni (bemenet):
+	- két (valós) számot - `s` és `t`
+- Visszaadni (kimenet):
+	- egy (valós) számot - `v`
+
+### Megszorítások
+- `s` nemnegatív
+- `t` pozitív
+
+### Helyes-e a feladat?
+- Matyi helyese számolt?
+- Helyesen oldottuk meg?
+
+### Specifikáció fogalma
+- Célja:
+	- feladat formális megoldása
+	- szerződés a megbízó és a fejlesztő között
+- Összetevői:
+	 1. Bemenő adatok
+	 2. Ismeretek a bemenetről
+	 3. Eredmények
+	 4. ...
+- Tulajdonságok: (néha ellentmondanak)
+	- Egyértelmű
+	- Tömör
+	- Érthető
+
+### Specifikáció, mint függvény
+- Bemenet
+- Kimenet
+- Előfeltétel
+- Utófeltétel (kiszámítási szabály)
+
+## Algoritmus
+**"Hogyan?"**
+A megoldás elemi lépésekre bontása
+*Sebesség képlete*
+
+### Összeállítási módok:
+- Szekvencia
+- Elágazás
+- Ciklus
+- Alprogram (Absztrakció)
+
+Algoritmus leíró nyelvek: 
+- pszeudokód (*szöveges programnyelv*)
+- folyamatábra (rajz)
+- struktogram
