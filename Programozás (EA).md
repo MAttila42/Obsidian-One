@@ -121,3 +121,12 @@ Változók cél szerint:
 - Valós típus
 - Logikai típus
 - Karakter típus
+
+### Elágazás
+Feladat: 3 szám lehet-e derékszögű háromszög.
+Megoldás: Ha a^2 + b^2 = c^2. Egyébként nem.
+Specifikáció:
+- Be: a R, b R, c R
+- Ki: lehet L
+- Ef: a>0 és b>0 és c>0
+- Uf: (a\*a+b\*b=c\*c és `lehet`=igaz) igaz vagy hamis
