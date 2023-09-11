@@ -68,3 +68,13 @@ Algoritmus leíró nyelvek:
 - pszeudokód (*szöveges programnyelv*)
 - folyamatábra (rajz)
 - struktogram
+	- táblázatkezelő
+	- structorizer
+	- codeblocks (NSD szerkesztő)
+	- online szerkesztő (speciális nyelv)
+
+## Specifikáció és megvalósítás
+Valós objektumokhoz rendelt valós eredméy.
+- Adatokat be kell juttatni a számítógépbe
+- függvénnyel kiszámoljuk
+- eredményt kijuttatjuk
