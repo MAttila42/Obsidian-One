@@ -92,3 +92,8 @@ Valós objektumokhoz rendelt valós eredméy.
 Kód keret (namespace, class, method)
 Megoldás a Main metódusban (4 fő résszel)
 
+Típusok:
+- specifikciós jelölés
+- algoritmus jelölés
+- Kód (C#) jelölés
+
