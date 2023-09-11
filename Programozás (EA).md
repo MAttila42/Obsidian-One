@@ -116,4 +116,8 @@ Változók cél szerint:
 - strukturálatlan (skalár, elemi)
 - strukturált (összetett)
 
-Egész típus
+**Típusok:**
+- Egész típus
+- Valós típus
+- Logikai típus
+- 
