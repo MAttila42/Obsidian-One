@@ -8,3 +8,5 @@ A szintaktigailag helyes programok jelensége. Például: Milyen típusrendszere
 Maga az interpreter le van fordítva gépi kódra, de az interpreter által értelmezett kódot nem kell, az interpreter értelmezi és végrehajtja az utasításokat.
 
 A C kódot le kell fordítani. Linuxon `gcc` szoftverrel lehet fordítani. Nem platform-specifikus az output.
+
+https://godbolt.org
