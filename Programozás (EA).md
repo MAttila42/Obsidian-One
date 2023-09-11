@@ -1,5 +1,5 @@
 Programozási tételek
-Programozási alapok
+Programozási alapo
 Folyamatos számonkérés
 https://progalam.elte.hu
 
