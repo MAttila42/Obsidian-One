@@ -120,4 +120,4 @@ Változók cél szerint:
 - Egész típus
 - Valós típus
 - Logikai típus
-- 
+- Karakter típus
