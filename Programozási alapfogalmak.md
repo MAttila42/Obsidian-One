@@ -13,6 +13,6 @@ A C kódot le kell fordítani. Linuxon `gcc` szoftverrel lehet fordítani. Nem p
 
 `gcc -E` - include-ok kibontása
 `gcc -S` - Assembly-re fordított kód
-`gcc -c` - *ELF 64-bit LSB relocatable, x86-64, version 1 (SYSV), not stripped* fájl generálása
+`gcc -c` - *ELF 64-bit LSB relocatable, x86-64, version 1 (SYSV), not stripped* fájl generálása. Binary file, de csak annyi van benne, amennyit mi kódoltunk le. Ezt ugyan úgy lehet "lefordítani", mint a szimpla C kódot.
 
 https://godbolt.org (C kód Assembly-re fordítás megtekintése)
