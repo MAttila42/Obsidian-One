@@ -78,3 +78,17 @@ Valós objektumokhoz rendelt valós eredméy.
 - Adatokat be kell juttatni a számítógépbe
 - függvénnyel kiszámoljuk
 - eredményt kijuttatjuk
+
+### Algoritmus
+4 fő részből áll:
+- deklarálás
+- beolvasás
+- számítás
+- kiírás
+
+*A specifikációt nem algoritmizáljuk*
+
+## Kód (C#)
+Kód keret (namespace, class, method)
+Megoldás a Main metódusban (4 fő résszel)
+
