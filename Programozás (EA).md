@@ -135,4 +135,3 @@ Specifikáció:
 
 Implikáció:
 a "ha-akkor" logika kifejezése
-
