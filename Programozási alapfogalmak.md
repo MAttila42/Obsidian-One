@@ -9,4 +9,10 @@ Maga az interpreter le van fordítva gépi kódra, de az interpreter által ért
 
 A C kódot le kell fordítani. Linuxon `gcc` szoftverrel lehet fordítani. Nem platform-specifikus az output.
 
-https://godbolt.org
+`gcc input.c`
+
+`gcc -E` - include-ok kibontása
+`gcc -S` - Assembly-re fordított kód
+`gcc -c` - *ELF 64-bit LSB relocatable, x86-64, version 1 (SYSV), not stripped* fájl generálása
+
+https://godbolt.org (C kód Assembly-re fordítás megtekintése)
