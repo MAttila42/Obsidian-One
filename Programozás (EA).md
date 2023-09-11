@@ -97,3 +97,23 @@ Típusok:
 - algoritmus jelölés
 - Kód (C#) jelölés
 
+## Adatokkal kapcsolatos fogalmak
+**Konstans**
+**Változó**
+**Azonosító**
+**Kezdőérték**
+**Értékadás**
+**Típus**
+
+Változók cél szerint:
+- bemeneti
+- eredmény
+- részeredmény
+- ... (*lesznek még* xd?)
+
+### Típus
+Összetettség szempontjából:
+- strukturálatlan (skalár, elemi)
+- strukturált (összetett)
+
+Egész típus
