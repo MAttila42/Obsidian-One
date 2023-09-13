@@ -1,0 +1,199 @@
+{
+  "main": {
+    "id": "4b287f0f94321515",
+    "type": "split",
+    "children": [
+      {
+        "id": "c0dbc7d324e8b11e",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "5a7133f094138f68",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {}
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "a03f83859b643125",
+    "type": "split",
+    "children": [
+      {
+        "id": "10b45b9bdf3b0a2c",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "96ad37d8ae4716ce",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical"
+              }
+            }
+          },
+          {
+            "id": "fec606a8bc5214bd",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              }
+            }
+          },
+          {
+            "id": "6bf5afbde5f2dfec",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {}
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 262.5110321044922
+  },
+  "right": {
+    "id": "319024687b08eb0f",
+    "type": "split",
+    "children": [
+      {
+        "id": "9d6d38ca69d0b7b2",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "5cbcff4f4a51106e",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              }
+            }
+          },
+          {
+            "id": "9ae2e352b8a3104c",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              }
+            }
+          },
+          {
+            "id": "1d94a353fb46965f",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true
+              }
+            }
+          },
+          {
+            "id": "ed8b2f87dc192d3c",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {}
+            }
+          },
+          {
+            "id": "1f91079270e34256",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency"
+              }
+            }
+          }
+        ],
+        "currentTab": 3
+      }
+    ],
+    "direction": "horizontal",
+    "width": 280.5
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "audio-recorder:Start/stop recording": false,
+      "random-note:Open random note": false,
+      "obsidian-excalidraw-plugin:Create new drawing": false,
+      "table-editor-obsidian:Advanced Tables Toolbar": false,
+      "omnisearch:Omnisearch": false
+    }
+  },
+  "active": "5a7133f094138f68",
+  "lastOpenFiles": [
+    "Obsidian Vitorla/Jog/1.md",
+    "Obsidian One/Számítógépes rendszerek (EA).md",
+    "Obsidian One/Programozási alapfogalmak.md",
+    "Obsidian One/Programozás (EA).md",
+    "Obsidian One/Matematika.md",
+    "Obsidian One/Jog.md",
+    "Obsidian One/Imperatív programozás (EA).md",
+    "Obsidian Vitorla/Tutorials/Obsidian.md",
+    "Obsidian Vitorla/Jog",
+    "Obsidian Vitorla/Pasted images/Pasted image 20230910202915.png",
+    "Obsidian Vitorla/Pasted images/Pasted image 20230910202725.png",
+    "Obsidian Vitorla/Pasted images/Pasted image 20230910202931.png",
+    "Obsidian Vitorla/Pasted images/Pasted image 20230910202425.png",
+    "Obsidian Vitorla/Pasted images/Pasted image 20230910202428.png",
+    "Obsidian Vitorla/Pasted images/Pasted image 20230910203843.png",
+    "Obsidian Vitorla/Pasted images/Pasted image 20230910203816.png",
+    "Obsidian Vitorla/Pasted images",
+    "Obsidian Vitorla/Pasted images/Pasted image 20230910202944.png",
+    "Obsidian Vitorla/Pasted images/Pasted image 20230910203001.png",
+    "Obsidian Vitorla/Ati mappa",
+    "Obsidian Vitorla/Tutorials/Untitled.md",
+    "Excalidraw/Template.excalidraw.md",
+    "Untitled.md",
+    "Obsidian Vitorla/Tutorials",
+    "Obsidian Vitorla",
+    "Obisidian Vitorla",
+    "Obsidian One/test.md",
+    "Obsidian One/Test.md",
+    "Obsidian One",
+    "Excalidraw",
+    "Excalidraw/Drawing 2023-07-28 18.08.37.excalidraw.md",
+    "Excalidraw/Drawing 2023-07-28 18.04.31.excalidraw.md",
+    "Excalidraw/Drawing 2023-07-28 17.57.10.excalidraw.md",
+    "Excalidraw/Drawing 2023-07-28 18.03.58.excalidraw.md",
+    "Excalidraw/Drawing 2023-07-28 18.02.06.excalidraw.md",
+    "Excalidraw/Drawing 2023-07-28 18.01.46.excalidraw.md",
+    "Excalidraw/Drawing 2023-07-28 17.59.28.excalidraw.md",
+    "Excalidraw/Drawing 2023-07-28 17.58.42.excalidraw.md",
+    "Obsidian One/Test.md",
+    "2023-07-27.md"
+  ]
+}
