@@ -18,3 +18,11 @@ https://szamrend.inf.elte.hu
 	- parancsok, hálózati lehetőségek, alapvető alkalmazások
 - programozni
 - unix shell script, powershell
+
+## Irodalomjegyzék
+- Támop: http://tankonyvtar.hu
+- Brian W. Kernighanm Rob Pike: A Unix operációs rendszer
+- Unix manual (`man`)
+- https://linux.com/learn
+- http://microsoftvirtualacademy.com
+- http://powershell.com
