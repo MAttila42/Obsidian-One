@@ -8,3 +8,12 @@ https://election.inf.elte.hu
 - script programozás:
 	- Unix (Linux) shell script
 	- Windows Powershell
+
+## Tantárgy tartalma
+- információ robbanás
+- architektúrák
+- oprendszerek
+- linux, windows
+	- parancsok, hálózati lehetőségek, alapvető alkalmazások
+- programozni
+- unix shell script, powershell
