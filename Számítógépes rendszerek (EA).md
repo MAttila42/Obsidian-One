@@ -1,4 +1,5 @@
 https://election.inf.elte.hu
+https://szamrend.inf.elte.hu
 
 ## Tantárgy célja
 - számítógépek szerepének, feladatainak megismerése
