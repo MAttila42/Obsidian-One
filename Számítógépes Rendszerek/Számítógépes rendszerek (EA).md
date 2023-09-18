@@ -9,7 +9,7 @@ https://szamrend.inf.elte.hu
 - Unix, Windows rendszerek alapvető parancsai
 - script programozás:
 	- Unix (Linux) shell script
-	- Windows Powershell
+	- Windows PowerShell
 
 ## Tantárgy tartalma
 - információ robbanás
