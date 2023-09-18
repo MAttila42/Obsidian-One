@@ -1,5 +1,6 @@
 https://election.inf.elte.hu
 https://szamrend.inf.elte.hu
+\+ Canvas
 
 ## Tantárgy célja
 - számítógépek szerepének, feladatainak megismerése
