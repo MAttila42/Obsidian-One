@@ -17,6 +17,6 @@ positive x = f x 1
   where
     f :: (Num a, Ord a) => [a] -> a -> a
     f (x:xs) m
-      | xs == [] = if x > 0 then m * x else m
+      | xs == []  = if x > 0 then m * x else m
       | x > 0     = f xs (m * x)
       | otherwise = f xs m
