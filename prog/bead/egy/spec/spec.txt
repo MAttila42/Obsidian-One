@@ -1,0 +1,42 @@
+Séma: Megszámlálás
+---
+Be: e eleme Z, u eleme Z
+Ki: db eleme N
+Ef: -
+Uf: s = DARAB(i=e..u, T(i))
+
+
+Algoritmus
+---
+db := 0
+FOR: i = e..u
+  IF: T(i)
+    db := db+1
+  ENDIF
+ENDFOR
+
+===
+
+Feladatspecifikáció
+---
+Be: bastyaDb eleme N, orDb eleme N, p eleme L[0..bastyadb]
+Ki: db eleme N
+Ef: bastyaDb <= 100, orDb <= bastyaDb
+Uf: db = DARAB(i=1..bastyaDb, p[i] és ((i=1) vagy (i=2 és !p[1]) vagy (nem p[i-2] és nem p[i-1])))
+
+
+Visszavezetés
+---
+e..u	~	1..bastyaDb
+T(i)	~	p[i] és ((i=1) vagy (i=2 és !p[1]) vagy (nem p[i-2] és nem p[i-1]))
+
+
+Algoritmus
+---
+db := 0­
+FOR: i = 1..bastyaDb
+  feltetel := p[i] és ((i=1) vagy (i=2 és !p[1]) vagy (nem p[i-2] és nem p[i-1]))
+  IF: feltetel
+    db := db+1
+  ENDIF
+ENDFOR
