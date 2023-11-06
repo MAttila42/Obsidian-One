@@ -14,4 +14,14 @@ headTail (x : xs) = (x, xs)
 howMany :: Char -> String -> Int
 howMany c s = f c s 0
   where
+    f c [] n = 0
     f c (x : xs) n
+      | c == x = n + 1 + f c xs n
+      | otherwise = n + f c xs n
+
+letterize :: String -> [String]
+letterize str = f str []
+  where
+    f :: String -> [String] -> [String]
+    f [x] l = [x] : l
+    f (x : xs) l = [x] : f xs l
