@@ -25,3 +25,20 @@ letterize str = f str []
     f :: String -> [String] -> [String]
     f [x] l = [x] : l
     f (x : xs) l = [x] : f xs l
+
+swapElems :: [[a]] -> [[a]]
+swapElems [[]] = [[]]
+swapElems ([] : xss) = [] : swapElems xss
+swapElems ([x] : xss) = [x] : swapElems xss
+swapElems ((x : y : xs) : xss) = (y : x : xs) : swapElems xss
+
+insertAt :: Int -> a -> [a] -> [a]
+insertAt i x xs = take i xs ++ x : drop i xs
+
+fromTo :: Int -> Int -> [a] -> [a]
+fromTo n m l = drop n (take m l)
+
+runs :: Int -> [a] -> [[a]]
+runs n _ | n < 1 = []
+runs _ [] = []
+runs n l = take n l : runs n (drop n l)
