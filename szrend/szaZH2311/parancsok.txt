@@ -1,0 +1,6 @@
+X5TGH1
+x5tgh1
+19
+
+ls /tmp -l | cut -c50- | grep "[^ ]" | head -n `date +%S`
+cat 0`date +%u`-*/orak | head -n 1
