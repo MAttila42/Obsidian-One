@@ -1,3 +1,13 @@
-[*.dat]
+root = true
+
+[*]
 indent_style = tab
+indent_size = 4
+insert_final_newline = true
+
+[*.hs]
+indent_style = space
+indent_size = 2
+
+[*.dat]
 indent_size = 8
