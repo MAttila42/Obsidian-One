@@ -1,5 +1,7 @@
 module Gyak1 where
 
+import Data.Char
+
 condAddToList :: (a, Bool) -> [a] -> [a]
 condAddToList (x, b) l
   | b = x : l
@@ -42,3 +44,21 @@ runs :: Int -> [a] -> [[a]]
 runs n _ | n < 1 = []
 runs _ [] = []
 runs n l = take n l : runs n (drop n l)
+
+cipher :: String -> String
+cipher [] = []
+cipher (x : []) = []
+cipher (x : y : []) = []
+cipher (x : str@(y : z : t))
+  | isLetter(x) && isLetter(y) && isDigit(z) = [x, y, z]
+  | otherwise = cipher str
+
+merge :: [a] -> [a] -> [a]
+merge x [] = x
+merge [] y = y
+merge (x : xs) (y : ys) = [x, y] ++ merge xs ys
+
+middle :: [a] -> [a]
+middle [] = []
+middle [x] = []
+middle (x : xs) = middle xs
