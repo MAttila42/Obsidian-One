@@ -29,6 +29,7 @@ letterize str = f str []
     f (x : xs) l = [x] : f xs l
 
 swapElems :: [[a]] -> [[a]]
+swapElems [] = []
 swapElems [[]] = [[]]
 swapElems ([] : xss) = [] : swapElems xss
 swapElems ([x] : xss) = [x] : swapElems xss
