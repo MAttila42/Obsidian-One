@@ -61,4 +61,9 @@ merge (x : xs) (y : ys) = [x, y] ++ merge xs ys
 middle :: [a] -> [a]
 middle [] = []
 middle [x] = []
-middle (x : xs) = middle xs
+middle (x : xs) = f xs
+  where
+    f :: [a] -> [a]
+    f [] = []
+    f [x] = []
+    f (x : xs) = x : f xs
