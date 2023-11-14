@@ -10,5 +10,4 @@ indent_style = space
 indent_size = 2
 
 [*.dat]
-indent_style = tab
 indent_size = 8
