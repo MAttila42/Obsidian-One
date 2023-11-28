@@ -1,0 +1,74 @@
+Séma 1: Kiválogatás
+---
+Be: e eleme Z, u eleme Z
+Ki: db eleme N, y eleme H[1..db]
+Ef: -
+Uf: (db, y) = KIVÁLOGAT(i = e..u, T(i), f(i))
+
+Séma 2: Eldöntés
+---
+Be: e eleme Z, u eleme Z
+Ki: van eleme L
+Ef: -
+Uf: van = VAN(i = e..u, T(i))
+
+
+Kiválogatás algoritmus
+---
+db := 0
+FOR: i = e..u
+  IF: T(i)
+    db := db + 1
+    y[db] := f(i)
+  ENDIF:
+ENDFOR:
+
+Eldöntés algoritmus
+---
+i := e
+FOR: i <= u és nem T(i)
+  i := i + 1
+ENDFOR:
+van := i <= u
+
+===
+
+Feladatspecifikáció
+---
+Be: n eleme Z, versenyek eleme N[1..n, 0..5]
+Ki: db eleme N, y eleme H[1..db]
+Fv: nyert: N -> L
+    nyert(ind) := VAN(i = 1..5, versenyek[ind, i] = 1)
+Ef: 2 <= n <= 100
+Uf: (db, y) = KIVÁLOGAT(i = 1..n, nyert(i), i)
+
+
+Visszavezetés (Kiválogatás)
+---
+e..u	~	1..n
+T(i)	~	nyert(i)
+f(i)	~	i
+
+Visszavezetés (Eldöntés)
+---
+e..u	~	1..5
+T(i)	~	versenyek[ind, i] = 1
+
+
+Algoritmus (Kiválogatás)
+---
+db := 0
+FOR: i = 1..n
+  IF: nyert(i)
+    db := db + 1
+    y[db] := i
+  ENDIF:
+ENDFOR:
+
+Algoritmus (Eldöntés)
+---
+i := 1
+FOR: i <= 5 és nem (versenyek[ind, i] = 1)
+  i := i + 1
+ENDFOR:
+van := i <= 5
