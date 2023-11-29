@@ -14,10 +14,19 @@ type Spell = (Integer -> Integer)
 type Amount = Integer
 
 data State a = Alive a | Dead
---  deriving (Show)
 
 instance Show a => Show (State a) where
 --  show (Alive a)
 --    | a is String = a
   show (Alive a) = show a
   show Dead = "Dead"
+
+data Entity = Golem Health | HaskellElemental Health
+  deriving (Show)
+
+data Mage = Master
+  { name :: String,
+    health :: Integer,
+    spell :: Integer -> Integer
+  }
+  deriving (Show)
