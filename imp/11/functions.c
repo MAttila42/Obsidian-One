@@ -44,3 +44,11 @@ char *reversed(const char *s)
 
 	return mem;
 }
+
+void increase(int *pn, char ***pt)
+{
+	*pn *= 2;
+	*pt = (char **)realloc(*pt, (*pn) * sizeof(char *));
+	if (!*pt)
+		exit(1);
+}

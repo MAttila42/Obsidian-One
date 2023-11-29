@@ -19,16 +19,7 @@ int main()
 		endStringAtNewLine(buffer);
 
 		if (counter == n)
-		{
-			n *= 2;
-			t = (char **)realloc(t, n * sizeof(char *));
-
-			if (!t)
-			{
-				fprintf(stderr, "Not enough memory\n");
-				return 1;
-			}
-		}
+			increase(&n, &t);
 
 		int len = strlen(buffer);
 		t[counter] = (char *)malloc((len + 1) * sizeof(char));
