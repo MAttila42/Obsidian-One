@@ -52,8 +52,7 @@ instance Show Mage where
 
 instance Eq Mage where
   (==) :: Mage -> Mage -> Bool
-  -- Master n1 h1 _ == Master n2 h2 _ = n1 == n2 && h1 == h2
-  Master n1 _ _ == Master n2 _ _ = n1 == n2
+  Master n1 h1 _ == Master n2 h2 _ = n1 == n2 && h1 == h2
 
 papi :: Mage
 papi =
@@ -82,14 +81,12 @@ instance Show Unit where
   show :: Unit -> String
   show (M (Alive m)) = show m
   show (E (Alive e)) = show e
-  show (M Dead) = "Dead"
-  show (E Dead) = "Dead"
+  show _ = "Dead"
 
 isAlive :: Unit -> Bool
 isAlive (M (Alive _)) = True
 isAlive (E (Alive _)) = True
-isAlive (M Dead) = False
-isAlive (E Dead) = False
+isAlive _ = False
 
 formationFix :: Army -> Army
 formationFix [] = []
