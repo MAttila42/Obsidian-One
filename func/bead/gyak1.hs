@@ -48,10 +48,10 @@ runs n l = take n l : runs n (drop n l)
 
 cipher :: String -> String
 cipher [] = []
-cipher (x : []) = []
-cipher (x : y : []) = []
+cipher [x] = []
+cipher [x, y] = []
 cipher (x : str@(y : z : t))
-  | isLetter(x) && isLetter(y) && isDigit(z) = [x, y, z]
+  | isLetter x && isLetter y && isDigit z = [x, y, z]
   | otherwise = cipher str
 
 merge :: [a] -> [a] -> [a]

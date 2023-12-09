@@ -1,79 +1,136 @@
-param($kapszolo)
-
 $processes = "./aktualis.dat"
 $startup = "./indulo.dat"
 
 Write-Host $null >> $processes
 Write-Host $null >> $startup
 
-switch ($kapcsolo) {
-	"-startup" {  }
+function FolyamatStart {
+	param ($name)
+
+	if ($name -eq "") {
+		exit 1
+	}
+
+	if (!(Test-Path $processes) -or (Get-Content $processes).Count -eq 0) {
+		$id = 1
+	}
+	else {
+		$id = [Int]((Get-Content $processes | Select-Object -Last 1).Split("`t")[0]) + 1
+	}
+
+	$process = "$id`tS`t$name"
+	Add-Content $processes $process
 }
 
-case $1 in
+function FolyamatStop {
+	param ($id, $c)
+	
+	if ($id -eq "") {
+		exit 1
+	}
 
-"-startup")
-    for process in $(cat $startup); do
-        sh $0 -start $process
-    done
-    ;;
+	$match = Get-Content $processes | Where-Object { $_.Split("`t")[0] -eq $id }
 
-"-start")
-    if [ $# -eq 1 ]; then
-        exit 1
-    fi
+	if ($null -eq $match) {
+		exit 1
+	}
 
-    if [ ! -f $processes -o $(cat $processes | wc -l) -eq 0 ]; then
-        pid=1
-    else
-        pid=$(expr $(cat $processes | cut -f1 | tail -n 1) + 1)
-    fi
+	$line = (Get-Content $processes).IndexOf($match) + 1
+	$name = $match.Split("`t")[2]
 
-    echo "$pid\tS\t$2" >>$processes
-    ;;
+	$head = Get-Content $processes | Select-Object -First ($line - 1)
+	$tail = Get-Content $processes | Select-Object -Last ((Get-Content $processes).Count - $line)
 
-"-stop")
-    if [ $# -eq 1 ]; then
-        exit 1
-    fi
+	Set-Content $processes $head
 
-    pid=$2
-    match=$(cat $processes | grep -n -w "^$pid")
+	switch ($c) {
+		"kill" {
+			$process = ""
+		}
+		default {
+			$process = "$id`tT`t$name"
+		}
+	}
 
-    if [ "$match" = "" ]; then
-        exit 1
-    fi
+	Set-Content $processes $head
+	if ($process -ne "") {
+		Add-Content $processes $process
+	}
+	Add-Content $processes $tail
+}
 
-    line=$(echo $match | cut -f1 -d:)
-    name=$(echo "$match" | cut -f3)
+switch ($args[0]) {
+	"-startup" {
+		Write-Host $null > $processes
+		foreach ($process in Get-Content $startup) {
+			FolyamatStart $process
+		}
+	}
 
-    head=$(cat $processes | head -n $(expr $line - 1))
-    tail=$(cat $processes | tail -n $(expr $(cat $processes | wc -l) - $line))
+	"-start" {
+		# if ($args.Count -eq 1) {
+		# 	exit 1
+		# }
 
-    echo $head >$processes
+		# # $id = 0
+		# if (!(Test-Path $processes) -or (Get-Content $processes).Count -eq 0) {
+		# 	$id = 1
+		# }
+		# else {
+		# 	$id = (Get-Content $processes | Select-Object -Last 1).Split("`t")[0] + 1
+		# }
 
-    case $3 in
-    "")
-        process="$(echo "$pid\tT\t$name")\n"
-        ;;
-    "kill")
-        process=""
-        ;;
-    esac
+		# $process = "$id`tS`t$args[1]"
+		# Add-Content $processes $process
 
-    echo "$head\n$process$tail" >$processes
-    ;;
+		FolyamatStart $args[1]
+	}
 
-"-kill")
-    if [ $# -eq 1 ]; then
-        exit 1
-    fi
+	"-stop" {
+		# if ($args.Count -eq 1) {
+		# 	exit 1
+		# }
 
-    sh $0 -stop $2 kill
-    ;;
+		# $id = $args[1]
+		# $match = Get-Content $processes | Where-Object { $_.Split("`t")[0] -eq $id }
 
-"-lista")
-    cat $processes
-    ;;
+		# if ($null -eq $match) {
+		# 	exit 1
+		# }
 
-esac
+		# $line = (Get-Content $processes).IndexOf($match) + 1
+		# $name = $match.Split("`t")[2]
+
+		# $head = Get-Content $processes | Select-Object -First ($line - 1)
+		# $tail = Get-Content $processes | Select-Object -Last ($processes.Count - $line)
+
+		# Set-Content $processes $head
+
+		# switch ($args[1]) {
+		# 	"kill" {
+		# 		$process = ""
+		# 	}
+		# 	default {
+		# 		$process = "$id`tT`t$name"
+		# 	}
+		# }
+
+		# Set-Content $processes $head
+		# Add-Content $processes $process
+		# Add-Content $processes $tail
+
+		FolyamatStop $args[1] $args[0]
+	}
+
+	"-kill" {
+		if ($args.Count -eq 1) {
+			exit 1
+		}
+
+		FolyamatStop $args[1] "kill"
+	}
+
+	"-lista" {
+		Get-Content $processes
+	}
+}
