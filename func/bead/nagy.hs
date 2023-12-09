@@ -86,7 +86,8 @@ isAlive _ = False
 
 formationFix :: Army -> Army
 formationFix [] = []
-formationFix a = filter isAlive a ++ reverse (filter (not . isAlive) a)
+formationFix a = filter isAlive a ++ reverse a
+-- formationFix a = filter isAlive a ++ reverse (filter (not . isAlive) a)
 
 over :: Army -> Bool
 over a = not (any isAlive a)
