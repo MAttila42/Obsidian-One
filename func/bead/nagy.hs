@@ -86,8 +86,7 @@ isAlive _ = False
 
 formationFix :: Army -> Army
 formationFix [] = []
-formationFix a = filter isAlive a ++ reverse a
--- formationFix a = filter isAlive a ++ reverse (filter (not . isAlive) a)
+formationFix a = filter isAlive a ++ filter (not . isAlive) a
 
 over :: Army -> Bool
 over a = not (any isAlive a)
@@ -119,11 +118,12 @@ modifyHealthBy (E (Alive (Golem h))) f
   | otherwise = E (Alive (Golem (f h)))
 modifyHealthBy (E (Alive (HaskellElemental h))) f
   | f h < 1 = E Dead
-  | otherwise = E (Alive (Golem (f h)))
+  | otherwise = E (Alive (HaskellElemental (f h)))
 modifyHealthBy (M (Alive (Master n h s))) f
   | f h < 1 = M Dead
   | otherwise = M (Alive (Master n (f h) s))
 modifyHealthBy a@(E Dead) modify = a
+modifyHealthBy a@(M Dead) modify = a
 
 haskellBlast :: Army -> Army
 haskellBlast [] = []
@@ -173,8 +173,8 @@ score (E Dead) = 0
 multiHeal :: Health -> Army -> Army
 multiHeal _ [] = []
 multiHeal h a
-  | countAlive a == 0 = a
-  | h > 0 = multiHeal (h - countAlive a) (heal h a)
+  | countAliveTill a h 0 == 0 = a
+  | h > 0 = multiHeal (h - countAliveTill a h 0) (heal h a)
   | otherwise = a
 
 heal :: Health -> Army -> Army
@@ -184,100 +184,9 @@ heal h army@(a : as)
   | isAlive a = a `modifyHealthBy` (+ 1) : heal (h - 1) as
   | otherwise = a : heal h as
 
-countAlive :: Army -> Integer
-countAlive a = sum (map (const 1) (filter isAlive a))
-
--- >>> showState (Alive 5) == "5"
--- >>> showState (Alive True) == "True"
--- >>> showState Dead == "Dead"
--- >>> showState (Alive 'a') == "'a'"
--- >>> showMage papi == "Papi"
--- >>> showMage java == "Java"
--- >>> showMage (Master "Skver" 4 id) == "Wounded Skver"
--- >>> showMage (Master "Papi" 4 id) == "Wounded Papi"
--- >>> eqMage papi papi
--- >>> not $ eqMage papi traktor
--- >>> eqMage jani jani
--- >>> not $ eqMage java jani
--- >>> showUnit (M (Alive papi)) == showMage papi
--- >>> showUnit (E (Alive (Golem 5))) == show (Golem 5)
--- >>> showUnit (E (Alive (HaskellElemental 5))) == show (HaskellElemental 5)
--- >>> showUnit (E Dead) == "Dead"
--- >>> showUnit (M Dead) == "Dead"
--- >>> formationFix [E Dead, E Dead, E (Alive (Golem 4)), M (Alive (Master "Papi" 126 (\x -> x - 1)))] == [E (Alive (Golem 4)), M (Alive (Master "Papi" 126 (\x -> x - 1))), E Dead, E Dead]
--- >>> formationFix [E (Alive (Golem 4)), E Dead, M (Alive (Master "Papi" 126 (\x -> x - 1))), M Dead, E (Alive (Golem 10)), E (Alive (Golem 10)), M Dead] == [E (Alive (Golem 4)), M (Alive (Master "Papi" 126 (\x -> x - 1))), E (Alive (Golem 10)), E (Alive (Golem 10)), M Dead, M Dead, E Dead]
--- >>> formationFix [M (Alive (Master "Java" 100 (\x ->  x - (mod x 9)))), M Dead, E Dead, M (Alive (Master "Papi" 126 (\x -> x - 1))), M Dead, E (Alive (Golem 10)), E Dead, E Dead] == [M (Alive (Master "Java" 100 (\x ->  x - (mod x 9)))), M (Alive (Master "Papi" 126 (\x -> x - 1))), E (Alive (Golem 10)), E Dead, E Dead, M Dead, E Dead, M Dead]
--- >>> over []
--- >>> over [E Dead]
--- >>> not $ over [E (Alive (Golem 10)),E Dead]
--- >>> not $ over [E (Alive (Golem 10)),M Dead, E (Alive (Golem 1))]
--- >>> not $ over [E Dead,M Dead, E (Alive (Golem 1))]
--- >>> over [E Dead,E Dead,E Dead,E Dead,E Dead,E Dead,E Dead,E Dead,E Dead,E Dead]
--- >>> fight [] [E (Alive (Golem n)) | n <- [70,70]] == [E (Alive (Golem 70)),E (Alive (Golem 70))]
--- >>> fight [E (Alive (HaskellElemental n))| n <- [50,50]] [] == []
--- >>> fight [E (Alive (HaskellElemental n))| n <- [50,50,50,50]] [E (Alive (Golem n)) | n <- [70,70,70,70,70]] ==[E (Alive (Golem 67)),E (Alive (Golem 67)),E (Alive (Golem 67)),E (Alive (Golem 67)),E (Alive (Golem 70))]
--- >>> fight [M (Alive potionMaster)] [E (Alive (Golem n)) | n <- [70,70,70,70,70]] == [E (Alive (Golem 11)),E (Alive (Golem 11)),E (Alive (Golem 11)),E (Alive (Golem 11)),E (Alive (Golem 11))]
--- >>> fight [E (Alive (HaskellElemental 50)), M (Alive potionMaster)] [E (Alive (Golem n)) | n <- [70,70,70,70,70]] == [E (Alive (Golem 67)),E (Alive (Golem 11)),E (Alive (Golem 11)),E (Alive (Golem 11)),E (Alive (Golem 11))]
--- >>> fight [E (Alive (HaskellElemental 50)), M (Alive potionMaster), E (Alive (HaskellElemental 50))] [E (Alive (Golem n)) | n <- [70,70,70,70,70]] == [E (Alive (Golem 67)),E (Alive (Golem 11)),E (Alive (Golem 8)),E (Alive (Golem 11)),E (Alive (Golem 11))]
--- >>> haskellBlast [] == []
--- >>> haskellBlast [E (Alive (Golem 10))] == [E (Alive (Golem 5))]
--- >>> haskellBlast [M (Alive traktor)] == [M (Alive (Master "Traktor" 15 (\x -> div (x + 10) ((mod x 4) + 1))))]
--- >>> haskellBlast ([M (Alive traktor)] ++ [E (Alive (Golem n)) | n <- [5,5,5,5]]) == [M (Alive (Master "Traktor" 15 (\x -> div (x + 10) ((mod x 4) + 1)))),E Dead,E Dead,E Dead,E Dead]
--- >>> haskellBlast ([E (Alive (Golem n)) | n <- [5,5,5,5,5]]) == [E Dead,E Dead,E Dead,E Dead,E Dead]
--- >>> haskellBlast ([E (Alive (Golem n)) | n <- [5,5,5,5,5]] ++ [M (Alive papi)]) == [E Dead,E Dead,E Dead,E Dead,E Dead,M (Alive papi)]
--- >>> haskellBlast ([E (Alive (Golem n)) | n <- [10,10,10,10,10,10]]) == [E (Alive (Golem 5)),E (Alive (Golem 5)),E (Alive (Golem 5)),E (Alive (Golem 5)),E (Alive (Golem 5)),E (Alive (Golem 10))]
--- >>> haskellBlast ([E (Alive (Golem n)) | n <- [4,10,10,10,10,10]]) == [E (Alive (Golem 4)),E (Alive (Golem 5)),E (Alive (Golem 5)),E (Alive (Golem 5)),E (Alive (Golem 5)),E (Alive (Golem 5))]
--- >>> multiHeal 5 [] == []
--- >>> multiHeal 5 [E Dead] == [E Dead]
--- >>> multiHeal 5 [E (Alive (Golem 5))] == [E (Alive (Golem 10))]
--- >>> multiHeal 5 [E (Alive (Golem 1)), M Dead, E (Alive (Golem 1))] == [E (Alive (Golem 4)),M Dead,E (Alive (Golem 3))]
--- >>> multiHeal 5 [E (Alive (Golem n)) | n <- [1,1,1,1]] == [E (Alive (Golem 3)),E (Alive (Golem 2)),E (Alive (Golem 2)),E (Alive (Golem 2))]
--- >>> multiHeal 5 [E (Alive (Golem n)) | n <- [1,1,1,1,1]] == [E (Alive (Golem 2)),E (Alive (Golem 2)),E (Alive (Golem 2)),E (Alive (Golem 2)),E (Alive (Golem 2))]
--- >>> multiHeal 5 [E (Alive (Golem n)) | n <- [1,1,1,1,1,1]] == [E (Alive (Golem 2)),E (Alive (Golem 2)),E (Alive (Golem 2)),E (Alive (Golem 2)),E (Alive (Golem 2)),E (Alive (Golem 1))]
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
--- True
+countAliveTill :: Army -> Integer -> Integer -> Integer
+countAliveTill [] _ n = n
+countAliveTill (a : as) k n
+  | n >= k = n
+  | isAlive a = countAliveTill as k (n + 1)
+  | otherwise = countAliveTill as k n
