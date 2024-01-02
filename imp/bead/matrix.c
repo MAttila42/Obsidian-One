@@ -10,8 +10,6 @@
 
 void showGuide(void)
 {
-	printf("User Guide\n\n");
-
 	printf("This program generates a spiral matrix.\n");
 	printf("You can generate a matrix, save it to a file, load a matrix from a file, and print the matrix.\n\n");
 	printf("There are 5 options available:\n\n");
@@ -38,8 +36,6 @@ void showGuide(void)
 
 void generateMatrix(int **m, int *s, char *d, bool *cw)
 {
-	printf("Generate a matrix\n\n");
-
 	printf("Enter the size of the matrix: ");
 	int size = getNumber();
 
@@ -81,9 +77,6 @@ void generateMatrix(int **m, int *s, char *d, bool *cw)
 	for (int i = 0; i < size * size; i++)
 		matrix[i] = 0;
 
-	// access [x][y] element:
-	// matrix[x * size + y]
-
 	printf("\nTemp matrix generated\n");
 
 	*m = matrix;
@@ -94,8 +87,6 @@ void generateMatrix(int **m, int *s, char *d, bool *cw)
 
 void saveMatrix(int *matrix, int size, char direction, bool clockwise)
 {
-	printf("Save a matrix\n\n");
-
 	if (!matrix)
 	{
 		printf("No matrix loaded/generated!\n");
@@ -115,12 +106,12 @@ void saveMatrix(int *matrix, int size, char direction, bool clockwise)
 	printMatrix(matrix, size, file);
 
 	fclose(file);
+
+	printf("Matrix saved\n");
 }
 
 void loadMatrix(int **m, int *s, char *d, bool *cw)
 {
-	printf("Load a matrix\n\n");
-
 	char filename[BUFFERSIZE];
 	printf("Enter the filename: ");
 	fgets(filename, BUFFERSIZE, stdin);

@@ -27,7 +27,7 @@ int getNumber(void)
 void waitForEnter(void)
 {
 	printf("\033[7m");
-	printf("\nPress [ENTER]\n");
+	printf("\n Press [ENTER]");
 	printf("\033[0m");
 
 	getchar();
