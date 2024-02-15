@@ -1,0 +1,9 @@
+{
+	"dotnet.defaultSolution": "disable",
+	"files.associations": {
+		"functions.h": "c",
+		"stdlib.h": "c",
+		"stdbool.h": "c",
+		"stdio.h": "c"
+	}
+}
