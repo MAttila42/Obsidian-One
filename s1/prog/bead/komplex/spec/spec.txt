@@ -1,0 +1,140 @@
+Keresünk egy olyan napot, ahol a legkisebb hőmérséklet nagyobb volt, mint valamelyik nap legnagyobb hőmérséklete.
+
+KERES -> i
+ |
+ |> ELDÖNT -> j
+ |   |
+ |   |> MIN(i) > MAX(j)
+ |
+ |> i
+
+Keres, Minimum, Eldönt, Maximum
+
+Séma 1: Keresés
+---
+Be: e eleme Z, u eleme Z
+Ki: van eleme L, ind eleme Z
+Ef: -
+Uf: (van, ind) = KERES(i = e..u, T(i))
+---
+ind := e
+FOR: ind <= u és nem T(ind)
+  ind := ind + 1
+ENDFOR:
+van := ind <= u
+
+Séma 2: Minimumkiválasztás
+---
+Be: e eleme Z, u eleme Z
+Ki: minind eleme Z, minért eleme H
+Ef: e <= u
+Uf: (minind, minért) = MIN(i = e..u, f(i))
+---
+minért := f(e)
+minind := e
+FOR: i := e+1..u
+  IF: f(i) < minért
+    minért := f(i)
+    minind := i
+  ENDIF:
+ENDFOR:
+
+Séma 3: Eldöntés
+---
+Be: e eleme Z, u eleme Z
+Ki: van eleme L
+Ef: -
+Uf: van = VAN(i = e..u, T(i))
+---
+i := e
+FOR: i <= u és nem T(i)
+  i := i + 1
+ENDFOR:
+van := i <= u
+
+Séma 4: Maximumkiválasztás
+---
+Be: e eleme Z, u eleme Z
+Ki: maxind eleme Z, maxért eleme H
+Ef: e <= u
+Uf: (maxind, maxért) = MAX(i = e..u, f(i))
+---
+maxért := f(e)
+maxind := e
+FOR: i := e+1..u
+  IF: f(i) > maxért
+    maxért := f(i)
+    maxind := i
+  ENDIF:
+ENDFOR:
+
+===
+
+Feladatspecifikáció
+---
+Be: n eleme Z, m eleme Z, hőmérsékletek eleme N[1..n, 1..m]
+Ki: ind eleme Z
+Fv: nagyonMeleg: Z -> L
+    nagyonMeleg(ind) := VAN(i = 1..n, leghidegebb(ind) > legmelegebb(i))
+    leghidegebb: Z -> Z
+    leghidegebb(ind) := MIN(i = 1..m, hőmérsékletek[ind, i])
+    legmelegebb: Z -> Z
+    legmelegebb(ind) := MAX(i = 1..m, hőmérsékletek[ind, i])
+Ef: n >= 1
+Uf: (van, ind) = KERES(i = 1..n, nagyonMeleg(i))
+
+Visszavezetés (Keresés)
+---
+e..u	~	1..n
+T(i)	~	nagyonMeleg(i)
+
+Visszavezetés (Minimumkiválasztás)
+---
+e..u	~	1..m
+f(i)	~	hőmérsékletek[ind, i]
+
+Visszavezetés (Eldöntés)
+---
+e..u	~	1..n
+T(i)	~	leghidegebb(ind) > legmelegebb(i)
+
+Visszavezetés (Maximumkiválasztás)
+---
+e..u	~	1..m
+f(i)	~	hőmérsékletek[ind, i]
+
+===
+
+Algoritmus (Keresés)
+---
+ind := 1
+FOR: ind <= n és nem nagyonMeleg(ind)
+  ind := ind + 1
+ENDFOR:
+van := ind <= n
+
+Algoritmus (Minimumkiválasztás): leghidegebb()
+---
+minért := hőmérsékletek[ind, 1]
+FOR: i := 2..m
+  IF: hőmérsékletek[ind, i] < minért
+    minért := hőmérsékletek[ind, i]
+  ENDIF:
+ENDFOR:
+
+Algoritmus (Eldöntés): nagyonMeleg()
+---
+i := 1
+FOR: i <= n és nem (leghidegebb(ind) > legmelegebb(i))
+  i := i + 1
+ENDFOR:
+van := i <= n
+
+Algoritmus (Maximumkiválasztás): legmelegebb()
+---
+maxért := hőmérsékletek[ind, 1]
+FOR: i := 2..m
+  IF: hőmérsékletek[ind, i] > maxért
+    maxért := hőmérsékletek[ind, i]
+  ENDIF:
+ENDFOR:
