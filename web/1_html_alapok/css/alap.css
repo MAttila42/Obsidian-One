@@ -1,97 +1,95 @@
 /* egyedi bet�t�pus */ 
  @import url('https://fonts.googleapis.com/css?family=Yanone+Kaffeesatz');
+ @import url('https://fonts.googleapis.com/css?family=Dekko');
 
  
 /* kit�ltend� defin�ci�k */
 
 /*============== sz�veg igaz�t�sok ============= */
 h1, footer p, figcaption, figure, video {
-    /* sz�veg k�z�pre igaz�t�sa */
+	text-align: center;
 }
 
 p {
-   /* sz�veg sorkiz�rt igaz�t�sa */
- }
+	text-align: justify;
+}
 
 figure pre, nav#fomenu {
- 	  /* sz�veg balra igaz�t�sa */
+	text-align: left;
 }
 	
 /* ============= bet�t�pusok ============= */
 body { 
- 		 /* legyen Aria, Verdana, sans-serif */
+	font-family: 'Aria', 'Verdana', 'sans-serif';
 }   
 
 figcaption  {
-		 /* legyen kurz�v */
-		 /* v�lasszunk egy megfelel� google bet�t�pust! */
+	font-family: 'Dekko', 'cursive';
 }
 
 /* ============= bet�m�retek ============= */
 
 h1 {
-		/* legyen h�romszoros */
+	font-size: 3rem;
 }
 h2,h3,header nav#fomenu {
-		/* legyen m�sf�lszeres */
-	}	
+	font-size: 1.5rem;
+}	
  
  
 /* ============= bet� form�z�s ============= */
 aside h2, q {
-		/* legyen d�lt */
-	}
+	font-style: italic;
+}
  
  
- figcaption {
-		/* legyen f�lk�v�r */
- }
+figcaption {
+	font-weight: bold;
+}
  
- h1 {
-	 		/* legyen kiskapit�lis */
-	 	    /* 2px-es ritk�tott bet�k�z legyen */
- }
-
-
- p {
-		/* m�sfeles sort�vols�g legyen */
+h1 {
+	font-variant: small-caps;
+	letter-spacing: 2px;
 }
 
- a {
-			/* legyen csupa nagybet�s */
- }
+
+p {
+	line-height: 1.5rem;
+}
+
+a {
+	text-transform: uppercase;
+}
  
- h1 {
- 	/* legyen sz�rke �rny�k eltolva jobbra 5px, lefele 7px, elmos�s legyen 3px */
- }
+h1 {
+	text-shadow: gray 5px 7px 3px;
+}
  
- p {
-	 	/* legyen egyszeres a beh�z�s */
-	 }
-	 
- p:first-of-type {
-	 	/* ne legyen beh�z�s */
-	 }
+p {
+	text-indent: 1rem;
+}
+ 
+p:first-of-type {
+	text-indent: 0;
+}
 	 
 /* ============== sz�nek =============== */
 
 h3 {
-			/* legyen a #786f61 sz�nk�d */
-  }
+	color: #786f61;
+}
  
 pre {
-		/* h�tt�rsz�n legyen fekete */
-		/* sz�vegsz�n legyen feh�r */
-	}
+	background-color: black;
+	color: white;
+}
 	
 figure, video {
-		/* h�tt�rsz�n legyen fekete */
-
-
+	background-color: black;
 }	
 
 figcaption {
-				/* legyen feh�r a sz�veg sz�ne*/
+	color: white;
 }
 
  
@@ -103,8 +101,7 @@ html {
 	background-image:url("../media/oldalhatter.jpg");
 }
 
- body {
-	
+body {
 	background-color:white;
 	width:80%;
 	max-width:1000px;
@@ -113,7 +110,7 @@ html {
 	margin:20px auto;
 	border:0px dotted  gray;
 	box-shadow:0 0 30px black;	
-	}
+}
  
 body,header {border-radius:20px 20px 0 0; }
 
@@ -144,10 +141,10 @@ main>article>h2 {
 	padding:10px 20px 10px 60px;
 }
 
-main>article>h2:last-of-type {
+/* main>article>h2:last-of-type {
 	background:none;
 	padding:10px;
-}
+} */
 
 
 h3 {
@@ -340,7 +337,7 @@ section {width:100%}
 nav#fomenu 
 {
 	background-color: black;
-	width:400px;
+	width:425px;
 	opacity:0.8;
 }
 
