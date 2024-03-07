@@ -1,0 +1,5 @@
+4. dotnet verziók és azokról információ
+5. hibajelentő űrlap egy külön oldalra - text: tárgy, textarea: tartalom, radio: típusok (szöveghiba, kódhiba, oldalhiba, egyéb), checkbox: "Megértem, hogy az általam bejelentett hiba nem lesz garantáltan kijavítva."
+6. kontrasztos nézet
+7. külön oszlop jobb oldalt az oldal szakaszaihoz ugráshoz
+8. video: rövid videó, amiben be van mutatva a megírt bot használata
