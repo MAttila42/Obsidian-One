@@ -16,4 +16,16 @@ public class FibonacciTest {
 		assertEquals(1, Fibonacci.fib(1));
 		assertEquals(5, Fibonacci.fib(5));
 	}
+
+	@ParameterizedTest(name = "fib({1}) == {0}")
+	@CsvSource(textBlock = """
+		0,  0
+		1,  1
+		5,  5
+		8,  6
+		13, 7
+	""")
+	public void testParameterizedFibonacci(int expectedValue, int n) {
+		assertEquals(expectedValue, Fibonacci.fib(n));
+	}
 }
