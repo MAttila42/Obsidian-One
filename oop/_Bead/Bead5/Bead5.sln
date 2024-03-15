@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.9.34607.119
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Bead5", "Bead5.csproj", "{4D973EA0-D6A2-45FC-9596-8CCC6FB4DBE3}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4D973EA0-D6A2-45FC-9596-8CCC6FB4DBE3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4D973EA0-D6A2-45FC-9596-8CCC6FB4DBE3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4D973EA0-D6A2-45FC-9596-8CCC6FB4DBE3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4D973EA0-D6A2-45FC-9596-8CCC6FB4DBE3}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {69F68119-E483-45E7-82FE-28320C0BCC80}
+	EndGlobalSection
+EndGlobal
