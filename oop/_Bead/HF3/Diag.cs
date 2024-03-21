@@ -9,7 +9,7 @@ public class Diag
 		this.x = new();
 
 		for (int i = 0; i < n; i++)
-            this.x.Add(1);
+            this.x.Add(0);
 	}
 
 	public static Diag operator +(Diag a, Diag b) => Add(a, b);
@@ -45,8 +45,8 @@ public class Diag
 
 	public double Get(int i, int j)
 	{
-		bool iOutOfRange = !(0 < i && i < x.Count);
-		bool jOutOfRange = !(0 < j && j < x.Count);
+		bool iOutOfRange = !(0 <= i && i < x.Count);
+		bool jOutOfRange = !(0 <= j && j < x.Count);
 
 		if (iOutOfRange || jOutOfRange)
             throw new ArgumentOutOfRangeException();

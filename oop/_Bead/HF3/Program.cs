@@ -1,4 +1,6 @@
-﻿namespace HF3
+﻿using System.Globalization;
+
+namespace HF3
 {
 	public class Program
 	{
@@ -140,6 +142,8 @@
 		}
 		static void Main(string[] args)
 		{
+            Thread.CurrentThread.CurrentCulture = CultureInfo.InvariantCulture;
+
 			int choice = int.Parse(Console.ReadLine());
 			switch (choice)
 			{
