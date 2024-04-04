@@ -1,6 +1,10 @@
 {
-  "devDependencies": {
-    "@unocss/cli": "^0.59.0-beta.1",
-    "unocss": "^0.59.0-beta.1"
-  }
+	"devDependencies": {
+		"@unocss/cli": "^0.59.0-beta.1",
+		"concurrently": "^8.2.2",
+		"unocss": "^0.59.0-beta.1"
+	},
+	"scripts": {
+		"dev": "conc 'vite' 'unocss -w'"
+	}
 }

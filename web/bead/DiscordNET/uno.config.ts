@@ -7,7 +7,7 @@ export default defineConfig({
 	cli: {
 		entry: {
 			patterns: ['*.html'],
-			outFile: 'styles.css',
+			outFile: 'style.css',
 		},
 	},
 	theme: {
