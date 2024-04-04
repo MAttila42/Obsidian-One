@@ -1,0 +1,6 @@
+{
+  "devDependencies": {
+    "@unocss/cli": "^0.59.0-beta.1",
+    "unocss": "^0.59.0-beta.1"
+  }
+}
