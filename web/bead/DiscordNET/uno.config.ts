@@ -7,7 +7,10 @@ import {
 export default defineConfig({
 	cli: {
 		entry: {
-			patterns: ['./*.html'],
+			patterns: [
+				'./*.html',
+				'./uno.config.ts'
+			],
 			outFile: './style.css',
 		},
 	},
@@ -23,11 +26,19 @@ export default defineConfig({
 	rules: [
 		[
 			'discord-net-logo', {
-				backgroundImage: 'url("/public/discordnetlogo.webp")'
+				'background-image': 'url("/public/discordnetlogo.webp")',
+				'background-size': 'contain',
+				'background-repeat': 'no-repeat',
+				'background-position': 'center',
 			}
 		]
 	],
 	shortcuts: {
-		title: 'text-center'
+		title: 'text-center w-full'
+	},
+	theme: {
+		colors: {
+			darkGray: '#333',
+		},
 	},
 })
