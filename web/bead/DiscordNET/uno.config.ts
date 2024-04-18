@@ -15,7 +15,7 @@ export default defineConfig({
 		},
 	},
 	preflights: [{
-		getCSS: () => `
+		getCSS: ({ theme }) => `
 			table, th, td {
 				border: 2px solid black;
 				text-align: center;
@@ -39,6 +39,12 @@ export default defineConfig({
 			}
 			p {
 				margin-top: 0.5rem;
+			}
+			aside a {
+				color: white;
+			}
+			aside a:visited {
+				color: ${theme.colors.gray};
 			}
 		`
 	}],

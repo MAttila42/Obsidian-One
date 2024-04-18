@@ -48,7 +48,24 @@
         <label for="subject">Tárgy</label>
         <input type="text" name="subject" id="subject" class="w-full mb-2" maxlength="80">
         <label for="body">Tartalom</label>
-        <textarea name="body" id="body" class="w-full min-h-20"></textarea>
+        <textarea name="body" id="body" maxlength="1000" class="min-w-full max-w-full min-h-20" placeholder="Kérlek fejtsd ki, hogy hol és mit vettél észre"></textarea>
+        <p>Hiba típusa</p>
+        <input type="radio" name="type" id="text" value="szoveg" required>
+        <label for="text">Szöveg</label>
+        <input type="radio" name="type" id="code" value="kod">
+        <label for="code">Kód</label>
+        <input type="radio" name="type" id="site" value="oldal">
+        <label for="site">Oldal</label>
+        <input type="radio" name="type" id="other" value="egyeb">
+        <label for="other">Egyéb</label><br>
+        <input type="checkbox" id="acknowledge" name="acknowledge" value="igen" checked>
+        <label for="acknowledge">
+          Megértem, hogy az általam bejelentett hiba nem lesz garantáltan kijavítva.
+        </label><br class="mb-8">
+        <div class="flex gap-2 justify-center">
+          <input type="submit" value="Elküld" class="text-lg px-4">
+          <input type="reset" value="Újratölt" class="text-lg px-4">
+        </div>
       </form>
     </div>
   </main>
