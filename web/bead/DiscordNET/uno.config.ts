@@ -46,6 +46,9 @@ export default defineConfig({
 			aside a:visited {
 				color: ${theme.colors.gray};
 			}
+			img {
+				width: 100%;
+			}
 		`
 	}],
 	presets: [
@@ -59,7 +62,7 @@ export default defineConfig({
 	],
 	rules: [[
 		'discord-net-logo', {
-			'background-image': 'url("/public/discordnetlogo.webp")',
+			'background-image': 'url("./public/discordnetlogo.webp")',
 			'background-size': 'contain',
 			'background-repeat': 'no-repeat',
 			'background-position': 'center',
