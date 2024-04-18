@@ -4,53 +4,125 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+  <title>Kezdőlap | Discord.NET Tutorial</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 
-<body class="m-0 p-0 font-sans">
-  <nav class="bg-black w-full flex flex-col gap-2 mp-50px mb-2px">
-    <div class="m-2 flex flex-col gap-4">
-      <div class="flex flex-col gap-2 md:flex-row items-center justify-between">
-        <div class="flex flex-col md:flex-row gap-2 md:gap-xl items-center">
-          <a href="/" class="text-2xl text-white font-bold">
-            Discord.NET Tutorial
+<body class="m-0 font-sans flex flex-col justify-between min-h-100vh">
+  <header>
+    <a class="sr-only focus:not-sr-only" href="#content">Ugrás a tartalomra</a>
+    <nav class="bg-black w-full flex flex-col gap-2 mp-50px mb-2px">
+      <div class="m-2 flex flex-col gap-4">
+        <div class="flex flex-col gap-2 md:flex-row items-center justify-between">
+          <div class="flex flex-col md:flex-row gap-2 md:gap-xl items-center">
+            <a href="/" class="text-2xl text-white font-bold">
+              Discord.NET Tutorial
+            </a>
+            <button class="px-2 py-1 h-full">
+              Kontrasztos nézet
+            </button>
+          </div>
+          <a href="/error.html" class="text-2xl text-white">
+            Hiba bejelentése
           </a>
-          <button class="px-2 py-1 h-full">
-            Kontrasztos nézet
-          </button>
         </div>
-        <a href="/error.html" class="text-2xl text-white">
-          Hiba bejelentése
-        </a>
+        <div class="flex flex-col md:flex-row items-center justify-center gap-1 md:gap-xl">
+          <a href="/create.html" class="text-xl text-white">
+            Bot létrehozása
+          </a>
+          <a href="/first.html" class="text-xl text-white">
+            Első lépések
+          </a>
+          <a href="/commands.html" class="text-xl text-white">
+            Parancsok
+          </a>
+        </div>
       </div>
-      <div class="flex flex-col md:flex-row items-center justify-center gap-1 md:gap-xl">
-        <a href="/create.html" class="text-xl text-white">
-          Bot létrehozása
-        </a>
-        <a href="/first.html" class="text-xl text-white">
-          Első lépések
-        </a>
-        <a href="/commands.html" class="text-xl text-white">
-          Parancsok
-        </a>
+    </nav>
+    <div class="w-full py-6 bg-black md:py-80px">
+      <div class="discord-net-logo mx-6 h-50px md:h-200px md:mx-80px">
+        <!-- dizájnelem -->
       </div>
     </div>
-  </nav>
+  </header>
 
-  <div class="w-full py-6 bg-black md:py-80px">
-    <div class="discord-net-logo mx-6 h-50px md:h-200px md:mx-80px">
-      <!-- dizájnelem -->
-    </div>
-  </div>
-
-  <main class="w-764px m-auto lt-md:w-100vw">
+  <main id="content" class="w-764px m-auto lt-md:w-100vw">
     <div class="m-2">
       <h1 class="title">
         Kezdőlap
       </h1>
+
+      <table class="b-1 b-solid b-black">
+        <caption>
+          <strong>Verzió infó</strong>
+          <details>
+            <summary>Súgó</summary>
+            <p>
+              A verziók közti pontos különbségekről, illetve a legfrissebb információkról a
+              <a href="https://docs.discordnet.dev/CHANGELOG.html" target="_blank">
+                hivatalos dokumentációban
+              </a>
+              lehet olvasni.
+            </p>
+          </details>
+        </caption>
+        <tr>
+          <th>Verzió</th>
+          <th>Státusz</th>
+          <th>Leírás</th>
+        </tr>
+        <tr>
+          <td class="bg-gray">v1.0.0-v1.0.2</td>
+          <td>Elavult</td>
+          <td class="text-start">Első, még béta verziói a package-nek. Csak néhány alap funkció volt elérhető.</td>
+        </tr>
+        <tr>
+          <td class="bg-gray">v2.0.0-v2.4.0</td>
+          <td>Elavult</td>
+          <td class="text-start">Hosszútávon támogatott és frissített verziók, ekkor szerzett nagy népszerűséget a package, illetve ezekben a verziókban implementálták a legtöbb, ma már jól ismert megoldásaikat.</td>
+        </tr>
+        <tr>
+          <td class="bg-gray">v3.0.0-v3.13.1</td>
+          <td>Támogatott</td>
+          <td class="text-start">Ekkor kapott interaction támogatást a package. Mai napig frissül. Jelen weboldal, ezt a verziót használja.</td>
+        </tr>
+        <tr>
+          <td class="bg-gray">v4.0.0</td>
+          <td>Közelgő</td>
+          <td class="text-start">Ez a verzió még nem készült el. Várható újítások többek között: újabb .NET verziók támogatása, jobb memóriagazdálkodás, metódusok egységesítése, illetve az általános futási sebesség növelése.</td>
+        </tr>
+      </table>
+
+      <article>
+        <h2><a href="/create.html">Bot létrehozása</a></h2>
+        <p>Első és legfontosabb lépés, hogy legyen egy létező Botunk, amibe aztán észt programozhatunk. Ehhez mindössze el kell látogatnunk a https://discord.dev oldalra, ahol bejelentkezés után lehetőségünk lesz létrehozni egy új Applicationt. Egy név megadása után létre is jön az applikáció, azonban Bot még nem. A Bot menüpontra kell menni, ahol az Add Bot gombra rányomva lesz […]</p>
+      </article>
+
+      <article>
+        <h2><a href="/first.html">Első lépések</a></h2>
+        <p>Az előző posztban létrehoztunk egy botot, amit most online állapotba fogunk csatlakozni. A legújabb .NET verzió, amit a könyvtár jelenleg támogat az a 6-os, így azt fogjuk használni. Nulladik lépésnek ajánlom ezt a C# template-et, amit én készítettem kifejezetten VSCode-hoz. Ha inkább használnál Visual Studiot, akkor hozz létre azon belül egy .NET 6-os konzolos applikációt […]</p>
+      </article>
+
+      <article>
+        <h2><a href="/commands.html">Parancsok</a></h2>
+        <p>A legegyértelműbb kommunikációs forma a parancsok használata. Erre a feladatra egy csodálatos keretrendszer áll rendelkezésünkre. Hozzunk is létre gyorsan egy mappát a parancsaiknak, abba pedig egy új C# fájlt. Próbálgatni a dolgokat én készítek egy Test parancsot. A namespace-t annyival módosítom, hogy kövesse a mappastruktúrát. Ezzel egy nagyon egyszerű parancs létre is lett hozva. Most […]</p>
+      </article>
     </div>
   </main>
+
+  <footer class="bg-black color-white w-full mt-8">
+    <div class="w-764px m-auto lt-md:w-100vw">
+      <div class="px-2 py-4">
+        <p>
+          A példa projekt elérhető
+          <a class="color-white visited-color-gray" href="https://github.com/14A-MA/DNetTutorial" target="_blank">
+            GitHubon
+          </a>
+        </p>
+        <a class="color-white visited-color-gray" href="#">Ugrás az oldal tetejére</a>
+      </div>
+    </div>
+  </footer>
 </body>
 
 </html>

@@ -14,6 +14,34 @@ export default defineConfig({
 			outFile: './style.css',
 		},
 	},
+	preflights: [{
+		getCSS: () => `
+			table, th, td {
+				border: 2px solid black;
+				text-align: center;
+			}
+			table {
+				border-collapse: collapse;
+			}
+			td, th {
+				padding: 0.25rem;
+			}
+			th {
+				background-color: black;
+				color: white;
+			}
+			h2, p {
+				margin: 0;
+				padding: 0;
+			}
+			h2 {
+				margin-top: 1rem;
+			}
+			p {
+				margin-top: 0.5rem;
+			}
+		`
+	}],
 	presets: [
 		presetUno(),
 		presetWebFonts({
@@ -23,22 +51,21 @@ export default defineConfig({
 			},
 		}),
 	],
-	rules: [
-		[
-			'discord-net-logo', {
-				'background-image': 'url("/public/discordnetlogo.webp")',
-				'background-size': 'contain',
-				'background-repeat': 'no-repeat',
-				'background-position': 'center',
-			}
-		]
-	],
+	rules: [[
+		'discord-net-logo', {
+			'background-image': 'url("/public/discordnetlogo.webp")',
+			'background-size': 'contain',
+			'background-repeat': 'no-repeat',
+			'background-position': 'center',
+		}
+	]],
 	shortcuts: {
-		title: 'text-center w-full'
+		title: 'text-center w-full',
+		jumpToContent: 'sr-only focus:not-sr-only',
 	},
 	theme: {
 		colors: {
-			darkGray: '#333',
+			gray: '#888',
 		},
 	},
 })

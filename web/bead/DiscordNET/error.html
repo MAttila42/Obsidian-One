@@ -4,41 +4,68 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+  <title>Hiba bejelentése | Discord.NET Tutorial</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 
-<body class="m-0 p-0 font-sans">
-  <nav class="bg-black w-full flex flex-col gap-2 mp-50px mb-2px">
-    <div class="m-2 flex flex-col gap-4">
-      <div class="flex flex-col gap-2 md:flex-row items-center justify-between">
-        <div class="flex flex-col md:flex-row gap-2 md:gap-xl items-center">
-          <a href="/" class="text-2xl text-white font-bold">
-            Discord.NET Tutorial
+<body class="m-0 p-0 font-sans flex flex-col justify-between min-h-100vh">
+  <header>
+    <a class="sr-only focus:not-sr-only" href="#content">Ugrás a tartalomra</a>
+    <nav class="bg-black w-full flex flex-col gap-2 mp-50px mb-2px">
+      <div class="m-2 flex flex-col gap-4">
+        <div class="flex flex-col gap-2 md:flex-row items-center justify-between">
+          <div class="flex flex-col md:flex-row gap-2 md:gap-xl items-center">
+            <a href="/" class="text-2xl text-white">
+              Discord.NET Tutorial
+            </a>
+            <button class="px-2 py-1 h-full">
+              Kontrasztos nézet
+            </button>
+          </div>
+          <a href="/error.html" class="text-2xl text-white font-bold">
+            Hiba bejelentése
           </a>
-          <button class="px-2 py-1 h-full">
-            Kontrasztos nézet
-          </button>
         </div>
-        <a href="/error.html" class="text-2xl text-white font-bold">
-          Hiba bejelentése
-        </a>
+        <div class="flex flex-col md:flex-row items-center justify-center gap-1 md:gap-xl">
+          <a href="/create.html" class="text-xl text-white">
+            Bot létrehozása
+          </a>
+          <a href="/first.html" class="text-xl text-white">
+            Első lépések
+          </a>
+          <a href="/commands.html" class="text-xl text-white">
+            Parancsok
+          </a>
+        </div>
       </div>
-      <div class="flex flex-col md:flex-row items-center justify-center gap-1 md:gap-xl">
-        <a href="/create.html" class="text-xl text-white">
-          Bot létrehozása
-        </a>
-        <a href="/first.html" class="text-xl text-white">
-          Első lépések
-        </a>
-        <a href="/commands.html" class="text-xl text-white">
-          Parancsok
-        </a>
+    </nav>
+  </header>
+
+  <main id="content" class="w-764px m-auto lt-md:w-100vw">
+    <div class="m-2">
+      <h1 class="title">Hiba bejelentése</h1>
+      <form action="mailto:x5tgh1@inf.elte.hu" method="post" enctype="text/plain">
+        <label for="subject">Tárgy</label>
+        <input type="text" name="subject" id="subject" class="w-full mb-2" maxlength="80">
+        <label for="body">Tartalom</label>
+        <textarea name="body" id="body" class="w-full min-h-20"></textarea>
+      </form>
+    </div>
+  </main>
+
+  <footer class="bg-black color-white w-full mt-8">
+    <div class="w-764px m-auto lt-md:w-100vw">
+      <div class="px-2 py-4">
+        <p>
+          A példa projekt elérhető
+          <a class="color-white visited-color-gray" href="https://github.com/14A-MA/DNetTutorial" target="_blank">
+            GitHubon
+          </a>
+        </p>
+        <a class="color-white visited-color-gray" href="#">Ugrás az oldal tetejére</a>
       </div>
     </div>
-  </nav>
-
-  <h1 class="title">Hiba bejelentése</h1>
+  </footer>
 </body>
 
 </html>
