@@ -45,25 +45,59 @@
     <article class="m-2 flex flex-col gap-2 lg:flex-row-reverse lg:justify-between">
       <div>
         <aside class="bg-black flex flex-col p-4 gap-2">
-          <a href="#sec-1">Discord Developer Portal</a>
-          <a href="#sec-2">Intentek</a>
-          <a href="#sec-3">Token</a>
-          <a href="#sec-4">Meghívó URL</a>
+          <a href="#ddev-portal">Discord Developer Portal</a>
+          <a href="#intents">Intentek</a>
+          <a href="#token">Token</a>
+          <a href="#invite-url">Meghívó URL</a>
         </aside>
       </div>
       <div class="flex-shrink">
         <div class="lg:w-160">
           <h1 class="title text-left">Bot létrehozása</h1>
-          <section id="sec-1">
+          <section id="ddev-portal">
             <h2>Discord Developer Portal</h2>
             <p>Első és legfontosabb lépés, hogy legyen egy létező Botunk, amibe aztán észt programozhatunk.</p>
             <p>Ehhez mindössze el kell látogatnunk a <a href="https://discord.dev">https://discord.dev</a> oldalra, ahol bejelentkezés után lehetőségünk lesz létrehozni egy új <em lang="en">Application</em>t. Egy név megadása után létre is jön az applikáció, azonban Bot még nem. A <em lang="en">Bot</em> menüpontra kell menni, ahol az <em lang="en">Add Bot</em> gombra rányomva lesz véglegesen létrehozva egy <span lang="en">User</span> az applikációnk számára, amivel a <cite>Discord</cite>on belül interaktálhatunk a többi felhasználóval.</p>
             <figure>
-              <img src="./public/discord-dev-bot-tab.png" alt="Képernyőkép a Discord Developer Portal Bot tabjáról.">
+              <a href="./public/discord-dev-bot-tab.png">
+                <img src="./public/discord-dev-bot-tab-thumbnail.png" alt="Képernyőkép a Discord Developer Portal Bot tabjáról.">
+              </a>
               <figcaption>
                 A <cite lang="en">Discord Developer Portal</cite> Bot tabja.
               </figcaption>
             </figure>
+          </section>
+          <section id="intents">
+            <h2>Intentek</h2>
+            <p>Ezen az oldalon sok hasznos beállítást találunk. Mindegyikhez van egy kis leírás, de a legfontosabbak a <em lang="en">Privileged Gateway Intents</em> részben találhatóak. Ezek bekapcsolásával a botunk több dologgal fog tudni foglalkozni, de ha több, mint 100 szerverre behívnák, akkor ezekhez engedélyt kell majd kérni. Tanuláshoz nyugodtan be lehet kapcsolni mindet.</p>
+            <figure>
+              <a href="./public/intents.png">
+                <img src="./public/intents-thumbnail.png" alt="Választható Priviliged Gateway Intentek.">
+              </a>
+              <figcaption>
+                Választható <em lang="en">Priviliged Gateway Intent</em>ek.
+              </figcaption>
+            </figure>
+          </section>
+          <section id="token">
+            <h2>Token</h2>
+            <p>Végül, de nem utolsó sorban, egy fontos adat erről az oldalról a <strong>Token</strong>. Ezt a <em lang="en">Reset Token</em> gombra kattintva lehet megtekinteni. Másoljuk ki és tegyük el valahova ideiglenesen, mert ennek a hosszú kódnak a segítségével tudunk majd belépni a <cite>Discord</cite>ra a bottal.</p>
+          </section>
+          <section id="invite-url">
+            <h2>Meghívó URL</h2>
+            <p>Most, hogy ez megvan, hívjuk be egy szerverre, ahol majd teszteljük a működését. Az <cite>OAuth2</cite> menüpontot nyissuk le. A <em lang="en">General</em>ban tudunk beállítani alapértelmezett jogosultságokat, ami akkor lehet hasznos, ha a bot <strong>profil</strong>jára szeretnénk tenni egy <em lang="en">Add to Server</em> gombot. Most viszont először az <em lang="en">URL Generator</em>ra van szükségünk.</p>
+            <p>A <em lang="en">scope</em>-ok közül válasszuk ki a <em>bot</em>ot, mert egy botot akarunk beléptetni, illetve az <em lang="en">applications.commands</em>ot, hogy létre tudjunk hozni <strong>parancsokat</strong>.</p>
+            <p>A <em lang="en">Bot Permission</em>ök közül az egyszerűség kedvéért válasszuk ki az <em lang="en">Administrator</em>t. Persze, ha rendes botot készítenénk, akkor csakis a szükségeseket kapcsoljuk be.</p>
+            <p>Ezek után már csak ki kell másolni a lent létrejött linket, megnyitni és kiválasztani, hogy hova szeretnénk behívni a botot.</p>
+            <figure>
+              <a href="./public/permissions.png">
+                <img src="./public/permissions-thumbnail.png" alt="Választható scope-ok és permissionök.">
+              </a>
+              <figcaption>
+                Választható <em lang="en">scope</em>-ok és <em lang="en">permission</em>ök.
+              </figcaption>
+            </figure>
+            <p>Ezzel kész is vagyunk. A következő posztban létrehozunk egy <cite>C#</cite> projektet a botnak, megírjuk a kódot, hogy online legyen és néhány alap dolgot elmagyarázok.</p>
           </section>
         </div>
       </div>

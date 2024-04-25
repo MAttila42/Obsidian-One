@@ -97,6 +97,7 @@
 /* layer: default */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0;}
 .focus\:not-sr-only:focus{position:static;width:auto;height:auto;padding:0;margin:0;overflow:visible;clip:auto;white-space:normal;}
+.static{position:static;}
 .m-0{margin:0;}
 .m-2{margin:0.5rem;}
 .m-auto,
@@ -109,6 +110,7 @@
 .h-50px{height:50px;}
 .h-full{height:100%;}
 .h2{height:0.5rem;}
+.ha{height:auto;}
 .max-w-full{max-width:100%;}
 .min-h-100vh{min-height:100vh;}
 .min-h-20{min-height:5rem;}
@@ -127,6 +129,7 @@
 .gap-1{gap:0.25rem;}
 .gap-2{gap:0.5rem;}
 .gap-4{gap:1rem;}
+.of-scroll{overflow:scroll;}
 .b-1,
 .border{border-width:1px;}
 .b-black{--un-border-opacity:1;border-color:rgb(0 0 0 / var(--un-border-opacity));}
