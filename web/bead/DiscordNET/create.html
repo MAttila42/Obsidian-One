@@ -6,9 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bot létrehozása | Discord.NET Tutorial</title>
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./print.css" media="print">
 </head>
 
-<body class="m-0 p-0 font-sans flex flex-col justify-between min-h-100vh">
+<body onload="contrastCheck()" class="m-0 p-0 font-sans flex flex-col justify-between min-h-100vh">
   <header>
     <a class="sr-only focus:not-sr-only" href="#content">Ugrás a tartalomra</a>
     <nav class="bg-black w-full flex flex-col gap-2 mp-50px mb-2px">
@@ -18,8 +19,8 @@
             <a href="./index.html" class="text-2xl text-white">
               Discord.NET Tutorial
             </a>
-            <button class="px-2 py-1 h-full">
-              Kontrasztos nézet
+            <button onclick="contrastToggle()" id="contrastButton" class="px-2 py-1 h-full">
+              Akadálymentes nézet
             </button>
           </div>
           <a href="./error.html" class="text-2xl text-white">
@@ -117,6 +118,8 @@
       </div>
     </div>
   </footer>
+
+  <script src="main.js"></script>
 </body>
 
 </html>

@@ -6,9 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Parancsok | Discord.NET Tutorial</title>
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./print.css" media="print">
 </head>
 
-<body class="m-0 p-0 font-sans flex flex-col justify-between min-h-100vh">
+<body onload="contrastCheck()" class="m-0 p-0 font-sans flex flex-col justify-between min-h-100vh">
   <header>
     <a class="sr-only focus:not-sr-only" href="#content">Ugrás a tartalomra</a>
     <nav class="bg-black w-full flex flex-col gap-2 mp-50px mb-2px">
@@ -18,8 +19,8 @@
             <a href="./index.html" class="text-2xl text-white">
               Discord.NET Tutorial
             </a>
-            <button class="px-2 py-1 h-full">
-              Kontrasztos nézet
+            <button onclick="contrastToggle()" id="contrastButton" class="px-2 py-1 h-full">
+              Akadálymentes nézet
             </button>
           </div>
           <a href="./error.html" class="text-2xl text-white">
@@ -166,7 +167,7 @@ public class DNetTutorial
           <section id="command-groups">
             <h2>Parancs csoportok</h2>
             <p>Az egyszerű parancsok unalmasak. Mi lenne, ha parancs csoportokat csinálnánk? Szerencsére ehhez szinte semmi speciálisat nem kell csinálni. Menjünk vissza a <em lang="en">Test</em> parancsunkhoz és csináljunk belőle <strong>alparancsot</strong>!</p>
-            <pre><code>using Discord;
+            <pre class="of-scroll"><code>using Discord;
 using Discord.Interactions;
 using Discord.WebSocket;
 
@@ -237,6 +238,26 @@ public class Test : InteractionModuleBase
             </figure>
             <p>Köszönöm, hogy végigolvastad ezt az egyszerű kis tutorialt! Remélem tanultál valami újat. Ha meglesnéd a kész botot, akkor látogass el <cite lang="en"><a href="https://github.com/14A-MA/DNetTutorial">GitHub Repository</a></cite>jába. További információt a <cite>Discord.NET</cite>-ről a <a href="https://docs.discordnet.dev/">hivatalos oldalukon</a> találsz.</p>
           </section>
+          <section id="bot-usage">
+            <h2>Bot használata</h2>
+            <p>A bot használatához az alábbi videó nyújt segítséget.</p>
+            <figure class="video">
+              <video src="public/bemutato.mp4" controls poster="public/bemutato-thumbnail.png" class="w-full"></video>
+              <figcaption>
+                <h3 class="mb-0">Teljes szövegű leírás</h3>
+                <p>Alapvetően a Discord botokat nagyon egyszerű használni.</p>
+                <p>Miután be van hívva egy szerverre a botunk, a chaten mindössze a perjel beírásával már fel is dobja a Discord a lehetséges parancsok futtatását.</p>
+                <p>Mi ezek közül a saját botunk parancsaira vagyunk kíváncsi.</p>
+                <p>Ha rákattintunk az ikonunkra, akkor feldobja az összes lehetőséget.</p>
+                <p>Jelenleg a teszt parancsunk áll rendelkezésre, ezen belül négy alparancs.</p>
+                <p>Bármelyiket ki lehet választani, és akkor betölti.</p>
+                <p>Kattintással betöltötte az egészet, de gépelni is tökéletesen megfelel.</p>
+                <p>Most például üzenni fogok EricTheBestnek.</p>
+                <p>A parancsot mindössze az ENTER lenyomásával el lehet küldeni, és meg is kapjuk a választ.</p>
+                <p>Másik parancsot ha futtatni akarok, akkor beírom, TAB lenyomásával kiegészíti, ez is segít, és ez is tökéletesen működik.</p>
+              </figcaption>
+            </figure>
+          </section>
         </div>
       </div>
     </article>
@@ -255,6 +276,8 @@ public class Test : InteractionModuleBase
       </div>
     </div>
   </footer>
+
+  <script src="main.js"></script>
 </body>
 
 </html>

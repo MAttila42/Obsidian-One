@@ -16,6 +16,12 @@ export default defineConfig({
 	},
 	preflights: [{
 		getCSS: ({ theme }) => `
+			a {
+				color: #003e7b;
+			}
+			a:visited {
+				color: #506885;
+			}
 			table, th, td {
 				border: 2px solid black;
 				text-align: center;
@@ -40,7 +46,9 @@ export default defineConfig({
 			p {
 				margin-top: 0.5rem;
 			}
-			aside a {
+			aside a,
+			nav a,
+			nav a:visited {
 				color: white;
 			}
 			aside a:visited {
@@ -48,6 +56,14 @@ export default defineConfig({
 			}
 			img {
 				width: 100%;
+			}
+			.contrast,
+			.contrast header nav div a,
+			.contrast header nav div button {
+				font-size: 2rem !important;
+			}
+			.contrast main div table tr td.bg-gray {
+				background-color: white !important;
 			}
 		`
 	}],
