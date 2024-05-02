@@ -256,7 +256,7 @@ img {
 }
 
 .of-scroll {
-	overflow: scroll;
+	overflow: auto;
 }
 
 .b-1,
