@@ -6,11 +6,13 @@ public class WalkingBoard {
 	public static final int BASE_TILE_SCORE = 3;
 	
 	private int[][] tiles;
-	private int x;
-	private int y;
+	private int x; // Vertical position
+	private int y; // Horizontal position
 
 	public WalkingBoard(int size) {
 		this.tiles = new int[size][size];
+		this.x = 0;
+		this.y = 0;
 
 		for (int i = 0; i < size; i++) {
 			for (int j = 0; j < size; j++) {
@@ -21,10 +23,11 @@ public class WalkingBoard {
 
 	public WalkingBoard(int[][] tiles) {
 		this.tiles = new int[tiles.length][];
-
+		this.x = 0;
+		this.y = 0;
+		
 		for (int i = 0; i < tiles.length; i++) {
 			this.tiles[i] = new int[tiles[i].length];
-
 			for (int j = 0; j < tiles[i].length; j++) {
 				this.tiles[i][j] =
 					tiles[i][j] > BASE_TILE_SCORE ?
@@ -35,7 +38,14 @@ public class WalkingBoard {
 	}
 
 	public int[][] getTiles() {
-		return this.tiles;
+		int[][] temp = new int[this.tiles.length][];
+		for (int i = 0; i < this.tiles.length; i++) {
+			temp[i] = new int[this.tiles[i].length];
+			for (int j = 0; j < this.tiles[i].length; j++) {
+				temp[i][j] = this.tiles[i][j];
+			}
+		}
+		return temp;
 	}
 
 	public int getX() {
@@ -55,11 +65,13 @@ public class WalkingBoard {
 	}
 
 	public int[] getPosition() {
-		return new int[] { this.x, this.y };
+		return new int[] { getX(), getY() };
 	}
 
 	public boolean isValidPosition(int x, int y) {
-		return x >= 0 && x < this.tiles.length && y >= 0 && y < this.tiles[0].length;
+		return
+			x >= 0 && x < this.tiles.length &&
+			y >= 0 && y < this.tiles[x].length;
 	}
 
 	public int getTile(int x, int y) {
@@ -72,11 +84,8 @@ public class WalkingBoard {
 	public static int getXStep(Direction direction) {
 		switch (direction) {
 			case UP:
-			case DOWN:
-				return 0;
-			case LEFT:
 				return -1;
-			case RIGHT:
+			case DOWN:
 				return 1;
 			default:
 				return 0;
@@ -86,11 +95,8 @@ public class WalkingBoard {
 	public static int getYStep(Direction direction) {
 		switch (direction) {
 			case LEFT:
-			case RIGHT:
-				return 0;
-			case UP:
 				return -1;
-			case DOWN:
+			case RIGHT:
 				return 1;
 			default:
 				return 0;

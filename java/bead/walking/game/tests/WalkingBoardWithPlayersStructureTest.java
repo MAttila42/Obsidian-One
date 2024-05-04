@@ -6,6 +6,8 @@ import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.condition.*;
 import check.CheckThat;
 
+import walking.game.WalkingBoardWithPlayers;
+
 public class WalkingBoardWithPlayersStructureTest {
     @BeforeAll
     public static void init() {
