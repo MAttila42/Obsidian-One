@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formák - KB Kft.</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="fulbevalo.css" type="text/css" title="normal">
+    <link rel="alternate stylesheet" type="text/css" href="nagybetus.css" title="nagybetus">
+    <link rel="print" href="fulbevalo.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+</head>
+<body>
+    <header class="hatter">
+        <nav id="tartalomraugras">
+            <h2 class="rejtett">Ugrás az oldalon belül</h2>
+            <a href="#tartalom">Ugrás a tartalomra</a>
+        </nav>
+        <nav class="menu">
+            <div class="row">
+                <div class="col-3">
+                    <a href="index.html">Főoldal</a>
+                </div>
+                <div class="col-3">
+                    <a href="formak.html" class="current">Formák</a>
+                </div>
+                <div class="col-3">
+                    <a href="szinek.html">Színek</a>
+                </div>
+                <div class="col-3">
+                    <a href="rendeles.html">Rendelés</a>
+                </div>
+            </div>
+        </nav>
+        <h1>A Fülbevalóformák</h1>
+    </header>
+    <main>
+        <nav id="gyengenlato">
+            <a id="nagybetu" href="#" onclick="setActiveStyleSheet('nagybetus'); return false;"><span class="ikon"></span>Nagybetűs változat</a>
+            <a id="normalbetu" href="#" onclick="setActiveStyleSheet('normal'); return false;"><span class="ikon"></span>Normál változat</a>
+        </nav>
+        <div class="row" id="tartalom">
+            <div class="col-3"></div>
+            <div class="col-3 bal">
+                <span lang="it">Elegante</span> <br>
+                01 fényes fekete I 02 arany I 03 fényes fehér
+            </div>
+            <div class="col-3">
+                <a href="./Médiatartalmak/1.kép.JPG" target="_blank"><img src="./Médiatartalmak/1.kép_kicsi.JPG" alt="Fekete-fehér-arany fülbevaló füves háttér előtt" class="img-thumbnail" style="object-fit: cover; min-width: 10%; min-height: 10%;"></a>
+            </div>
+            <div class="col-3"></div>
+        </div>
+        <div class="row">
+            <div class="col-3"></div>
+            <div class="col-3">
+                <a href="./Médiatartalmak/2.kép.JPG" target="_blank"><img src="./Médiatartalmak/2.kép_kicsi.JPG" alt="Fekete-rózsaszín fülbevaló füves háttér előtt" class="img-thumbnail" style="object-fit: cover; min-width: 10%; min-height: 10%;"></a>
+            </div>
+            <div class="col-3 jobb">
+                SríLanka<br>
+                01 fényes fekete I 02 Rózsaszín	
+            </div>
+            <div class="col-3"></div>
+        </div>
+        <div class="row">
+            <div class="col-3"></div>
+            <div class="col-3 bal">
+                Orgonasíp <br>
+                01 arany I 02 fényes fekete I 03 sötétkék
+            </div>
+            <div class="col-3">
+                <a href="./Médiatartalmak/3.kép.JPG" target="_blank"><img src="./Médiatartalmak/3.kép_kicsi.JPG" alt="Fekete-fehér-sötétkék fülbevaló füves háttér előtt" class="img-thumbnail" style="object-fit: cover; min-width: 10%; min-height: 10%;"></a>
+            </div>
+            <div class="col-3"></div>
+        </div>
+        <div class="row">
+            <div class="col-3"></div>
+            <div class="col-3">
+                <a href="./Médiatartalmak/4.kép.JPG" target="_blank"><img src="./Médiatartalmak/4.kép_kicsi.JPG" alt="Fekete-bordó fülbevaló füves háttér előtt" class="img-thumbnail" style="object-fit: cover; min-width: 10%; min-height: 10%;"></a>
+            </div>
+            <div class="col-3 jobb">
+                Végtelen <br>
+                01 matt fekete I 02 bordó	
+            </div>
+            <div class="col-3"></div>
+        </div>
+    </main>
+    <div class="hatter"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="styleswitcher.js"></script>
+</body>
+</html>

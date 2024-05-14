@@ -1,0 +1,36 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.9.34607.119
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "HidrológiaiFolyamat", "HidrológiaiFolyamat\HidrológiaiFolyamat.csproj", "{B60397DD-F788-4EE5-9101-9737D82D1428}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{DE0119C2-4AF6-49E4-A92B-FE463E4A2ACF}"
+	ProjectSection(SolutionItems) = preProject
+		TervDokumentáció.pdf = TervDokumentáció.pdf
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HidrológiaiFolyamatTests", "HidrológiaiFolyamatTests\HidrológiaiFolyamatTests.csproj", "{A8919C90-93C2-4FC7-94A1-05B0064CAC4F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B60397DD-F788-4EE5-9101-9737D82D1428}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B60397DD-F788-4EE5-9101-9737D82D1428}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B60397DD-F788-4EE5-9101-9737D82D1428}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B60397DD-F788-4EE5-9101-9737D82D1428}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A8919C90-93C2-4FC7-94A1-05B0064CAC4F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A8919C90-93C2-4FC7-94A1-05B0064CAC4F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A8919C90-93C2-4FC7-94A1-05B0064CAC4F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A8919C90-93C2-4FC7-94A1-05B0064CAC4F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {874873C7-F58D-44CE-9C22-F30F718979E7}
+	EndGlobalSection
+EndGlobal

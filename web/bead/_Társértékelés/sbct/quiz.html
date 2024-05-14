@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kvíz - Az óriási kisegér</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <link id="stylesheet" href="Style1.css" rel="stylesheet"> 
+</head>
+<body>
+    
+    <header>
+        <b>Kvíz :3</b>
+        <a href="#menu" class="ah">Ugrás a menüre</a>
+        <a href="#form" class="ah">Ugrás a kérdőívre</a>
+        <button id="defaulStylesheet" onclick="changeStylesheet('akadalymentes.css')">Olvashatóbb felület</button>
+        <button id="changeBackBtn" style="display: none;" onclick="changeStylesheet('Style1.css')">Eredeti felület</button>
+    </header>
+
+    <script src="script.js"></script>
+
+    <nav class="menu" id="menu">
+        <ul>
+            <li><a href="Index.html">Történet</a></li>
+            <li><a href="Characters.html">Szereplők</a></li>
+            <li><a href="Merch.html">Termékek</a></li>
+            <li><a href="Quiz.html" class="active">Kvíz</a></li>
+        </ul>
+    </nav>
+    
+    <aside>
+        Segíts a készítőknek a legközelebbi történet megírásához a véleményeddel, de ha csak unatkozol, vagy tetszett a történet is nyugodtan kitöltheted :)
+    </aside>
+
+    <div class="form" id="form">
+        <form action="mailto:spam@freemail.uk" method="POST" enctype="text/plain">
+            
+            <p>Ki volt a kedvenc karaktered?</p>
+            <br>
+            <input type="checkbox" id="Kedvenc_karakter1"> 
+            <label for="Kedvenc_karakter1">Kisegér</label><br>
+            <input type="checkbox" id="Kedvenc_karakter2"> 
+            <label for="Kedvenc_karakter2">Nyíregyháza</label><br>
+            <input type="checkbox" id="Kedvenc_karakter3"> 
+            <label for="Kedvenc_karakter3">Sárkány</label><br>
+            <input type="checkbox" id="Kedvenc_karakter4"> 
+            <label for="Kedvenc_karakter4">Ocsmány asszony</label><br>
+            <input type="checkbox" id="Kedvenc_karakter5"> 
+            <label for="Kedvenc_karakter5">Nagy büszke amerikai rétisas</label><br>
+            <input type="checkbox" id="Kedvenc_karakter6"> 
+            <label for="Kedvenc_karakter6">Bölcs lézer</label><br>
+            <input type="checkbox" id="Kedvenc_karakter7"> 
+            <label for="Kedvenc_karakter7">Vödör</label><br>
+            
+            <p>Tetszett a vége?</p>
+            <br>
+            <input type="radio" id="Vége_vélemény1"> 
+            <label for="Vége_vélemény1">tökéletes</label> <br>
+            <input type="radio" id="Vége_vélemény2">
+            <label for="Vége_vélemény2">tetszett</label> <br>
+            <input type="radio" id="Vége_vélemény3">
+            <label for="Vége_vélemény3">váratlan volt</label> <br>
+            
+            <p>Szerinted bölcs volt a lézer?</p>
+            <br>
+            <input type="radio" id="Bölcs-e_a_lézer1"> 
+            <label for="Bölcs-e_a_lézer1">igen</label> <br>
+            <input type="radio" id="Bölcs-e_a_lézer2"> 
+            <label for="Bölcs-e_a_lézer2">nem</label> <br>
+            <input type="radio" id="Bölcs-e_a_lézer3">  
+            <label for="Bölcs-e_a_lézer3">helló</label> <br>
+            
+            <p>>Szerinted is ocsmány az asszony?</p>
+            <br>
+            <input type="radio" id="Ocsmány-e_az_asszony1"> 
+            <label for="Ocsmány-e_az_asszony1">igen</label><br>
+            <input type="radio" id="Ocsmány-e_az_asszony2"> 
+            <label for="Ocsmány-e_az_asszony2">szerintem racionális szám volt az arcának a Hausdorff-dimenziója</label><br>
+            <input type="radio" id="Ocsmány-e_az_asszony3"> 
+            <label for="Ocsmány-e_az_asszony3">ocsmány</label><br>
+            <input type="radio" id="Ocsmány-e_az_asszony4">
+            <label for="Ocsmány-e_az_asszony4">rút</label><br>
+            <input type="radio" id="Ocsmány-e_az_asszony5"> 
+            <label for="Ocsmány-e_az_asszony5">Vödör hehe</label><br>
+            <input type="radio" id="Ocsmány-e_az_asszony6"> 
+            <label for="Ocsmány-e_az_asszony6">fúj</label><br>
+            
+            <p>Melyik a kedvenc idézeted?</p>
+            <br>
+            <input type="checkbox" id="Kedvenc_idézet1">
+            <label for="Kedvenc_idézet1">A háború is csúnya, meg a megmikrózott kefir se szép. De hogy ez az asszony, ez egy tíztől egy jó nőig tartó skálán, erős tízes.</label><br>
+            <input type="checkbox" id="Kedvenc_idézet2"> 
+            <label for="Kedvenc_idézet2">Hát te meg dögöljél meg kisegér, miért nincsen több munkalehetőség?</label><br>
+            <input type="checkbox" id="Kedvenc_idézet3"> 
+            <label for="Kedvenc_idézet3">Ott volt benne a vödörben (hehe) a munkavállalói értékpapír juttatási program elismert programként történő nyilvántartásba vételére irányuló kérelemnek az állami adóhatóság által rendszeresített nyomtatványmintája!</label><br>
+            <input type="checkbox" id="Kedvenc_idézet4">
+            <label for="Kedvenc_idézet4">Szia. Ocsmány vagy.</label><br>
+            <input type="checkbox" id="Kedvenc_idézet5">
+            <label for="Kedvenc_idézet5">Helló.</label><br>
+            <input type="checkbox" id="Kedvenc_idézet6"> 
+            <label for="Kedvenc_idézet6">Egyéb:</label><textarea rows="4" cols="50" maxlength="100"></textarea> <br>
+            
+            <p>1 szó, amivel jellemeznéd a történetet:</p><br>
+            <input type="text" id="1szó" maxlength="44"> <br>
+            
+            
+            <button type="submit" class="submitt">Küldés</button>
+            <button type="reset" class="resett">Alaphelyzet</button>
+        </form>
+    </div>
+    
+    <footer>
+        Támogatsd az alkotót: <a href="https://www.youtube.com/@GaborGyebnar">  youtube: @GaborGyebnar</a>
+    </footer>
+
+
+</body>
+</html>

@@ -1,0 +1,202 @@
+.hatter{
+    background-image:url("Médiatartalmak/kasa.jpg");
+    text-align: center;
+    min-height: 30vw;
+}
+
+.hatter h1{
+    margin: 3vh 15vw;
+}
+
+.formakep{
+    min-height: 5vh;
+}
+
+table{
+    text-align: center;
+    border-collapse: collapse;
+    width: 25vw;
+    height: 20vh;
+}
+
+.carousel{
+    width: 35%;
+}
+
+nav.menu div.row div.col-3{
+    text-align: center;
+} 
+
+fieldset{
+    padding: 1vw;
+}
+
+.carousel-item img {
+    object-fit: cover;
+    object-position: center;
+    height: 40vh;
+    overflow: hidden;
+  }
+
+td{
+    border:1px solid black;
+}
+
+th{
+    border:1px solid black;
+}
+
+tr:nth-child(2n){
+    background-color: #D8DBAA;
+}
+
+tr:nth-child(2n+1){
+    background-color: #92c796;
+}
+
+form{
+    margin: 10%;
+}
+
+header{
+    
+    height: 30vh;
+    text-align: center;
+}
+
+input.btn{
+    width: 6vw;
+    height: 2vw;
+    font-size: 1vw;
+}
+
+.gyongyszin{
+    max-width: 20vw;
+
+}
+
+body{
+    font-size: 1vw;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #DCEFE5;
+}
+
+#formak{
+    position: relative;
+    float:initial
+}
+
+figcaption{
+    font-size: 80%;
+    font-family: sans-serif;
+}
+
+h1{
+    font-size: 5vw;
+    font-weight: bold;
+    background-color: #DCEFE5;
+}
+
+h2{
+    font-size: 2vw;
+    font-style: oblique;
+}
+
+
+
+h3{
+    font-size: 1.6vw;
+    font-style: italic;
+}
+
+nav.menu{
+    background-color: #eaebdc;
+    font-size: 1.5vw;
+}
+
+
+a:link{
+    color: #3C2111;
+}
+
+a:visited{
+    color: #9E0000;
+}
+
+div, ul, ol, li {
+    text-align: left;
+}
+
+nav#gyengenlato  {
+    font-size: 1.4vw;
+}
+
+nav a.current{
+    color: #2a5541;
+}
+
+footer{
+    margin: 0 6vw;
+}
+
+a#normalbetu {display: none;}
+
+.row{
+    padding: 2vw;
+}
+
+video{
+    width: 40vw;
+}
+
+.bal{
+    font-weight: bold;
+}
+
+.jobb{
+    font-weight: bold;
+}
+
+.rejtett {
+    position: absolute;
+    left: -9999px;
+  }
+
+nav#tartalomraugras a {
+    position: absolute;
+    left: -9999px;
+  }
+  nav#tartalomraugras a:focus {
+    position: static;
+    background-color: white;
+  }
+
+summary, details, caption {
+    color: black;
+}
+
+@media print {
+    body {
+        background-color:white;
+        color:black;
+        font-family:serif;
+        font-size: 80%;
+        text-align: justify;
+    }
+    div.row{
+        padding: 0px;
+    }
+    video, aside, .menu, .carousel{
+        display: none;
+    }
+    img {
+        max-width: 50%;
+        filter: grayscale(1);
+    }
+
+    .hatter{
+        min-height: 2vw;
+        max-height: 5vw;
+    }
+
+}

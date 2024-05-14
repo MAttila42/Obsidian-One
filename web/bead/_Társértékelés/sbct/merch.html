@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <title>Termékek - Óriási Kisegér</title>
+    <link id="stylesheet" href="Style1.css" rel="stylesheet"> 
+</head>
+<body>
+
+    <header>
+        <b>Termékek</b>
+        <a href="#menu" class="ah">Ugrás a menüre</a>
+        <a href="#polok" class="ah">Ugrás a pólókra</a>
+        <button id="defaulStylesheet" onclick="changeStylesheet('akadalymentes.css')">Olvashatóbb felület</button>
+        <button id="changeBackBtn" style="display: none;" onclick="changeStylesheet('Style1.css')">Eredeti felület</button>
+        
+    </header>
+
+    <script src="script.js"></script>
+
+    <nav class="menu" id="menu">
+        <ul>
+            <li><a href="Index.html">Történet</a></li>
+            <li><a href="Characters.html">Szereplők</a></li>
+            <li><a href="Merch.html" class="active">Termékek</a></li>
+            <li><a href="Quiz.html">Kvíz</a></li>
+        </ul>
+    </nav>
+
+    <h1>Pólók</h1>
+
+    <div id="modal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img id="modalImage" class="modal-content" alt="Kinagyított kép" src="https://via.placeholder.com/">
+    </div>
+
+    <div class="container" id="polok">
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                <figure> 
+                    <img src="pictures/kiseger.png" alt="Óriási kisegér mintájú póló" onclick="openModal('pictures/kiseger.png')">
+                    <figcaption>Óriási kisegér</figcaption> 
+                </figure>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                <figure>
+                    <img src="pictures/nyiregyhaza.png" alt="Nyíregyháza mintájú póló" onclick="openModal('pictures/nyiregyhaza.png')">
+                    <figcaption>Nyíregyháza</figcaption>
+                </figure>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                <figure>
+                    <img src="pictures/sarkany.png" alt="Sárkány mintájú póló" onclick="openModal('pictures/nyiregyhaza.png')">
+                    <figcaption>Sárkány</figcaption>
+                </figure>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                <figure>
+                    <img src="pictures/asszony.png" alt="Ocsmány asszony mintájú póló" onclick="openModal('pictures/asszony.png')">
+                    <figcaption>Ocsmány asszony</figcaption>
+                </figure>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                <figure>
+                    <img src="pictures/sas.png" alt="Sas mintájú póló" onclick="openModal('pictures/sas.png')">
+                    <figcaption>Nagy büszke amerikai rétisas</figcaption>
+                </figure>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                <figure>
+                    <img src="pictures/lezer.png" alt="Lézer mintájú póló" onclick="openModal('pictures/lezer.png')">
+                    <figcaption>Bölcs lézer</figcaption> 
+                </figure>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                <figure>
+                    <img src="pictures/vodor.png" alt="Vödör mintájú póló" onclick="openModal('pictures/vodor.png')">
+                    <figcaption>Vödör</figcaption> 
+                </figure>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                <figure>
+                    <img src="pictures/adobevallas.png" alt="Adóbevallás feliratú póló" onclick="openModal('pictures/adobevallas.png')">
+                    <figcaption>Adóbevallás</figcaption>
+                </figure>
+            </div>
+        </div>
+    </div>
+    
+
+<footer>
+    Támogatsd az alkotót: <a href="https://www.youtube.com/@GaborGyebnar">  youtube: @GaborGyebnar</a>
+</footer>
+
+</body>
+</html>
