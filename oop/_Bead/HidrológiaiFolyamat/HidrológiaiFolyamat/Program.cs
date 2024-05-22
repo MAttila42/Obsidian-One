@@ -4,14 +4,19 @@ public class Program
 {
 	static void Main()
 	{
-		using StreamReader sr = new("földek.txt");
+		Console.Write("Kérem adja meg az inputfájl nevét: ");
+		string inputFile = Console.ReadLine();
+
+		using StreamReader sr = new(inputFile);
 
 		int kezdetiPára = int.Parse(sr.ReadLine());
 		List<Földterület> földek = new();
 
+		Console.WriteLine("\nA fájl tartalma:");
 		while (!sr.EndOfStream)
 		{
-			string[] m = sr.ReadLine().Split();
+			string line = sr.ReadLine();
+			string[] m = line.Split();
 			switch (m[1])
 			{
 				case "p":
@@ -24,10 +29,12 @@ public class Program
 					földek.Add(new Mocsaras(m[0], int.Parse(m[2])));
 					break;
 			}
+			Console.WriteLine(line);
 		}
 
 		Légkör légkör = new(kezdetiPára, földek);
 
+		Console.WriteLine();
 		for (int i = 0; i < 10; i++)
 		{
 			légkör.Folyamat();
