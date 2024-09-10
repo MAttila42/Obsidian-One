@@ -1,0 +1,16 @@
+{
+	"haziPont": {
+		"max": 20,
+		"elert": 20,
+		"minimum": 0.5
+	},
+	"zhPont": {
+		"max": 20,
+		"elert": 11,
+		"minimum": 0.5
+	},
+	"mininetPont": {
+		"max": 15,
+		"minimum": 0.5
+	}
+}
