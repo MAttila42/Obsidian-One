@@ -4,113 +4,113 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="5skp_ySFqWmk0pDokH7R-9" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Character&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- name: String&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- hp: int&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- damage: int&lt;br&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ damage(d: int)&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" vertex="1" parent="1">
-          <mxGeometry x="200" width="160" height="120" as="geometry" />
+        <mxCell id="5skp_ySFqWmk0pDokH7R-9" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Character&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- name: String&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;# hp: int&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- damage: int&lt;br&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ damageBy(c: Character)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ weaken(d: double)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ getDamage(): int&lt;br&gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="200" width="160" height="140" as="geometry" />
         </mxCell>
         <mxCell id="5skp_ySFqWmk0pDokH7R-10" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;MainCharacter&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- defense: double&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" vertex="1" parent="1">
-          <mxGeometry y="160" width="160" height="70" as="geometry" />
+          <mxGeometry y="180" width="160" height="70" as="geometry" />
         </mxCell>
         <mxCell id="5skp_ySFqWmk0pDokH7R-11" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Orc&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" vertex="1" parent="1">
-          <mxGeometry x="200" y="160" width="160" height="70" as="geometry" />
+          <mxGeometry x="200" y="180" width="160" height="70" as="geometry" />
         </mxCell>
         <mxCell id="5skp_ySFqWmk0pDokH7R-12" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Dragon&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" vertex="1" parent="1">
-          <mxGeometry x="400" y="160" width="160" height="70" as="geometry" />
+          <mxGeometry x="400" y="180" width="160" height="70" as="geometry" />
         </mxCell>
         <mxCell id="5skp_ySFqWmk0pDokH7R-13" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Warrior&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" vertex="1" parent="1">
-          <mxGeometry x="240" y="270" width="160" height="70" as="geometry" />
+          <mxGeometry x="240" y="290" width="160" height="70" as="geometry" />
         </mxCell>
-        <mxCell id="5skp_ySFqWmk0pDokH7R-14" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Berserker&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ damage(d: int)&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" vertex="1" parent="1">
-          <mxGeometry x="240" y="360" width="160" height="90" as="geometry" />
+        <mxCell id="5skp_ySFqWmk0pDokH7R-14" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Berserker&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ damageBy(c: Character)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="240" y="380" width="160" height="90" as="geometry" />
         </mxCell>
-        <mxCell id="5skp_ySFqWmk0pDokH7R-15" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Shielded&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ damage(d: int)&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" vertex="1" parent="1">
-          <mxGeometry x="240" y="470" width="160" height="90" as="geometry" />
+        <mxCell id="5skp_ySFqWmk0pDokH7R-15" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Shielded&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ damageBy(c: Character)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="240" y="490" width="160" height="90" as="geometry" />
         </mxCell>
-        <mxCell id="5skp_ySFqWmk0pDokH7R-16" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Black&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ damage(d: int)&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" vertex="1" parent="1">
-          <mxGeometry x="440" y="270" width="160" height="90" as="geometry" />
+        <mxCell id="5skp_ySFqWmk0pDokH7R-16" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Black&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ damageBy(c: Character)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="440" y="290" width="160" height="90" as="geometry" />
         </mxCell>
-        <mxCell id="5skp_ySFqWmk0pDokH7R-17" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Red&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ damage(d: int)&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" vertex="1" parent="1">
-          <mxGeometry x="440" y="380" width="160" height="90" as="geometry" />
+        <mxCell id="5skp_ySFqWmk0pDokH7R-17" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Red&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ damageBy(c: Character)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="440" y="400" width="160" height="90" as="geometry" />
         </mxCell>
         <mxCell id="5skp_ySFqWmk0pDokH7R-18" value="" style="endArrow=block;endSize=16;endFill=0;html=1;rounded=0;" edge="1" parent="1">
           <mxGeometry width="160" relative="1" as="geometry">
-            <mxPoint x="279.5" y="160" as="sourcePoint" />
-            <mxPoint x="279.5" y="120" as="targetPoint" />
+            <mxPoint x="279.5" y="180" as="sourcePoint" />
+            <mxPoint x="279.5" y="140" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="5skp_ySFqWmk0pDokH7R-22" value="" style="endArrow=none;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" edge="1" parent="1" source="5skp_ySFqWmk0pDokH7R-10">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="80" y="150" as="sourcePoint" />
-            <mxPoint x="280" y="150" as="targetPoint" />
+            <mxPoint x="80" y="170" as="sourcePoint" />
+            <mxPoint x="280" y="170" as="targetPoint" />
             <Array as="points">
-              <mxPoint x="80" y="150" />
+              <mxPoint x="80" y="170" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="5skp_ySFqWmk0pDokH7R-25" value="" style="endArrow=none;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" target="5skp_ySFqWmk0pDokH7R-12">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="280" y="150" as="sourcePoint" />
-            <mxPoint x="480" y="150" as="targetPoint" />
+            <mxPoint x="280" y="170" as="sourcePoint" />
+            <mxPoint x="480" y="170" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="5skp_ySFqWmk0pDokH7R-27" value="" style="endArrow=block;endSize=16;endFill=0;html=1;rounded=0;" edge="1" parent="1">
           <mxGeometry width="160" relative="1" as="geometry">
-            <mxPoint x="220" y="520" as="sourcePoint" />
-            <mxPoint x="220" y="230" as="targetPoint" />
+            <mxPoint x="220" y="540" as="sourcePoint" />
+            <mxPoint x="220" y="250" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="5skp_ySFqWmk0pDokH7R-28" value="" style="endArrow=block;endSize=16;endFill=0;html=1;rounded=0;" edge="1" parent="1">
           <mxGeometry width="160" relative="1" as="geometry">
-            <mxPoint x="420" y="430" as="sourcePoint" />
-            <mxPoint x="420" y="230" as="targetPoint" />
+            <mxPoint x="420" y="450" as="sourcePoint" />
+            <mxPoint x="420" y="250" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="5skp_ySFqWmk0pDokH7R-30" value="" style="endArrow=none;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="219.75" y="310" as="sourcePoint" />
-            <mxPoint x="240" y="310" as="targetPoint" />
+            <mxPoint x="219.75" y="330" as="sourcePoint" />
+            <mxPoint x="240" y="330" as="targetPoint" />
             <Array as="points">
-              <mxPoint x="230" y="310" />
-              <mxPoint x="230" y="310" />
+              <mxPoint x="230" y="330" />
+              <mxPoint x="230" y="330" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="5skp_ySFqWmk0pDokH7R-31" value="" style="endArrow=none;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="219.75" y="404.93" as="sourcePoint" />
-            <mxPoint x="240" y="404.93" as="targetPoint" />
+            <mxPoint x="219.75" y="424.93" as="sourcePoint" />
+            <mxPoint x="240" y="424.93" as="targetPoint" />
             <Array as="points">
-              <mxPoint x="230" y="404.93" />
-              <mxPoint x="230" y="404.93" />
+              <mxPoint x="230" y="424.93" />
+              <mxPoint x="230" y="424.93" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="5skp_ySFqWmk0pDokH7R-32" value="" style="endArrow=none;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="219.75" y="520.01" as="sourcePoint" />
-            <mxPoint x="240" y="520.01" as="targetPoint" />
+            <mxPoint x="219.75" y="540.01" as="sourcePoint" />
+            <mxPoint x="240" y="540.01" as="targetPoint" />
             <Array as="points">
-              <mxPoint x="230" y="520.01" />
-              <mxPoint x="230" y="520.01" />
+              <mxPoint x="230" y="540.01" />
+              <mxPoint x="230" y="540.01" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="5skp_ySFqWmk0pDokH7R-33" value="" style="endArrow=none;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="419.75" y="314.93" as="sourcePoint" />
-            <mxPoint x="440" y="314.93" as="targetPoint" />
+            <mxPoint x="419.75" y="334.93" as="sourcePoint" />
+            <mxPoint x="440" y="334.93" as="targetPoint" />
             <Array as="points">
-              <mxPoint x="430" y="314.93" />
-              <mxPoint x="430" y="314.93" />
+              <mxPoint x="430" y="334.93" />
+              <mxPoint x="430" y="334.93" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="5skp_ySFqWmk0pDokH7R-34" value="" style="endArrow=none;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="419.75" y="430.03" as="sourcePoint" />
-            <mxPoint x="440" y="430.03" as="targetPoint" />
+            <mxPoint x="419.75" y="450.03" as="sourcePoint" />
+            <mxPoint x="440" y="450.03" as="targetPoint" />
             <Array as="points">
-              <mxPoint x="430" y="430.03" />
-              <mxPoint x="430" y="430.03" />
+              <mxPoint x="430" y="450.03" />
+              <mxPoint x="430" y="450.03" />
             </Array>
           </mxGeometry>
         </mxCell>
