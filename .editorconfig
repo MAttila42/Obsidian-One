@@ -1,15 +1,15 @@
-root = true
+# root = true
 
-[*]
-indent_style = tab
-indent_size = 4
-tab_width = 4
-insert_final_newline = false
+# [*]
+# indent_style = tab
+# indent_size = 4
+# tab_width = 4
+# insert_final_newline = false
 
-[*.hs,*.md,*.cpp,*.hpp]
-indent_style = space
-indent_size = 2
-tab_width = 2
+# [*.hs,*.md,*.cpp,*.hpp,*.py]
+# indent_style = space
+# indent_size = 2
+# tab_width = 2
 
-[*.dat]
-indent_size = 8
+# [*.dat]
+# indent_size = 8
