@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Csoport ZH</title>
+</head>
+
+<body>
+  <p>Kijelölt elemek átlaga: <span></span></p>
+  <form action="">
+    <input type="text" id="num">
+    <input type="button" id="btn" value="Hozzáadás">
+  </form>
+  <ul></ul>
+
+  <script>
+    const btn = document.getElementById('btn')
+    const num = document.getElementById('num')
+
+    let selectedNums = []
+
+    btn.addEventListener('click', () => {
+      if (!num.value.match(/\d+/))
+        return
+
+      const numbers = document.querySelector('ul')
+
+      let correct = true
+      numbers.childNodes.forEach(li => {
+        if (parseInt(li.innerText) >= parseInt(num.value)) {
+          correct = false
+        }
+        li.style.color = 'black'
+      })
+      if (correct) {
+        numbers.innerHTML += `<li>${num.value}</li>`
+      }
+
+      if (numbers.childNodes.length >= 5) {
+        btn.disabled = true
+      }
+
+      selectedNums = []
+      const average = document.querySelector('span')
+      average.innerText = ''
+    })
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.matches('ul > li'))
+        return
+
+      const currentNum = parseInt(e.target.innerText)
+      if (selectedNums.includes(currentNum)) {
+        selectedNums = selectedNums.filter(num => num !== currentNum)
+        e.target.style.color = 'black'
+      }
+      else {
+        selectedNums.push(currentNum)
+        e.target.style.color = 'red'
+      }
+
+      const span = document.querySelector('span')
+      let sum = 0
+      selectedNums.forEach(num => sum += num)
+      const average = sum / selectedNums.length
+      span.innerText = isNaN(average) ? '' : average
+    })
+  </script>
+</body>
+
+</html>
