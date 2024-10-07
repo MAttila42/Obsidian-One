@@ -1,0 +1,12 @@
+10
+Wells d 7
+Lang d 2
+Duncan p 4
+Knapp d 3
+Flores a 8
+Pratt a 7
+Frye p 1
+Olson d 4
+Villa d 2
+Boone d 16
+8
