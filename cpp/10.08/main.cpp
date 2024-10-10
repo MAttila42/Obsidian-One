@@ -11,9 +11,3 @@ int main()
     std::cout << v.size() << ", " << v.capacity() << std::endl;
   }
 }
-
-// Házi:
-// Csináljunk egy listát és egy vektort
-// Olvassunk be inputról elemeket és push_back-eljük (10 millió elemet)
-// Miután mindent beolvastunk, menjünk végig a listán és a vektoron és írjuk ki az elemek összegét
-// Melyik a gyorsabb? (time parancs)
