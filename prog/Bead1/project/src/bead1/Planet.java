@@ -65,14 +65,11 @@ public class Planet {
         for (int i = 0; i < this.simDays; i++) {
             System.out.println((i + 1) + ". day");
             System.out.println(this.toString() + "\n");
-            nextDay();
+            nextDay();  
         }
     }
 
-    /**
-     * Simulates a day on the planet
-     */
-    public void nextDay() {
+    private void nextDay() {
         int demand = 0;
         for (Plant plant : plants) {
             if (plant.isAlive()) {
