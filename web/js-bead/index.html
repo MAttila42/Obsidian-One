@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Railways</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body class="p-10 font-sans">
+    <div id="menu" class="flex flex-col justify-center items-center m-auto gap-6">
+      <h1 class="text-6xl">Railways</h1>
+      <form class="w-full m-auto flex flex-col justify-center items-center gap-6 max-w-200">
+        <input class="text-3xl w-100" type="text" name="name" id="name" />
+        <div class="text-xl">
+          <input type="radio" name="diff" id="easy" value="easy" checked />
+          <label for="easy">Easy</label>
+          <input type="radio" name="diff" id="hard" value="hard" />
+          <label for="hard">Hard</label>
+        </div>
+        <div class="flex gap-4">
+          <input type="button" class="text-2xl px-8 py-4 font-sans" id="desc-btn" value="Leírás" />
+          <input type="button" class="text-2xl px-8 py-4 font-sans" id="start-btn" value="Játék Indítása" />
+        </div>
+      </form>
+      <div id="desc" class="max-w-600px hidden">
+        <h1>A királyság vasúthálózata</h1>
+        <p>
+          Nekeresdországban Nevenincs király szeretne egy körvasutat építeni, amely bejárja a birodalmának minden
+          szegletét. A feladat megvalósítása Furfangra, az udvari tanácsosra vár, akinek a munkáját nehezíti a királyság
+          változatos tája. Segítsünk Furfangnak megtervezni a királyság vasúthálózatához tartozó térképet!
+        </p>
+        <p>
+          A játék különböző méretű négyzetrácsos hálón játszódhat, ahol a célunk az, hogy egy összefüggő körvasútvonalat
+          alkossunk úgy, hogy minden olyan helyre eljusson a vonat, ahova lehetséges.
+        </p>
+        <p>A térképen több különböző típusú mező található, melyek a játék kezdetén látszódnak a térképen:</p>
+        <ul>
+          <li>Üres mező - Ebben a cellában a vasútvonal a belépési irányon kívül maradék három irányba tud haladni.</li>
+          <li>Híd mező - Ezen a mezőn a vasútvonalat csak a híd által megadott egyenes írányban lehet megépíteni.</li>
+          <li>
+            Hegy mező - Ezeken a mezőkön a sziklák a cellának két szomszédos kijáratát lezárják, így csak 90°-ban
+            elfordulva lehet továbbhaladni.
+          </li>
+          <li>Oázis mező - Erre a cellára nem lehet vasutat építeni.</li>
+        </ul>
+        <p>
+          Mivel szeretnénk a vasúthálózat alapanyagán spórolni, így a vasúthálózat sehol nem keresztezheti önmagát,
+          sehol nem ágazhat el, és nem haladhat át többször egy cellán!
+        </p>
+        <p>
+          A térkép alapja a szinttől függően egy 5x5-ös (Könnyű), 7x7-es (Nehéz), négyzetrács. A térképek a pályák
+          nehézségi szintjeiktől függően tartalmaznak különböző számú hegyeket, hidakat, oázisokat és üres mezőket.
+        </p>
+        <p>
+          Vasútelemeket a bal egérgombot lenyomva tartva és így végighúzva a cellákon lehet lehelyezni. Törölni a jobb
+          gombbal lehet.
+        </p>
+        <p>A játéknak akkor van vége ha az egész pályán átívelő vasútvonal szakadásmentesen elkészült.</p>
+      </div>
+    </div>
+    <div id="game" class="hidden">asd</div>
+    <script src="main.js"></script>
+  </body>
+</html>
