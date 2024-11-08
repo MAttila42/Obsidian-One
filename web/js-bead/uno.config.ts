@@ -14,6 +14,10 @@ export default defineConfig({
       outFile: './style.css',
     },
   },
+  preflights: [{
+    getCSS: () => `
+    `,
+  }],
   presets: [
     presetUno(),
     presetWebFonts({

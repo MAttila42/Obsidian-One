@@ -11,7 +11,7 @@
     <div id="menu" class="flex flex-col justify-center items-center m-auto gap-6">
       <h1 class="text-6xl">Railways</h1>
       <form class="w-full m-auto flex flex-col justify-center items-center gap-6 max-w-200">
-        <input class="text-3xl w-100" type="text" name="name" id="name" />
+        <input class="text-3xl w-100" type="text" name="name" id="nameInput" placeholder="Add meg a neved" />
         <div class="text-xl">
           <input type="radio" name="diff" id="easy" value="easy" checked />
           <label for="easy">Easy</label>
@@ -53,13 +53,25 @@
           nehézségi szintjeiktől függően tartalmaznak különböző számú hegyeket, hidakat, oázisokat és üres mezőket.
         </p>
         <p>
-          Vasútelemeket a bal egérgombot lenyomva tartva és így végighúzva a cellákon lehet lehelyezni. Törölni a jobb
-          gombbal lehet.
+          Vasútelemeket a bal egérgombot lenyomva tartva és így végighúzva a cellákon lehet lehelyezni. Egyetlen cella
+          sínjét szimpla kattintással lehet változtatni. Törölni a jobb gombbal lehet.
         </p>
         <p>A játéknak akkor van vége ha az egész pályán átívelő vasútvonal szakadásmentesen elkészült.</p>
       </div>
     </div>
-    <div id="game" class="hidden">asd</div>
-    <script src="main.js"></script>
+    <div id="game" class="hidden">
+      <div class="w-full flex gap-10">
+        <div class="flex flex-col justify-center items-center flex-grow-1">
+          <h1 id="name" class="text-6xl"></h1>
+          <h2 id="timer"></h2>
+        </div>
+        <div>
+          <div id="board" class="select-none"></div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="levels.js"></script>
+    <script type="module" src="main.js"></script>
+    <script type="module" src="tiles.js"></script>
   </body>
 </html>
