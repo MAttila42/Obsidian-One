@@ -20,7 +20,8 @@
         </div>
         <div class="flex gap-4">
           <input type="button" class="text-2xl px-8 py-4 font-sans" id="desc-btn" value="Leírás" />
-          <input type="button" class="text-2xl px-8 py-4 font-sans" id="start-btn" value="Játék Indítása" />
+          <input type="button" class="text-2xl px-8 py-4 font-sans" id="load-btn" disabled value="Mentés betöltése" />
+          <input type="button" class="text-2xl px-8 py-4 font-sans" id="start-btn" disabled value="Játék Indítása" />
         </div>
       </form>
       <div id="desc" class="max-w-600px hidden">
@@ -64,14 +65,16 @@
         <div class="flex flex-col justify-center items-center flex-grow-1">
           <h1 id="name" class="text-6xl"></h1>
           <h2 id="timer"></h2>
+          <button id="save-btn" class="text-2xl px-8 py-4 font-sans">Mentés</button>
         </div>
         <div>
           <div id="board" class="select-none"></div>
         </div>
       </div>
     </div>
+    <script type="module" src="game.js"></script>
     <script type="module" src="levels.js"></script>
-    <script type="module" src="main.js"></script>
     <script type="module" src="tiles.js"></script>
+    <script type="module" src="ui.js"></script>
   </body>
 </html>

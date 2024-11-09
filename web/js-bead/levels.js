@@ -1,3 +1,5 @@
+/* eslint-disable eslint-comments/no-unlimited-disable */
+/* eslint-disable */
 export const easyLevels = [
   [
     'e0', 'm1', 'e0', 'e0', 'o0',

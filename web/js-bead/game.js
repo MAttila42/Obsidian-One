@@ -1,43 +1,29 @@
 import { easyLevels, hardLevels } from './levels.js'
 import { tiles } from './tiles.js'
 
+let time = 0
+let oasises = 0
+let rails = 0
+let n
 const lastTiles = []
 
-document.querySelector('#desc-btn').addEventListener('click', () => {
-  const desc = document.querySelector('#desc')
-  desc.classList.toggle('hidden')
-})
-
-document.querySelector('#start-btn').addEventListener('click', () => {
-  if (isValid()) {
-    switchView()
-    startGame()
-  }
-})
-
-function isValid() {
-  return document.querySelector('#nameInput').value !== ''
+export function getTime() {
+  return time
 }
 
-function switchView() {
-  const menu = document.querySelector('#menu')
-  const game = document.querySelector('#game')
-  menu.classList.toggle('hidden')
-  menu.classList.toggle('flex')
-  game.classList.toggle('hidden')
+export function setTime(t) {
+  time = t
 }
 
-function startGame() {
+export function startGame() {
   const name = document.querySelector('#nameInput').value
-  const timer = document.querySelector('#timer')
   const board = document.querySelector('#board')
 
+  board.innerHTML = ''
   document.querySelector('#name').textContent = name
-  timer.textContent = '00:00'
 
   const level = Math.floor(Math.random() * 5)
   const isEasy = document.querySelector('#easy').checked
-  let n
   if (isEasy)
     n = 5
   else
@@ -52,12 +38,30 @@ function startGame() {
     }
     board.appendChild(row)
   }
+}
 
-  let time = 0
-  setInterval(() => {
+export function startTimer() {
+  const timer = document.querySelector('#timer')
+  timer.textContent = timeToString(time)
+  const interval = setInterval(() => {
     time++
-    timer.textContent = `${Math.floor(time / 60).toString().padStart(2, '0')}:${(time % 60).toString().padStart(2, '0')}`
+    timer.textContent = timeToString(time)
   }, 1000)
+  return interval
+}
+
+export function loadListeners() {
+  const tiles = document.querySelectorAll('img')
+  for (const tile of tiles) {
+    tile.addEventListener('mousedown', tileClick)
+    tile.addEventListener('mouseenter', tileHover)
+    tile.addEventListener('contextmenu', e => e.preventDefault())
+    tile.setAttribute('draggable', false)
+  }
+}
+
+function timeToString(time) {
+  return `${Math.floor(time / 60).toString().padStart(2, '0')}:${(time % 60).toString().padStart(2, '0')}`
 }
 
 function getLevelTile(isEasy, level, x, y, n) {
@@ -66,10 +70,12 @@ function getLevelTile(isEasy, level, x, y, n) {
   const tile = tiles[tileCode[0]]
   const rotation = tileCode[1]
 
+  if (tile === 'oasis')
+    oasises++
+
   const image = document.createElement('img')
   image.addEventListener('mousedown', tileClick)
   image.addEventListener('mouseenter', tileHover)
-  // image.addEventListener('mouseleave', updateLastTile)
   image.addEventListener('contextmenu', e => e.preventDefault())
   image.setAttribute('draggable', false)
   image.src = `assets/tiles/${tile}.png`
@@ -84,6 +90,7 @@ function getLevelTile(isEasy, level, x, y, n) {
 function tileClick(e) {
   if (e.buttons === 1) {
     switchRail(e.target)
+    checkSolution()
   }
   else if (e.buttons === 2) {
     removeRail(e.target)
@@ -94,6 +101,7 @@ function switchRail(tile) {
   const id = tile.id.split('-')
   let type = id[0]
   let rotation = Number.parseInt(id[1])
+  const rail = id[2] === 'true'
 
   if (type === 'straight') {
     if (rotation === 1) {
@@ -117,11 +125,17 @@ function switchRail(tile) {
     type = 'straight'
   }
 
-  if (type !== 'oasis')
+  if (type !== 'oasis') {
     tile.src = `assets/tiles/${type}_rail.png`
 
+    if (!rail)
+      rails++
+  }
+
   tile.id = `${type}-${rotation}-true-${id[3]}-${id[4]}`
-  tile.style.transform = `rotate(${rotation * 90}deg)`
+
+  if (type === 'straight' || type === 'curve')
+    tile.style.transform = `rotate(${rotation * 90}deg)`
 
   lastTiles.length = 0
   lastTiles.unshift(tile)
@@ -130,6 +144,7 @@ function switchRail(tile) {
 function tileHover(e) {
   if (e.buttons === 1) {
     placeRail(e.target)
+    checkSolution()
   }
   else if (e.buttons === 2) {
     removeRail(e.target)
@@ -140,11 +155,16 @@ function placeRail(tile) {
   const id = tile.id.split('-')
   let type = id[0]
   let rotation = Number.parseInt(id[1])
+  const rail = id[2] === 'true'
 
   if (type === 'curve' || type === 'empty')
     type = 'straight'
-  if (type !== 'oasis')
+  if (type !== 'oasis') {
     tile.src = `assets/tiles/${type}_rail.png`
+
+    if (!rail)
+      rails++
+  }
 
   lastTiles.unshift(tile)
   lastTiles.length = 3
@@ -171,9 +191,13 @@ function placeRail(tile) {
 function removeRail(tile) {
   const id = tile.id.split('-')
   let type = id[0]
+  const rail = id[2] === 'true'
 
   if (type === 'straight' || type === 'curve')
     type = 'empty'
+
+  if (rail)
+    rails--
 
   tile.src = `assets/tiles/${type}.png`
   tile.id = `${type}-${id[1]}-false-${id[3]}-${id[4]}`
@@ -207,29 +231,29 @@ function updateLastTile() {
     if (x1 - x3 === 1) {
       if (y1 - y3 === 1) {
         if (x1 === x2)
-          rotation = 3 //
+          rotation = 3
         else
-          rotation = 1 //
+          rotation = 1
       }
       else {
         if (x1 === x2)
-          rotation = 2 //
+          rotation = 2
         else
-          rotation = 0 //
+          rotation = 0
       }
     }
     else {
       if (y1 - y3 === 1) {
         if (x1 === x2)
-          rotation = 0 //
+          rotation = 0
         else
-          rotation = 2 //
+          rotation = 2
       }
       else {
         if (x1 === x2)
-          rotation = 1 //
+          rotation = 1
         else
-          rotation = 3 //
+          rotation = 3
       }
     }
   }
@@ -243,4 +267,12 @@ function updateLastTile() {
 function getCoords(tile) {
   const id = tile.id.split('-')
   return [id[3], id[4]]
+}
+
+function checkSolution() {
+  if (rails !== n * n - oasises)
+    return
+
+  const board = document.querySelector('#board')
+  const tiles = board.querySelectorAll('img')
 }

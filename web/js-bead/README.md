@@ -33,6 +33,6 @@ Alap feladatok (12 pont)
 
 Plusz feladatok (5 pont)
 
-- [ ] Mentés: A játék állapota játék közben elmenthető, az oldal újra megnyitása után visszatölthető a legutóbb mentett állapot (1 pont)
+- [x] Mentés: A játék állapota játék közben elmenthető, az oldal újra megnyitása után visszatölthető a legutóbb mentett állapot (1 pont)
 - [ ] Mentés: A toplisták LocalStorageban elmentődnek, az oldal újratöltése után is elérhetőek (2 pont)
 - [x] Elemek lehelyezése: pályarajzolás vonalhúzással (egérgombot lenyomva tartva mozogni a cellákon) (2 pont)
