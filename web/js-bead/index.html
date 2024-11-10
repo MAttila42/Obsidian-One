@@ -7,18 +7,17 @@
     <link rel="stylesheet" href="style.css" />
   </head>
 
-  <body class="p-10 font-sans">
+  <body class="m-10 font-sans">
     <div id="menu" class="flex flex-col justify-center items-center m-auto gap-6">
       <h1 class="text-6xl">Railways</h1>
       <form class="w-full m-auto flex flex-col justify-center items-center gap-6 max-w-200">
-        <input class="text-3xl w-100" type="text" name="name" id="nameInput" placeholder="Add meg a neved" />
-        <div class="text-xl">
-          <input type="radio" name="diff" id="easy" value="easy" checked />
-          <label for="easy">Easy</label>
-          <input type="radio" name="diff" id="hard" value="hard" />
-          <label for="hard">Hard</label>
+        <input class="font-sans text-3xl w-100" type="text" name="name" id="nameInput" placeholder="Add meg a neved" />
+        <div class="flex text-3xl gap-1">
+          <label for="easy" class="w-30 text-right">Könnyű</label>
+          <input type="button" name="easy" id="difficulty" />
+          <label for="easy" class="w-30">Nehéz</label>
         </div>
-        <div class="flex gap-4">
+        <div class="flex flex-wrap justify-center gap-4">
           <input type="button" class="text-2xl px-8 py-4 font-sans" id="desc-btn" value="Leírás" />
           <input type="button" class="text-2xl px-8 py-4 font-sans" id="load-btn" disabled value="Mentés betöltése" />
           <input type="button" class="text-2xl px-8 py-4 font-sans" id="start-btn" disabled value="Játék Indítása" />
@@ -61,20 +60,24 @@
       </div>
     </div>
     <div id="game" class="hidden">
-      <div class="w-full flex gap-10">
+      <div class="w-full flex flex-col-reverse justify-center gap-10 md:flex-row">
         <div class="flex flex-col justify-center items-center flex-grow-1">
           <h1 id="name" class="text-6xl"></h1>
           <h2 id="timer"></h2>
           <button id="save-btn" class="text-2xl px-8 py-4 font-sans">Mentés</button>
+          <div id="over-btns" class="hidden">
+            <div class="flex gap-5">
+              <button id="lb-btn" class="text-2xl px-8 py-4 font-sans">Toplista</button>
+              <button id="back-btn" class="text-2xl px-8 py-4 font-sans">Vissza</button>
+            </div>
+          </div>
         </div>
         <div>
-          <div id="board" class="select-none"></div>
+          <div id="board" class="select-none outline-black outline-3 outline-solid"></div>
         </div>
       </div>
+      <ol id="leaderboard" class="hidden"></ol>
     </div>
-    <script type="module" src="game.js"></script>
-    <script type="module" src="levels.js"></script>
-    <script type="module" src="tiles.js"></script>
-    <script type="module" src="ui.js"></script>
+    <script type="module" src="./src/ui.js"></script>
   </body>
 </html>
