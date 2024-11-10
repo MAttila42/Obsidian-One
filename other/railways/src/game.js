@@ -64,7 +64,7 @@ function getLevelTile(isEasy, level, x, y, n) {
   image.addEventListener('mouseenter', tileHover)
   image.addEventListener('contextmenu', e => e.preventDefault())
   image.setAttribute('draggable', false)
-  image.src = `/assets/tiles/${tile}.png`
+  image.src = `./assets/tiles/${tile}.png`
   image.id = `${tile}-${rotation}-false-${x}-${y}` // type-rotation-rail-x-y
   image.style.width = `${(screen - 80) / n}px`
   image.style.transform = `rotate(${rotation * 90}deg)`
@@ -113,7 +113,7 @@ function switchRail(tile) {
     type = 'straight'
   }
 
-  tile.src = `/assets/tiles/${type}_rail.png`
+  tile.src = `./assets/tiles/${type}_rail.png`
   tile.id = `${type}-${rotation}-true-${id[3]}-${id[4]}`
 
   if (type === 'straight' || type === 'curve')
@@ -144,7 +144,7 @@ function placeRail(tile) {
 
   if (type === 'curve' || type === 'empty')
     type = 'straight'
-  tile.src = `/assets/tiles/${type}_rail.png`
+  tile.src = `./assets/tiles/${type}_rail.png`
 
   lastTiles.unshift(tile)
   lastTiles.length = 3
@@ -182,7 +182,7 @@ function removeRail(tile) {
     rotation = 0
   }
 
-  tile.src = `/assets/tiles/${type}.png`
+  tile.src = `./assets/tiles/${type}.png`
   tile.id = `${type}-${rotation}-false-${id[3]}-${id[4]}`
 }
 
@@ -192,7 +192,7 @@ function updateLastTile() {
   const [type, rotation] = calcMiddle(lastTiles)
 
   if (type !== 'oasis') {
-    tile.src = `/assets/tiles/${type}_rail.png`
+    tile.src = `./assets/tiles/${type}_rail.png`
     tile.id = `${type}-${rotation}-true-${id[3]}-${id[4]}`
     tile.style.transform = `rotate(${rotation * 90}deg)`
   }
