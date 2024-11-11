@@ -268,11 +268,12 @@ function gameOver() {
   overlay.style.left = '0'
   overlay.style.justifyContent = 'center'
   overlay.style.alignItems = 'center'
+  overlay.style.textAlign = 'center'
   overlay.style.backgroundColor = '#FFFFFF80'
   board.appendChild(overlay)
 
   const message = document.createElement('h1')
-  message.textContent = 'Game Over'
+  message.textContent = 'Nyertél!'
   message.style.fontSize = '4em'
   overlay.appendChild(message)
 }
