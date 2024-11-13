@@ -1,0 +1,10 @@
+{
+  "files.associations": {
+    "*.embeddedhtml": "html",
+    "*.css": "css",
+    "string": "cpp",
+    "format": "cpp",
+    "xstring": "cpp",
+    "ostream": "cpp"
+  }
+}

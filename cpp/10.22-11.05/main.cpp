@@ -27,9 +27,25 @@ int main()
 
   const rational one_third(1, 3);
   const rational three(3);
-
   display(one_third);
   std::cout << std::endl;
   display(three);
+  std::cout << std::endl;
+
+  rational one = one_third * three;
+  display(one);
+  std::cout << std::endl;
+
+  one *= three;
+  display(one);
+  std::cout << std::endl;
+
+  ++one;
+  display(one);
+  std::cout << std::endl;
+
+  display(one++);
+  std::cout << std::endl;
+  display(one);
   std::cout << std::endl;
 }
