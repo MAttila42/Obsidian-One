@@ -2,6 +2,7 @@
 #define RATIONAL_HPP
 
 #include <cassert>
+#include <iostream>
 
 class rational
 {
@@ -12,7 +13,7 @@ private:
 public:
   // invariant: _denominator != 0
 
-  rational(int num = 0, int denom = 1)
+  /* implicit */ rational(int num = 0, int denom = 1)
       : numerator(num), denominator(denom)
   {
     assert(denom != 0);
@@ -56,11 +57,18 @@ public:
     return result;
   }
 
+  friend std::ostream &operator<<(std::ostream &, const rational &);
+
   bool operator==(const rational &rhs) const
   {
     return this->getNumerator() == rhs.getNumerator() &&
            this->getDenominator() == rhs.getDenominator();
   }
 };
+
+inline std::ostream &operator<<(std::ostream &out, const rational &r)
+{
+  return out << r.numerator << '/' << r.denominator;
+}
 
 #endif
