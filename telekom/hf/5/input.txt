@@ -1,0 +1,1 @@
+r6 ip addr add 38.0.0.254/8 dev r6-eth0
