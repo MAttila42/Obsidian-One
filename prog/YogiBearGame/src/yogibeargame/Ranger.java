@@ -42,7 +42,14 @@ public class Ranger extends Sprite {
 
     @Override
     public boolean collidesWith(Sprite sprite) {
-        return xDistanceFrom(sprite) < SIZE - 1
-                && yDistanceFrom(sprite) < SIZE - 1;
+        int dx = xDistanceFrom(sprite);
+        int dy = yDistanceFrom(sprite);
+        boolean isX = xDistanceFrom(sprite) < SIZE;
+        boolean isY = yDistanceFrom(sprite) < SIZE;
+        boolean isBoth = isX && isY;
+        if (isBoth) {
+           int what = 0;
+        }
+        return isBoth;
     }
 }

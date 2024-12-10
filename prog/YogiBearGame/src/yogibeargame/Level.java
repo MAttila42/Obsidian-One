@@ -2,8 +2,9 @@ package yogibeargame;
 
 import java.awt.Graphics2D;
 import java.io.BufferedReader;
-import java.io.FileReader;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.util.ArrayList;
 
 /**
@@ -32,6 +33,11 @@ public class Level {
         return this.level;
     }
 
+    public void setLevel(int level) {
+        this.level = level;
+        loadLevel();
+    }
+
     private void loadLevel() {
         this.walls.clear();
         this.rangers.clear();
@@ -52,7 +58,8 @@ public class Level {
 
         try {
             String fileName = "resources/levels/lvl" + this.level + ".txt";
-            BufferedReader br = new BufferedReader(new FileReader(fileName));
+            InputStream inputStream = getClass().getClassLoader().getResourceAsStream(fileName);
+            BufferedReader br = new BufferedReader(new InputStreamReader(inputStream));
             for (int y = 0; y < 14; y++) {
                 String line = br.readLine();
                 for (int x = 0; x < 20; x++) {
@@ -90,22 +97,27 @@ public class Level {
 
     public void moveRangers() {
         for (Ranger ranger : rangers) {
-            if (ranger.getMoveAxis() == 'x') {
-                ranger.setX(
-                        ranger.getX()
-                        + ranger.getMoveDirection()
-                        * RANGER_SPEED);
-            } else {
-                ranger.setY(
-                        ranger.getY()
-                        + ranger.getMoveDirection()
-                        * RANGER_SPEED);
-            }
+            moveRanger(ranger);
+        }
+    }
 
-            Wall colliding = collidingWall(ranger);
-            if (colliding != null) {
-                ranger.flipDirection();
-            }
+    private void moveRanger(Ranger ranger) {
+        if (ranger.getMoveAxis() == 'x') {
+            ranger.setX(
+                    ranger.getX()
+                    + ranger.getMoveDirection()
+                    * RANGER_SPEED);
+        } else {
+            ranger.setY(
+                    ranger.getY()
+                    + ranger.getMoveDirection()
+                    * RANGER_SPEED);
+        }
+
+        Wall colliding = collidingWall(ranger);
+        if (colliding != null) {
+            ranger.flipDirection();
+            moveRanger(ranger);
         }
     }
 
@@ -121,7 +133,7 @@ public class Level {
     public void updateBaskets(Yogi yogi) {
         this.baskets.removeIf(b -> b.collidesWith(yogi));
     }
-    
+
     public boolean isFinished() {
         return this.baskets.isEmpty();
     }
@@ -136,12 +148,7 @@ public class Level {
     }
 
     public void nextLevel() {
-        this.level = level % 10 + 1;
-        loadLevel();
-    }
-    
-    public void restart() {
-        this.level = 1;
+        this.level++;
         loadLevel();
     }
 }

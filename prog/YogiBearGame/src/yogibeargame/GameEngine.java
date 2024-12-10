@@ -7,6 +7,7 @@ import java.awt.Graphics2D;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
+import java.sql.SQLException;
 import javax.swing.AbstractAction;
 import javax.swing.JPanel;
 import javax.swing.KeyStroke;
@@ -27,8 +28,10 @@ public class GameEngine extends JPanel {
     private final Timer newFrameTimer;
     private final Timer timer;
 
-    private int moveX;
-    private int moveY;
+    private boolean moveUp;
+    private boolean moveDown;
+    private boolean moveRight;
+    private boolean moveLeft;
     private int lives;
     private int time;
 
@@ -39,38 +42,77 @@ public class GameEngine extends JPanel {
         this.yogi = new Yogi();
         this.level = new Level();
         this.newFrameTimer = new Timer(1000 / FPS, new NewFrameListener());
-        this.timer = new Timer(1000, new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                time++;
-            }
+        this.timer = new Timer(1000, e -> {
+            time++;
         });
 
-        this.moveX = 0;
-        this.moveY = 0;
+        this.moveUp = false;
+        this.moveDown = false;
+        this.moveRight = false;
+        this.moveLeft = false;
         this.lives = 3;
 
         this.getInputMap().put(KeyStroke.getKeyStroke(KeyEvent.VK_W, 0, false), "w down");
-        this.getActionMap().put("w down", new MoveY(-SPEED));
+        this.getActionMap().put("w down", new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                moveUp = true;
+            }
+        });
         this.getInputMap().put(KeyStroke.getKeyStroke(KeyEvent.VK_W, 0, true), "w up");
-        this.getActionMap().put("w up", new MoveY(0));
+        this.getActionMap().put("w up", new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                moveUp = false;
+            }
+        });
         this.getInputMap().put(KeyStroke.getKeyStroke(KeyEvent.VK_S, 0, false), "s down");
-        this.getActionMap().put("s down", new MoveY(SPEED));
+        this.getActionMap().put("s down", new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                moveDown = true;
+            }
+        });
         this.getInputMap().put(KeyStroke.getKeyStroke(KeyEvent.VK_S, 0, true), "s up");
-        this.getActionMap().put("s up", new MoveY(0));
+        this.getActionMap().put("s up", new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                moveDown = false;
+            }
+        });
         this.getInputMap().put(KeyStroke.getKeyStroke(KeyEvent.VK_A, 0, false), "a down");
-        this.getActionMap().put("a down", new MoveX(-SPEED));
+        this.getActionMap().put("a down", new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                moveLeft = true;
+            }
+        });
         this.getInputMap().put(KeyStroke.getKeyStroke(KeyEvent.VK_A, 0, true), "a up");
-        this.getActionMap().put("a up", new MoveX(0));
+        this.getActionMap().put("a up", new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                moveLeft = false;
+            }
+        });
         this.getInputMap().put(KeyStroke.getKeyStroke(KeyEvent.VK_D, 0, false), "d down");
-        this.getActionMap().put("d down", new MoveX(SPEED));
+        this.getActionMap().put("d down", new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                moveRight = true;
+            }
+        });
         this.getInputMap().put(KeyStroke.getKeyStroke(KeyEvent.VK_D, 0, true), "d up");
-        this.getActionMap().put("d up", new MoveX(0));
+        this.getActionMap().put("d up", new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                moveRight = false;
+            }
+        });
 
         this.newFrameTimer.start();
         this.timer.start();
     }
-    
+
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -92,20 +134,49 @@ public class GameEngine extends JPanel {
         g.drawString(String.join("    ", levelText, livesText, timeText), 14, 14 * 40 + 26);
     }
 
+    public void restart() {
+        yogi.setX(40);
+        yogi.setY(40);
+        this.lives = 3;
+        this.time = 0;
+        this.timer.restart();
+        this.newFrameTimer.restart();
+        this.level.setLevel(1);
+    }
+
     class NewFrameListener implements ActionListener {
 
         @Override
         public void actionPerformed(ActionEvent e) {
-            yogi.setX(yogi.getX() + moveX);
-            yogi.setY(yogi.getY() + moveY);
-
+            if (moveRight) {
+                yogi.setX(yogi.getX() + SPEED);
+            }
+            if (moveLeft) {
+                yogi.setX(yogi.getX() - SPEED);
+            }
             Wall colliding = level.collidingWall(yogi);
             if (colliding != null) {
-                if (moveX != 0) {
-                    yogi.setX(yogi.getX() - moveX);
+                if (moveRight) {
+                    yogi.setX(yogi.getX() + yogi.xDistanceFrom(colliding));
                 }
-                if (moveY != 0) {
-                    yogi.setY(yogi.getY() - moveY);
+                if (moveLeft) {
+                    yogi.setX(yogi.getX() - yogi.xDistanceFrom(colliding));
+                }
+            }
+
+            if (moveUp) {
+                yogi.setY(yogi.getY() - SPEED);
+            }
+            if (moveDown) {
+                yogi.setY(yogi.getY() + SPEED);
+            }
+            colliding = level.collidingWall(yogi);
+            if (colliding != null) {
+                if (moveUp) {
+                    yogi.setY(yogi.getY() - yogi.yDistanceFrom(colliding));
+                }
+                if (moveDown) {
+                    yogi.setY(yogi.getY() + yogi.yDistanceFrom(colliding));
                 }
             }
 
@@ -113,14 +184,32 @@ public class GameEngine extends JPanel {
 
             if (level.isCaught(yogi)) {
                 if (--lives == 0) {
-                    lives = 3;
-                    level.restart();
+                    newFrameTimer.stop();
+                    try {
+                        new Leaderboard().save(level.getLevel(), time);
+                    } catch (SQLException ex) {
+                        System.out.println(ex.getMessage());
+                    }
+                } else {
+                    try {
+                        Thread.sleep(1000);
+                    } catch (InterruptedException ex) {
+                        System.out.println(ex.getMessage());
+                    }
                 }
                 yogi.setX(40);
                 yogi.setY(40);
             }
 
             if (level.isFinished()) {
+                if (level.getLevel() == 10) {
+                    newFrameTimer.stop();
+                    try {
+                        new Leaderboard().save(level.getLevel() + 1, time);
+                    } catch (SQLException ex) {
+                        System.out.println(ex.getMessage());
+                    }
+                }
                 level.nextLevel();
                 yogi.setX(40);
                 yogi.setY(40);
@@ -129,34 +218,6 @@ public class GameEngine extends JPanel {
             level.moveRangers();
 
             repaint();
-        }
-    }
-
-    class MoveX extends AbstractAction {
-
-        private int dx;
-
-        public MoveX(int value) {
-            this.dx = value;
-        }
-
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            moveX = dx;
-        }
-    }
-
-    class MoveY extends AbstractAction {
-
-        private int dy;
-
-        public MoveY(int value) {
-            this.dy = value;
-        }
-
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            moveY = dy;
         }
     }
 }
