@@ -18,23 +18,35 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 /**
+ * The leaderboard class. It manages the leaderboard logic, database connections and queries.
  *
  * @author X5TGH1
  */
 public class Leaderboard {
 
-    private final String CONN_STR2 = "jdbc:derby://localhost:1527/yogidb;";
-    private final String CONN_STR = "jdbc:oracle:thin:@(description=(retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.eu-frankfurt-1.oraclecloud.com))(connect_data=(service_name=gb7ac41703f4392_yogidb_high.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))";
-    private final String USER = "ADMIN";
-    private final String PASSWORD = "X!d;?^3Fpc_l8pt";
+    private final String CONN_STR = "jdbc:derby://localhost:1527/yogidb;";
+//    private final String CONN_STR = "jdbc:oracle:thin:@(description=(retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.eu-frankfurt-1.oraclecloud.com))(connect_data=(service_name=gb7ac41703f4392_yogidb_high.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))";
+//    private final String USER = "ADMIN";
+//    private final String PASSWORD = "X!d;?^3Fpc_l8pt";
     
     private final Connection connection;
 
+    /**
+     * Default constructor for the leaderboard class. It initializes the database connection.
+     * 
+     * @throws SQLException if a database access error occurs
+     */
     public Leaderboard() throws SQLException {
-        this.connection = DriverManager.getConnection(CONN_STR, USER, PASSWORD);
-//        this.connection = DriverManager.getConnection(CONN_STR2);
+//        this.connection = DriverManager.getConnection(CONN_STR, USER, PASSWORD);
+        this.connection = DriverManager.getConnection(CONN_STR);
     }
 
+    /**
+     * Show a dialog to save the player's score.
+     * 
+     * @param level the level number
+     * @param time the time in seconds
+     */
     public void save(int level, int time) {
         JFrame frame = new JFrame("Save your score");
         frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -67,6 +79,9 @@ public class Leaderboard {
         frame.setVisible(true);
     }
 
+    /**
+     * Show the leaderboard dialog.
+     */
     public void show() {
         JFrame frame = new JFrame("Leaderboard");
         frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -93,6 +108,12 @@ public class Leaderboard {
         frame.setVisible(true);
     }
 
+    /**
+     * Save the player's score to the database.
+     * 
+     * @param record the game record to save
+     * @throws SQLException if a database access error occurs
+     */
     private void saveRecord(GameRecord record) throws SQLException {
         GameRecord oldRecord = getRecord(record.getName());
         if (oldRecord == null) {
@@ -108,6 +129,12 @@ public class Leaderboard {
         }
     }
 
+    /**
+     * Get the top 10 records from the database.
+     * 
+     * @return the top 10 records
+     * @throws SQLException if a database access error occurs
+     */
     private ArrayList<GameRecord> getLeaderboard() throws SQLException {
         String query = "SELECT * FROM LEADERBOARD "
                 + "ORDER BY LEVELNUMBER DESC, TIMEINSECONDS ASC "
@@ -124,6 +151,13 @@ public class Leaderboard {
         return lb;
     }
 
+    /**
+     * Get the record of the player with the given name.
+     * 
+     * @param name the name of the player
+     * @return the record of the player
+     * @throws SQLException if a database access error occurs
+     */
     private GameRecord getRecord(String name) throws SQLException {
         String query = "SELECT * FROM LEADERBOARD WHERE PLAYERNAME=?";
         PreparedStatement statement = this.connection.prepareStatement(query);
@@ -139,6 +173,12 @@ public class Leaderboard {
         return null;
     }
 
+    /**
+     * Insert a record into the database.
+     * 
+     * @param record the record to insert
+     * @throws SQLException if a database access error occurs
+     */
     private void insertRecord(GameRecord record) throws SQLException {
         String query = "INSERT INTO LEADERBOARD (PLAYERNAME, LEVELNUMBER, TIMEINSECONDS) VALUES (?, ?, ?)";
         PreparedStatement statement = this.connection.prepareStatement(query);
@@ -148,6 +188,12 @@ public class Leaderboard {
         statement.executeUpdate();
     }
 
+    /**
+     * Delete a record with a given name from the database.
+     * 
+     * @param name the name of the player
+     * @throws SQLException if a database access error occurs
+     */
     private void deleteRecord(String name) throws SQLException {
         String query = "DELETE FROM LEADERBOARD WHERE PLAYERNAME=?";
         PreparedStatement statement = this.connection.prepareStatement(query);

@@ -4,11 +4,15 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 
 /**
+ * The yogi class. It represents the yogi sprite in the game.
  *
  * @author X5TGH1
  */
 public class Yogi extends Sprite {
 
+    /**
+     * Default constructor for the yogi class. It initializes the yogi at the default location.
+     */
     public Yogi() {
         super(1, 1, new Color(123, 63, 0));
     }

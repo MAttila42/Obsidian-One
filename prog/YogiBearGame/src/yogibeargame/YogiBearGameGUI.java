@@ -9,20 +9,21 @@ import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
 
 /**
+ * The GUI class. It manages the game window and the menu bar.
  *
  * @author X5TGH1
  */
 class YogiBearGameGUI {
 
-    private JFrame frame;
-    private GameEngine gameArea;
-
+    /**
+     * Default constructor for the GUI class. It initializes the game window and the menu bar.
+     */
     public YogiBearGameGUI() {
-        frame = new JFrame("Yogi Bear Game");
+        JFrame frame = new JFrame("Yogi Bear Game");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        this.gameArea = new GameEngine();
-        this.gameArea.setPreferredSize(new Dimension(800, 600));
+        GameEngine gameArea = new GameEngine();
+        gameArea.setPreferredSize(new Dimension(800, 600));
         frame.getContentPane().add(gameArea);
 
         JMenuBar menuBar = new JMenuBar();
@@ -33,7 +34,7 @@ class YogiBearGameGUI {
 
         JMenuItem restart = new JMenuItem("Restart");
         restart.addActionListener(e -> {
-            this.gameArea.restart();
+            gameArea.restart();
         });
         gameMenu.add(restart);
 

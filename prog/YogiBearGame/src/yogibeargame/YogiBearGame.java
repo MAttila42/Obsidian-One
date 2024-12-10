@@ -1,6 +1,7 @@
 package yogibeargame;
 
 /**
+ * Main class of the program. It initialises the UI.
  *
  * @author X5TGH1
  */

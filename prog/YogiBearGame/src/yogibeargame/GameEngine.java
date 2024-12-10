@@ -14,13 +14,14 @@ import javax.swing.KeyStroke;
 import javax.swing.Timer;
 
 /**
+ * The game engine class. It manages the game logic and the game window.
  *
  * @author X5TGH1
  */
 public class GameEngine extends JPanel {
 
-    private final int FPS = 60;
-    private final int SPEED = 6;
+    private final int MAX_FPS = 120;
+    private final int SPEED = 3;
 
     private final Color background;
     private final Yogi yogi;
@@ -30,20 +31,28 @@ public class GameEngine extends JPanel {
 
     private boolean moveUp;
     private boolean moveDown;
-    private boolean moveRight;
     private boolean moveLeft;
+    private boolean moveRight;
     private int lives;
     private int time;
+    private int frameCount;
+    private int fps;
 
+    /**
+     * Default constructor for the game engine class. It initializes the game
+     * window and the game logic.
+     */
     public GameEngine() {
         super();
 
         this.background = new Color(144, 238, 144);
         this.yogi = new Yogi();
         this.level = new Level();
-        this.newFrameTimer = new Timer(1000 / FPS, new NewFrameListener());
+        this.newFrameTimer = new Timer(1000 / MAX_FPS, new NewFrameListener());
         this.timer = new Timer(1000, e -> {
             time++;
+            this.fps = this.frameCount;
+            this.frameCount = 0;
         });
 
         this.moveUp = false;
@@ -128,12 +137,16 @@ public class GameEngine extends JPanel {
         int minutes = this.time / 60;
         int seconds = this.time % 60;
         String timeText = String.format("Time: %02d:%02d", minutes, seconds);
+        String fpsText = "FPS: " + this.fps;
 
         g.setColor(Color.WHITE);
         g.setFont(new Font("Monospaced", Font.BOLD, 20));
-        g.drawString(String.join("    ", levelText, livesText, timeText), 14, 14 * 40 + 26);
+        g.drawString(String.join("    ", levelText, livesText, timeText, fpsText), 14, 14 * 40 + 26);
     }
 
+    /**
+     * Restarts the game, setting everything to its initial state.
+     */
     public void restart() {
         yogi.setX(40);
         yogi.setY(40);
@@ -144,6 +157,10 @@ public class GameEngine extends JPanel {
         this.level.setLevel(1);
     }
 
+    /**
+     * Listener class for the new frame timer. It updates the game state and
+     * repaints the game window.
+     */
     class NewFrameListener implements ActionListener {
 
         @Override
@@ -216,6 +233,8 @@ public class GameEngine extends JPanel {
             }
 
             level.moveRangers();
+
+            frameCount++;
 
             repaint();
         }
