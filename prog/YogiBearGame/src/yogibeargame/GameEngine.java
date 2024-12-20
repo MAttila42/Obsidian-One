@@ -12,6 +12,8 @@ import javax.swing.AbstractAction;
 import javax.swing.JPanel;
 import javax.swing.KeyStroke;
 import javax.swing.Timer;
+import java.time.Duration;
+import java.time.LocalTime;
 
 /**
  * The game engine class. It manages the game logic and the game window.
@@ -21,7 +23,7 @@ import javax.swing.Timer;
 public class GameEngine extends JPanel {
 
     private final int MAX_FPS = 120;
-    private final int SPEED = 3;
+    private final int SPEED = 240;
 
     private final Color background;
     private final Yogi yogi;
@@ -37,6 +39,7 @@ public class GameEngine extends JPanel {
     private int time;
     private int frameCount;
     private int fps;
+    private LocalTime lastFrame;
 
     /**
      * Default constructor for the game engine class. It initializes the game
@@ -45,7 +48,7 @@ public class GameEngine extends JPanel {
     public GameEngine() {
         super();
 
-        this.background = new Color(144, 238, 144);
+        this.background = new Color(240, 248, 255);
         this.yogi = new Yogi();
         this.level = new Level();
         this.newFrameTimer = new Timer(1000 / MAX_FPS, new NewFrameListener());
@@ -60,6 +63,7 @@ public class GameEngine extends JPanel {
         this.moveRight = false;
         this.moveLeft = false;
         this.lives = 3;
+        this.lastFrame = LocalTime.now();
 
         this.getInputMap().put(KeyStroke.getKeyStroke(KeyEvent.VK_W, 0, false), "w down");
         this.getActionMap().put("w down", new AbstractAction() {
@@ -155,6 +159,7 @@ public class GameEngine extends JPanel {
         this.timer.restart();
         this.newFrameTimer.restart();
         this.level.setLevel(1);
+        this.lastFrame = LocalTime.now();
     }
 
     /**
@@ -165,11 +170,14 @@ public class GameEngine extends JPanel {
 
         @Override
         public void actionPerformed(ActionEvent e) {
+            Duration dt = Duration.between(lastFrame, LocalTime.now());
+            double speed = SPEED * (dt.toMillis() / 1000.0);
+
             if (moveRight) {
-                yogi.setX(yogi.getX() + SPEED);
+                yogi.setX(yogi.getX() + speed);
             }
             if (moveLeft) {
-                yogi.setX(yogi.getX() - SPEED);
+                yogi.setX(yogi.getX() - speed);
             }
             Wall colliding = level.collidingWall(yogi);
             if (colliding != null) {
@@ -182,10 +190,10 @@ public class GameEngine extends JPanel {
             }
 
             if (moveUp) {
-                yogi.setY(yogi.getY() - SPEED);
+                yogi.setY(yogi.getY() - speed);
             }
             if (moveDown) {
-                yogi.setY(yogi.getY() + SPEED);
+                yogi.setY(yogi.getY() + speed);
             }
             colliding = level.collidingWall(yogi);
             if (colliding != null) {
@@ -232,8 +240,9 @@ public class GameEngine extends JPanel {
                 yogi.setY(40);
             }
 
-            level.moveRangers();
+            level.moveRangers(dt);
 
+            lastFrame = LocalTime.now();
             frameCount++;
 
             repaint();

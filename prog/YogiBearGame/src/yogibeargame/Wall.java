@@ -17,13 +17,13 @@ public class Wall extends Sprite {
      * @param y the y position of the wall
      */
     public Wall(int x, int y) {
-        super(x, y, Color.BLACK);
+        super(x, y, new Color(42, 52, 57));
     }
     
     @Override
     public void draw(Graphics2D g) {
         super.draw(g);
         
-        g.fillRect(x, y, SIZE, SIZE);
+        g.fillRect((int) x, (int) y, SIZE, SIZE);
     }
 }

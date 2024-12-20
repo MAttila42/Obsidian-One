@@ -17,13 +17,13 @@ public class Basket extends Sprite {
      * @param y the y position of the basket
      */
     public Basket(int x, int y) {
-        super(x, y, new Color(230, 168, 23));
+        super(x, y, new Color(232, 172, 65));
     }
     
     @Override
     public void draw(Graphics2D g) {
         super.draw(g);
         
-        g.fillOval(x, y, SIZE, SIZE);
+        g.fillOval((int) x, (int) y, SIZE, SIZE);
     }
 }

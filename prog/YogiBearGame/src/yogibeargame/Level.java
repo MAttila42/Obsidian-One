@@ -5,6 +5,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.time.Duration;
 import java.util.ArrayList;
 
 /**
@@ -14,7 +15,7 @@ import java.util.ArrayList;
  */
 public class Level {
 
-    private final int RANGER_SPEED = 2;
+    private final int RANGER_SPEED = 160;
 
     private final ArrayList<Wall> walls;
     private final ArrayList<Ranger> rangers;
@@ -35,7 +36,7 @@ public class Level {
 
     /**
      * Get the current level number.
-     * 
+     *
      * @return the current level number
      */
     public int getLevel() {
@@ -44,7 +45,7 @@ public class Level {
 
     /**
      * Set the current level number and loads it.
-     * 
+     *
      * @param level the new level number
      */
     public void setLevel(int level) {
@@ -102,7 +103,7 @@ public class Level {
 
     /**
      * Draw all sprites on the level.
-     * 
+     *
      * @param g the graphics object to use for drawing
      */
     public void draw(Graphics2D g) {
@@ -120,38 +121,39 @@ public class Level {
     /**
      * Move all rangers present on the level.
      */
-    public void moveRangers() {
+    public void moveRangers(Duration dt) {
         for (Ranger ranger : rangers) {
-            moveRanger(ranger);
+            moveRanger(ranger, dt);
         }
     }
 
     /**
      * Move a single ranger with collision detection.
      */
-    private void moveRanger(Ranger ranger) {
+    private void moveRanger(Ranger ranger, Duration dt) {
+        double speed = RANGER_SPEED * dt.toMillis() / 1000.0;
         if (ranger.getMoveAxis() == 'x') {
             ranger.setX(
                     ranger.getX()
                     + ranger.getMoveDirection()
-                    * RANGER_SPEED);
+                    * speed);
         } else {
             ranger.setY(
                     ranger.getY()
                     + ranger.getMoveDirection()
-                    * RANGER_SPEED);
+                    * speed);
         }
 
         Wall colliding = collidingWall(ranger);
         if (colliding != null) {
             ranger.flipDirection();
-            moveRanger(ranger);
+            moveRanger(ranger, dt);
         }
     }
 
     /**
      * Check if a sprite is colliding with any wall.
-     * 
+     *
      * @param sprite the sprite to check for collision
      * @return the wall the sprite is colliding with, or null if no collision
      */
@@ -166,7 +168,7 @@ public class Level {
 
     /**
      * Update the baskets on the level.
-     * 
+     *
      * @param yogi the yogi sprite to check for basket collisions
      */
     public void updateBaskets(Yogi yogi) {
@@ -175,7 +177,7 @@ public class Level {
 
     /**
      * Check if the level is finished (aka. all baskets collected).
-     * 
+     *
      * @return true if the level is finished, false otherwise
      */
     public boolean isFinished() {
@@ -184,7 +186,7 @@ public class Level {
 
     /**
      * Check if the yogi sprite is caught by any ranger.
-     * 
+     *
      * @param yogi the yogi sprite to check for ranger collisions
      * @return true if Yogi is caught, false otherwise
      */

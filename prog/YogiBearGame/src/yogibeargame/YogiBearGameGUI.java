@@ -19,7 +19,7 @@ class YogiBearGameGUI {
      * Default constructor for the GUI class. It initializes the game window and the menu bar.
      */
     public YogiBearGameGUI() {
-        JFrame frame = new JFrame("Yogi Bear Game");
+        JFrame frame = new JFrame("Rage Game - Global");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         GameEngine gameArea = new GameEngine();

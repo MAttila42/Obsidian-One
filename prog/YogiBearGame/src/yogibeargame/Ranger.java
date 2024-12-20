@@ -21,7 +21,7 @@ public class Ranger extends Sprite {
      * @param moveAxis the movement axis of the ranger
      */
     public Ranger(int x, int y, char moveAxis) {
-        super(x, y, Color.DARK_GRAY);
+        super(x, y, new Color(226, 61, 40));
 
         this.moveAxis = moveAxis;
         this.moveDirection = 1;
@@ -56,21 +56,13 @@ public class Ranger extends Sprite {
     public void draw(Graphics2D g) {
         super.draw(g);
 
-        g.fillRect(x, y, SIZE, SIZE);
-        g.setColor(Color.RED);
-        g.drawRect(x - SIZE, y - SIZE, SIZE * 3, SIZE * 3);
+        g.fillRect((int) x, (int) y, SIZE, SIZE);
+        g.setColor(new Color(226, 61, 40, 125));
+        g.drawRect((int) x - SIZE, (int) y - SIZE, SIZE * 3, SIZE * 3);
     }
 
     @Override
     public boolean collidesWith(Sprite sprite) {
-        int dx = xDistanceFrom(sprite);
-        int dy = yDistanceFrom(sprite);
-        boolean isX = xDistanceFrom(sprite) < SIZE;
-        boolean isY = yDistanceFrom(sprite) < SIZE;
-        boolean isBoth = isX && isY;
-        if (isBoth) {
-           int what = 0;
-        }
-        return isBoth;
+        return xDistanceFrom(sprite) < SIZE && yDistanceFrom(sprite) < SIZE;
     }
 }

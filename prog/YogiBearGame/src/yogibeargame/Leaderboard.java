@@ -24,10 +24,10 @@ import javax.swing.JTextField;
  */
 public class Leaderboard {
 
-    private final String CONN_STR = "jdbc:derby://localhost:1527/yogidb;";
-//    private final String CONN_STR = "jdbc:oracle:thin:@(description=(retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.eu-frankfurt-1.oraclecloud.com))(connect_data=(service_name=gb7ac41703f4392_yogidb_high.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))";
-//    private final String USER = "ADMIN";
-//    private final String PASSWORD = "X!d;?^3Fpc_l8pt";
+//    private final String CONN_STR = "jdbc:derby://localhost:1527/yogidb;";
+    private final String CONN_STR = "jdbc:oracle:thin:@(description=(retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.eu-frankfurt-1.oraclecloud.com))(connect_data=(service_name=gb7ac41703f4392_yogidb_high.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))";
+    private final String USER = "ADMIN";
+    private final String PASSWORD = "X!d;?^3Fpc_l8pt";
     
     private final Connection connection;
 
@@ -37,8 +37,8 @@ public class Leaderboard {
      * @throws SQLException if a database access error occurs
      */
     public Leaderboard() throws SQLException {
-//        this.connection = DriverManager.getConnection(CONN_STR, USER, PASSWORD);
-        this.connection = DriverManager.getConnection(CONN_STR);
+        this.connection = DriverManager.getConnection(CONN_STR, USER, PASSWORD);
+//        this.connection = DriverManager.getConnection(CONN_STR);
     }
 
     /**
