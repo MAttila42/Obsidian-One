@@ -1,0 +1,7 @@
+{
+  "dependencies": {},
+  "devDependencies": {
+    "@unocss/cli": "^65.4.0",
+    "unocss": "^65.4.0"
+  }
+}
