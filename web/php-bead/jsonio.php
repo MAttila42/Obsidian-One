@@ -9,7 +9,7 @@ class JsonIO implements FileIO
 {
     public function save_to_file(string $filename, $data)
     {
-        $s = json_encode($data);
+        $s = json_encode($data, JSON_PRETTY_PRINT);
         return file_put_contents($filename, $s, LOCK_EX);
     }
     public function load_from_file(string $filename, bool $array_result = false, $default_data = [])
