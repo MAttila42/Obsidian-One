@@ -1,0 +1,54 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\menyh\\Projects\\Obsidian-One\\graphics\\CPP_Crash_Course\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{0737D3AE-BEDA-59A3-BEFF-8C71760B713E}|CPP_Crash_Course.vcxproj|C:\\Users\\menyh\\Projects\\Obsidian-One\\graphics\\CPP_Crash_Course\\structClass.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0737D3AE-BEDA-59A3-BEFF-8C71760B713E}|CPP_Crash_Course.vcxproj|solutionrelative:structClass.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0737D3AE-BEDA-59A3-BEFF-8C71760B713E}|CPP_Crash_Course.vcxproj|C:\\Users\\menyh\\Projects\\Obsidian-One\\graphics\\CPP_Crash_Course\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0737D3AE-BEDA-59A3-BEFF-8C71760B713E}|CPP_Crash_Course.vcxproj|solutionrelative:main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "structClass.cpp",
+              "DocumentMoniker": "C:\\Users\\menyh\\Projects\\Obsidian-One\\graphics\\CPP_Crash_Course\\structClass.cpp",
+              "RelativeDocumentMoniker": "structClass.cpp",
+              "ToolTip": "C:\\Users\\menyh\\Projects\\Obsidian-One\\graphics\\CPP_Crash_Course\\structClass.cpp",
+              "RelativeToolTip": "structClass.cpp",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-02-12T19:34:45.592Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "main.cpp",
+              "DocumentMoniker": "C:\\Users\\menyh\\Projects\\Obsidian-One\\graphics\\CPP_Crash_Course\\main.cpp",
+              "RelativeDocumentMoniker": "main.cpp",
+              "ToolTip": "C:\\Users\\menyh\\Projects\\Obsidian-One\\graphics\\CPP_Crash_Course\\main.cpp",
+              "RelativeToolTip": "main.cpp",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAwAAAARAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-02-12T18:52:47.071Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
