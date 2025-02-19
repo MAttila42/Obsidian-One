@@ -13,8 +13,8 @@ void drawPolygon(SDL_Renderer* ren, int cx, int cy, int r, int n)
 	int lastY = cy;
 	for (int i = 1; i <= n; ++i)
 	{
-		int newX = cx + cos(2.0 * 3.1415926 / n * i) * r;
-		int newY = cy + sin(2.0 * 3.1415926 / n * i) * r;
+		int newX = cx + cos(2.0 * M_PI / n * i) * r;
+		int newY = cy + sin(2.0 * M_PI / n * i) * r;
 
 		SDL_RenderDrawLine(ren,
 			lastX, lastY,
