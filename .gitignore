@@ -4,6 +4,8 @@ package-lock.json
 !other/*
 *.ini
 *.out
+.vs
+x64
 /prog/People/nbproject/private/
 /prog/People/build/
 /prog/Hallgatok/nbproject/private/
