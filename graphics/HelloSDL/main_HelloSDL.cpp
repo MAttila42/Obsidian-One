@@ -87,56 +87,59 @@ int main(int argc, char* args[])
 	//
 
 	// aktuális rajzolási szín legyen fekete és töröljük az aktuális rajzolási színnel az ablak kliensterületét
-	SDL_SetRenderDrawColor(ren,	// melyik renderelőnek állítjuk be az aktuális rajzolási színét
-		0,		// vörös intenzitás - 8 bites előjel nélküli egész szám
-		0,		// zöld intenzitás - 8 bites előjel nélküli egész szám
-		0,		// kék intenzitás - 8 bites előjel nélküli egész szám
-		255);	// átlátszóság - 8 bites előjel nélküli egész szám
-	SDL_RenderClear(ren);
 
-	// aktuális rajzolási szín legyen zöld és rajzoljunk ki egy vonalat
-	SDL_SetRenderDrawColor(ren,	// renderer címe, aminek a rajzolási színét be akarjuk állítani
-		0,		// piros
-		255,	// zöld
-		0,		// kék
-		255);	// átlátszatlanság
+	for (int i = 0; i < 300; i++)
+	{
+		SDL_SetRenderDrawColor(ren,	// melyik renderelőnek állítjuk be az aktuális rajzolási színét
+			0,		// vörös intenzitás - 8 bites előjel nélküli egész szám
+			0,		// zöld intenzitás - 8 bites előjel nélküli egész szám
+			0,		// kék intenzitás - 8 bites előjel nélküli egész szám
+			255);	// átlátszóság - 8 bites előjel nélküli egész szám
+		SDL_RenderClear(ren);
 
-	SDL_RenderDrawLine(ren,	// renderer címe, amivel vonalat akarunk rajzolni
-		10, 10, // vonal kezdőpontjának (x,y) koordinátái
-		10, 60);// vonal végpontjának (x,y) koordinátái
-	// jelenítsük meg a backbuffer tartalmát
+		// aktuális rajzolási szín legyen zöld és rajzoljunk ki egy vonalat
+		SDL_SetRenderDrawColor(ren,	// renderer címe, aminek a rajzolási színét be akarjuk állítani
+			0,		// piros
+			255,	// zöld
+			0,		// kék
+			255);	// átlátszatlanság
 
-	SDL_RenderDrawLine(ren, 10, 35, 35, 35);
-	SDL_RenderDrawLine(ren, 35, 10, 35, 60);
+		SDL_RenderDrawLine(ren,	// renderer címe, amivel vonalat akarunk rajzolni
+			10, 10, // vonal kezdőpontjának (x,y) koordinátái
+			10, 60);// vonal végpontjának (x,y) koordinátái
+		// jelenítsük meg a backbuffer tartalmát
 
-	int cx = 160;
-	int cy = 80;
-	int r = 60;
-	SDL_RenderDrawLine(ren,
-		cx + 1 * r, cy + 0 * r,
-		cx + 0.5 * r, cy + sqrt(3) / 2.0 * r);
-	SDL_RenderDrawLine(ren,
-		cx + 0.5 * r, cy + sqrt(3) / 2.0 * r,
-		cx + (-0.5) * r, cy + sqrt(3) / 2.0 * r);
-	SDL_RenderDrawLine(ren,
-		cx + (-0.5) * r, cy + sqrt(3) / 2.0 * r,
-		cx + (-1) * r, cy + 0 * r);
-	SDL_RenderDrawLine(ren,
-		cx + (-1) * r, cy + 0 * r,
-		cx + (-0.5) * r, cy + (-(sqrt(3) / 2.0)) * r);
-	SDL_RenderDrawLine(ren,
-		cx + (-0.5) * r, cy + (-(sqrt(3) / 2.0)) * r,
-		cx + 0.5 * r, cy + (-(sqrt(3) / 2.0)) * r);
-	SDL_RenderDrawLine(ren,
-		cx + 0.5 * r, cy + (-(sqrt(3) / 2.0)) * r,
-		cx + 1 * r, cy + 0 * r);
+		SDL_RenderDrawLine(ren, 10, 35, 35, 35);
+		SDL_RenderDrawLine(ren, 35, 10, 35, 60);
 
-	drawPolygon(ren, 160, 240, 60, 7);
+		int cx = 160;
+		int cy = 80;
+		int r = 60;
+		SDL_RenderDrawLine(ren,
+			cx + 1 * r, cy + 0 * r,
+			cx + 0.5 * r, cy + sqrt(3) / 2.0 * r);
+		SDL_RenderDrawLine(ren,
+			cx + 0.5 * r, cy + sqrt(3) / 2.0 * r,
+			cx + (-0.5) * r, cy + sqrt(3) / 2.0 * r);
+		SDL_RenderDrawLine(ren,
+			cx + (-0.5) * r, cy + sqrt(3) / 2.0 * r,
+			cx + (-1) * r, cy + 0 * r);
+		SDL_RenderDrawLine(ren,
+			cx + (-1) * r, cy + 0 * r,
+			cx + (-0.5) * r, cy + (-(sqrt(3) / 2.0)) * r);
+		SDL_RenderDrawLine(ren,
+			cx + (-0.5) * r, cy + (-(sqrt(3) / 2.0)) * r,
+			cx + 0.5 * r, cy + (-(sqrt(3) / 2.0)) * r);
+		SDL_RenderDrawLine(ren,
+			cx + 0.5 * r, cy + (-(sqrt(3) / 2.0)) * r,
+			cx + 1 * r, cy + 0 * r);
 
-	SDL_RenderPresent(ren);
+		drawPolygon(ren, 100 + i * 2, 240, 80, 5);
 
-	// várjunk 2 másodpercet
-	SDL_Delay(3000);
+		SDL_RenderPresent(ren);
+
+		SDL_Delay(1000.f / 60.f);
+	}
 
 	//
 	// 4. lépés: lépjünk ki

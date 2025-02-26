@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -31,5 +33,33 @@ class Ticket extends Model
         return [
             'done' => 'boolean',
         ];
+    }
+
+    public function users(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class)->withTimestamps();
+    }
+
+    public function owner(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class)
+            ->wherePivot(
+                'owner',
+                true
+            )->withTimestamps();
+    }
+
+    public function notOwner(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class)
+            ->wherePivot(
+                'owner',
+                false
+            )->withTimestamps();
+    }
+
+    public function comments(): HasMany
+    {
+        return $this->hasMany(Comment::class)->withTimestamps();
     }
 }

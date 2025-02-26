@@ -16,8 +16,11 @@ class CommentFactory extends Factory
      */
     public function definition(): array
     {
+        $filename = fake()->boolean();
         return [
-            //
+            'text' => fake()->paragraph(),
+            'filename' => $filename ? 'image.png' : null,
+            'filaneme_hash' => $filename ? 'image.png' : null
         ];
     }
 }
