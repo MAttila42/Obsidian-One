@@ -6,6 +6,8 @@ package-lock.json
 *.out
 .vs
 x64
+*.jar
+
 /prog/People/nbproject/private/
 /prog/People/build/
 /prog/Hallgatok/nbproject/private/
