@@ -60,6 +60,6 @@ class Ticket extends Model
 
     public function comments(): HasMany
     {
-        return $this->hasMany(Comment::class)->withTimestamps();
+        return $this->hasMany(Comment::class);
     }
 }

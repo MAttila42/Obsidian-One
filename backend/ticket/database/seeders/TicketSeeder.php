@@ -20,6 +20,7 @@ class TicketSeeder extends Seeder
             $ticket = Ticket::factory()
                 ->hasAttached($submitter, ['owner' => true])
                 ->hasAttached($tempUser, ['owner' => false])
+                ->hasComments(1, ['user_id' => $submitter->id])
                 ->create();
         }
     }
