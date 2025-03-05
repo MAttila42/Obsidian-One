@@ -12,7 +12,7 @@
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>15.0</VCProjectVersion>
-    <ProjectGuid>{c3e5155f-eab3-5c3d-ac83-54a038307b5c}</ProjectGuid>
+    <ProjectGuid>{B54F93FD-CAAE-51C1-919F-443BD4CDC614}</ProjectGuid>
     <Keyword>Win32Proj</Keyword>
     <RootNamespace>My01_Shaders</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
@@ -45,11 +45,11 @@
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <LinkIncremental>true</LinkIncremental>
-    <IncludePath>$(IncludePath)</IncludePath>
+    <IncludePath>$(ProjectDir)includes;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <LinkIncremental>false</LinkIncremental>
-    <IncludePath>$(IncludePath)</IncludePath>
+    <IncludePath>$(ProjectDir)includes;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
@@ -82,7 +82,19 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="main_HelloSDL.cpp" />
+    <ClCompile Include="MyApp.cpp" />
+    <ClCompile Include="includes\SDL_GLDebugMessageCallback.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="includes\GLUtils.cpp" />
+    </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="MyApp.h" />
+    <ClInclude Include="includes\SDL_GLDebugMessageCallback.h" />
+    <ClInclude Include="includes\GLUtils.hpp" />
+    </ItemGroup>
+  <ItemGroup>
+    <None Include="Shaders\Frag_PosCol_Time.frag" />
+    <None Include="Shaders\Vert_FullscreenNoBuffer.vert" />
     </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

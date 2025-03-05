@@ -39,8 +39,8 @@ class Carousel extends HTMLElement {
     this.attachShadow({ mode: 'open' })
 
     this.ulElement = this.querySelector('ul')
-    this.shadowRoot.appendChild(this.ulElement)
     this.imageElements = this.querySelectorAll('li')
+    this.shadowRoot.appendChild(this.ulElement)
 
     this.styleElement = document.createElement('style')
     this.styleElement.textContent = this.styleTextContent
