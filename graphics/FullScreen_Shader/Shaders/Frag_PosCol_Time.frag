@@ -29,4 +29,5 @@ void main()
 //	else discard;
 
 	outputColor = vec4(vec3(myFunc(position.x)), 1);
+//	outputColor = color;
 }
