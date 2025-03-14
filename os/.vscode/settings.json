@@ -1,3 +1,8 @@
 {
-  "C_Cpp.errorSquiggles": "enabled"
+  "C_Cpp.errorSquiggles": "enabled",
+  "files.associations": {
+    "*.css": "css",
+    "stdio.h": "c",
+    "stat.h": "c"
+  }
 }

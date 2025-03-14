@@ -49,6 +49,14 @@ protected:
 	// Adat változók
 
 	float m_ElapsedTimeInSec = 0.0f;
+	float r = 0.5;
+	float w = 0.01;
+	glm::vec2 c = glm::vec2(0.f, 0.f);
+	float rotate = 0.f;
+	glm::vec2 translate = glm::vec2(0.f, 0.f);
+
+	int viewportWidth = 0;
+	int viewportHeight = 0;
 
 	// OpenGL-es dolgok
 	

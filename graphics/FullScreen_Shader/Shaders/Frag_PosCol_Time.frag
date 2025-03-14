@@ -13,8 +13,9 @@ uniform float ElapsedTimeInSec = 0.0;
 uniform float width = 1.0;
 // !!!!!!!!!!!!
 
-float r = 0.5;
-float w = 0.01;
+uniform float r = 0.5;
+uniform float w = 0.01;
+uniform vec2 c = vec2(0, 0);
 
 float myFunc(const float t)
 {
@@ -23,7 +24,7 @@ float myFunc(const float t)
 
 void main()
 {
-//	float len = length(position);
+//	float len = length(position - c);
 //	if (len + w >= r && len - w <= r)
 //		outputColor = color * 1.2;
 //	else discard;

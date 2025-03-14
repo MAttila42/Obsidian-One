@@ -79,6 +79,11 @@ void CMyApp::Render()
 	// uniform átadása, a programnak aktívnak kell lennie! 
 	glUniform1f(glGetUniformLocation(m_programID, "ElapsedTimeInSec"), m_ElapsedTimeInSec);
 	glUniform1f(glGetUniformLocation(m_programID, "width"), 2);
+	glUniform1f(glGetUniformLocation(m_programID, "r"), this->r);
+	glUniform1f(glGetUniformLocation(m_programID, "w"), this->w);
+	glUniform2f(glGetUniformLocation(m_programID, "c"), this->c.x, this->c.y);
+	glUniform1f(glGetUniformLocation(m_programID, "rotate"), this->rotate);
+	glUniform2f(glGetUniformLocation(m_programID, "translateVec"), this->translate.x, this->translate.y);
 	// a location lekérdezésére az ul nevű segédfüggvényünk használható, később mindig így fog szerepelni 
 	// glUniform1f( ul( "ElapsedTimeInSec" ), m_ElapsedTimeInSec );
 
@@ -95,6 +100,22 @@ void CMyApp::Render()
 void CMyApp::RenderGUI()
 {
 	// ImGui::ShowDemoWindow();
+
+	//if (ImGui::Begin("Circle"))
+	//{
+	//	ImGui::SliderFloat("Radius", &this->r, 0.f, 1.f);
+	//	ImGui::SliderFloat("Width", &this->w, 0.f, 1.f);
+	//	ImGui::SliderFloat2("Position", &this->c.x, -1.f, 1.f);
+	//}
+	//ImGui::End();
+
+	if (ImGui::Begin("Transformations"))
+	{
+		ImGui::SliderFloat2("Translate", glm::value_ptr(this->translate), -1.f, 1.f);
+		//ImGui::SliderFloat("Rotate", &this->rotate, 0.f, M_PI);
+		ImGui::SliderAngle("Rotate", &this->rotate);
+	}
+	ImGui::End();
 }
 
 // https://wiki.libsdl.org/SDL2/SDL_KeyboardEvent
@@ -121,7 +142,8 @@ void CMyApp::KeyboardUp(const SDL_KeyboardEvent& key)
 
 void CMyApp::MouseMove(const SDL_MouseMotionEvent& mouse)
 {
-
+	this->translate.x = (float)mouse.x / (float)this->viewportWidth * 2.f - 1.f;
+	this->translate.y = ((float)(mouse.y) / (float)this->viewportHeight * 2.f - 1.f) * -1.f;
 }
 
 // https://wiki.libsdl.org/SDL2/SDL_MouseButtonEvent
@@ -132,6 +154,10 @@ void CMyApp::MouseDown(const SDL_MouseButtonEvent& mouse)
 
 void CMyApp::MouseUp(const SDL_MouseButtonEvent& mouse)
 {
+	//if (mouse.button == SDL_BUTTON_RIGHT) {
+	//	this->translate.x = (float)mouse.x / (float)this->viewportWidth * 2.f - 1.f;
+	//	this->translate.y = ((float)(mouse.y) / (float)this->viewportHeight * 2.f - 1.f) * -1.f;
+	//}
 }
 
 // https://wiki.libsdl.org/SDL2/SDL_MouseWheelEvent
@@ -145,6 +171,8 @@ void CMyApp::MouseWheel(const SDL_MouseWheelEvent& wheel)
 void CMyApp::Resize(int _w, int _h)
 {
 	glViewport(0, 0, _w, _h);
+	this->viewportWidth = _w;
+	this->viewportHeight = _h;
 }
 
 // Le nem kezelt, egzotikus esemény kezelése
