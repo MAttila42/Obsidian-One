@@ -43,6 +43,8 @@ public:
 	void Resize(int, int);
 
 	void OtherEvent( const SDL_Event& );
+
+	void Poligon();
 protected:
 	void SetupDebugCallback();
 
@@ -54,6 +56,7 @@ protected:
 	
 	// Shaderekhez szükséges változók 
 	GLuint m_programID = 0; // shaderek programja 
+	int n = 6;
 
 	// Shaderek inicializálása, és törlése 
 	void InitShaders();
@@ -70,5 +73,7 @@ protected:
 	// Geometria inicializálása, és törlése 
 	void InitGeometry();
 	void CleanGeometry();
+
+	MeshObject<VertexPosColor> meshCPU;
 };
 

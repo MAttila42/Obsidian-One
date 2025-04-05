@@ -3,6 +3,8 @@
   "files.associations": {
     "*.css": "css",
     "stdio.h": "c",
-    "stat.h": "c"
+    "stat.h": "c",
+    "feladat_uzenet": "cpp",
+    "unistd.h": "c"
   }
 }

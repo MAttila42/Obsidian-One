@@ -40,8 +40,6 @@ void CMyApp::CleanShaders()
 
 void CMyApp::InitGeometry()
 {
-	MeshObject<VertexPosColor> meshCPU;
-
 	meshCPU.vertexArray =
 	{
 		//{ glm::vec3( -1, -1, 0), glm::vec3(1, 0, 0) },
@@ -200,7 +198,16 @@ void CMyApp::Render()
 
 void CMyApp::RenderGUI()
 {
-	// ImGui::ShowDemoWindow();
+	//ImGui::ShowDemoWindow();
+
+	if (ImGui::Begin("My Window"))
+	{
+		if (ImGui::SliderInt("Color", &n, 3, 20))
+		{
+			Poligon();
+		}
+	}
+	ImGui::End();
 }
 
 // https://wiki.libsdl.org/SDL2/SDL_KeyboardEvent
@@ -268,4 +275,27 @@ void CMyApp::Resize(int _w, int _h)
 void CMyApp::OtherEvent(const SDL_Event& ev)
 {
 
+}
+
+void CMyApp::Poligon()
+{
+	meshCPU.vertexArray.clear();
+
+	glm::vec3 color(1, 1, 1);
+
+	for (int i = 0; i < n; i++)
+	{
+		meshCPU.vertexArray.push_back({
+			glm::vec3(
+				cosf(2.f * M_PI / n * i),
+				sinf(2.f * M_PI / n * i),
+				0),
+			color });
+	}
+
+	count = static_cast<GLsizei>(meshCPU.vertexArray.size());
+	glNamedBufferData(vboID,
+		meshCPU.vertexArray.size() * sizeof(VertexPosColor),
+		meshCPU.vertexArray.data(),
+		GL_DYNAMIC_DRAW);
 }
