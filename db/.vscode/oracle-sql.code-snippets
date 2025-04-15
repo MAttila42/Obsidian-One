@@ -52,7 +52,8 @@
     "scope": "oracle-sql",
     "body": [
       "create or replace view ${1:} as",
-      "select ${2:} from ${3:};"
+      "   select ${2:*}",
+      "     from ${3:};"
     ],
     "description": "Create a new SQL view"
   },
@@ -60,10 +61,50 @@
     "prefix": "for",
     "scope": "oracle-sql",
     "body": [
-      "for ${1:} in ${2:} loop",
+      "for ${1:rec} in ${2:curs} loop",
       "   ${3:}",
       "end loop;"
     ],
     "description": "Create a for loop in PL/SQL"
+  },
+  "Begin Block": {
+    "prefix": "begin",
+    "scope": "oracle-sql",
+    "body": [
+      "begin",
+      "   ${1:}",
+      "end;",
+      "/"
+    ],
+    "description": "Begin a PL/SQL block"
+  },
+  "Exception Block": {
+    "prefix": "exc",
+    "scope": "oracle-sql",
+    "body": [
+      "exception",
+      "   when ${1:} then",
+      "      ${2:}"
+    ],
+    "description": "Create an exception block in PL/SQL"
+  },
+  "Accept Block": {
+    "prefix": "accept",
+    "scope": "oracle-sql",
+    "body": [
+      "accept ${1:} prompt '${2:}';"
+    ],
+    "description": "Accept user input in PL/SQL"
+  },
+  "Cursor Declaration": {
+    "prefix": "curs",
+    "scope": "oracle-sql",
+    "body": [
+      "cursor ${1:curs} is",
+      "select ${2:*}",
+      "  from ${3:};",
+      "${4:rec} ${1:curs}%rowtype;"
+    ],
+    "description": "Declare a cursor in PL/SQL"
   }
 }
