@@ -19,27 +19,25 @@
             </thead>
             <tbody class="text-center">
                 @foreach ($tickets as $ticket)
-                    <tr
-                        class="@if ($ticket->priority == 3) table-danger @elseif($ticket->priority == 2) table-warning @endif">
+                    <tr class="@if($ticket->priority == 3) table-danger @elseif($ticket->priority == 2) table-warning @endif">
                         <td>
                             @switch($ticket->priority)
                                 @case(3)
                                     <span class="badge rounded-pill bg-danger fs-6">Azonnal</span>
-                                @break
+                                    @break
 
                                 @case(2)
                                     <span class="badge rounded-pill bg-warning text-white fs-6">Magas</span>
-                                @break
+                                    @break
 
                                 @case(1)
                                     <span class="badge rounded-pill bg-success fs-6">Normál</span>
-                                @break
+                                    @break
 
                                 @case(0)
                                     <span class="badge rounded-pill bg-info fs-6">Alacsony</span>
-                                @break
+                                    @break
 
-                                @default
                             @endswitch
                         </td>
                         <td>
@@ -48,12 +46,11 @@
                         </td>
                         <td>
                             <div>{{ $ticket->comments()->orderBy('created_at', 'desc')->first()->user->name }}</div>
-                            <div class="text-secondary">
-                                {{ $ticket->comments()->orderBy('created_at', 'desc')->first()->created_at }}</div>
+                            <div class="text-secondary">{{ $ticket->comments()->orderBy('created_at', 'desc')->first()->created_at }}</div>
                         </td>
                         <td>
                             <div>
-                                <a href="feladat.html">{{ $ticket->title }}</a>
+                                <a href="{{ route('tickets.show', ['ticket' => $ticket->id]) }}">{{ $ticket->title }}</a>
                             </div>
                         </td>
                         <td>
@@ -63,6 +60,7 @@
                                 <span class="badge rounded-pill bg-info text-dark fs-6">Új</span>
                             @else
                                 <span class="badge rounded-pill bg-info text-dark fs-6">Folyamatban</span>
+
                             @endif
                         </td>
                         <td>
@@ -74,5 +72,6 @@
                 @endforeach
             </tbody>
         </table>
+        {{ $tickets->links() }}
     </div>
 @endsection

@@ -20,7 +20,7 @@ class CommentFactory extends Factory
         return [
             'text' => fake()->paragraph(),
             'filename' => $filename ? 'image.png' : null,
-            'filaneme_hash' => $filename ? 'image.png' : null
+            'filename_hash' => $filename ? 'image.png' : null,
         ];
     }
 }
