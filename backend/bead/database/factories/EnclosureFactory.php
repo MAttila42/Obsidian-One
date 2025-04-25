@@ -19,7 +19,7 @@ class EnclosureFactory extends Factory
         return [
             'name' => fake()->word(),
             'limit' => fake()->numberBetween(1, 20),
-            'feeding_at' => now(),
+            'feeding_at' => now()->addHours(fake()->numberBetween(1, 24)),
         ];
     }
 }

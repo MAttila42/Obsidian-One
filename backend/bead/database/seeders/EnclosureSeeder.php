@@ -19,5 +19,13 @@ class EnclosureSeeder extends Seeder
                 ->hasAttached(User::all()->random(3))
                 ->create();
         }
+
+        Enclosure::factory()
+            ->hasAttached(User::find(1))
+            ->create([
+                'name' => 'My Enclosure',
+                'limit' => 10,
+                'feeding_at' => now()->addHour(),
+            ]);
     }
 }

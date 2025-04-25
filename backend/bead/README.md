@@ -2,7 +2,7 @@
 
 [x] - Adatbázis és modellek (3 pont)
 [x] - Seeder (3 pont)
-[ ] - Főoldal (4 pont)
+[x] - Főoldal (4 pont)
 [ ] - Kifutók listázása (3 pont)
 [ ] - Kifutó létrehozása (3 pont)
 [ ] - Kifutó szerkesztése (3 pont)
