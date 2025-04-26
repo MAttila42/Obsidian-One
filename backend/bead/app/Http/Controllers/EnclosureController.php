@@ -67,8 +67,22 @@ class EnclosureController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Enclosure $enclosure)
+    public function destroy(string $id)
     {
-        //
+        $enclosure = Enclosure::findOrFail($id);
+
+        if (!Auth::user()->admin) {
+            abort(401);
+        }
+
+        $enclosure->animals()->each(function ($animal) {
+            $animal->delete();
+        });
+        $enclosure->users()->each(function ($user) use ($enclosure) {
+            $user->enclosures()->detach($enclosure);
+        });
+        $enclosure->delete();
+
+        return redirect()->route('enclosures.index');
     }
 }

@@ -7,6 +7,13 @@
 
     <div class="py-12">
         <div class="flex flex-col gap-3 max-w-7xl mx-auto sm:px-6 lg:px-8">
+            @if (session('success'))
+                <div class="bg-green-300 overflow-hidden shadow-sm sm:rounded-lg">
+                    <div class="p-6 text-gray-900">
+                        {{ session('success') }}
+                    </div>
+                </div>
+            @endif
             @foreach ($enclosures as $enclosure)
                 <div class="flex justify-between items-center bg-white overflow-hidden shadow-sm sm:rounded-lg">
                     <div class="p-6 text-gray-900">
@@ -17,15 +24,23 @@
                     </div>
                     <div class="flex gap-3 p-6 text-gray-900">
                         @if (Auth::user()->admin)
-                            <button class="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded">
-                                <a href="">Törlés</a>
-                            </button>
-                            <button class="bg-orange-500 hover:bg-orange-700 text-white font-bold py-2 px-4 rounded">
-                                <a href="">Szerkesztés</a>
+                            <form
+                                action="{{ route('enclosures.destroy', [
+                                    'enclosure' => $enclosure->id,
+                                ]) }}"
+                                method="post">
+                                @csrf
+                                @method('delete')
+                                <button class="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded">
+                                    Törlés
+                                </button>
+                            </form>
+                            <button class="bg-orange-300 text-white font-bold py-2 px-4 rounded" disabled>
+                                Szerkesztés
                             </button>
                         @endif
                         <button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
-                            <a href="">Megjelenítés</a>
+                            Megjelenítés
                         </button>
                     </div>
                 </div>
