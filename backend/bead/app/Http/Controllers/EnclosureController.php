@@ -25,22 +25,6 @@ class EnclosureController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
      * Display the specified resource.
      */
     public function show(string $id)
@@ -55,22 +39,6 @@ class EnclosureController extends Controller
             'enclosure' => $enclosure,
             'animals' => $enclosure->animals()->orderBy('species')->orderBy('born_at')->get(),
         ]);
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Enclosure $enclosure)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Enclosure $enclosure)
-    {
-        //
     }
 
     /**

@@ -10,6 +10,6 @@
 [x] - Kifutó megjelenítése (4 pont)
 [ ] - Állat létrehozása (4 pont)
 [ ] - Állat szerkesztése (5 pont)
-[ ] - Állat archiválása (5 pont)
-[ ] - Archivált állatok listája (6 pont)
+[x] - Állat archiválása (5 pont)
+[x] - Archivált állatok listája (6 pont)
 [ ] - Védésre szerezhető pontszám (4 pont)

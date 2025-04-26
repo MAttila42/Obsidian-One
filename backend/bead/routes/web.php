@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AnimalController;
 use App\Http\Controllers\EnclosureController;
 use App\Http\Controllers\ProfileController;
 use App\Models\Animal;
@@ -28,9 +29,21 @@ Route::middleware('auth')->group(function () {
                 return $time;
             }),
         ]);
-    });
+    })->name('index');
 
     Route::resource('enclosures', EnclosureController::class);
+    Route::resource('animals', AnimalController::class);
+
+    Route::get('/archive', function () {
+        if (!Auth::user()->admin) {
+            return redirect()->route('index');
+        }
+        return view('archive', [
+            'animals' => Animal::onlyTrashed()
+                ->orderByDesc('deleted_at')
+                ->get(),
+        ]);
+    })->name('archive');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

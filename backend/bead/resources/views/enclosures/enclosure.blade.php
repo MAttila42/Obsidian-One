@@ -39,13 +39,21 @@
                             </p>
                         </div>
                         @if (Auth::user()->admin)
-                            <div>
+                            <div class="flex gap-3">
                                 <button class="bg-orange-300 text-white font-bold py-2 px-4 rounded" disabled>
                                     Szerkesztés
                                 </button>
-                                <button class="bg-red-300 text-white font-bold py-2 px-4 rounded" disabled>
-                                    Archiválás
-                                </button>
+                                <form
+                                    action="{{ route('animals.destroy', [
+                                        'animal' => $animal->id,
+                                    ]) }}"
+                                    method="post" class="inline-block">
+                                    @csrf
+                                    @method('delete')
+                                    <button class="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded">
+                                        Archiválás
+                                    </button>
+                                </form>
                             </div>
                         @endif
                     </div>
