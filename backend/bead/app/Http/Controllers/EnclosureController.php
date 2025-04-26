@@ -15,7 +15,7 @@ class EnclosureController extends Controller
     {
         $enclosures = Enclosure::all()->toQuery();
         if (!Auth::user()->admin) {
-            $enclosures = Auth::user()->enclosures();
+            $enclosures = Auth::user()->enclosures->toQuery();
         }
         $enclosures = $enclosures->orderByRaw('LOWER(name)')->paginate(5);
 
@@ -43,9 +43,18 @@ class EnclosureController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Enclosure $enclosure)
+    public function show(string $id)
     {
-        //
+        $enclosure = Enclosure::findOrFail($id);
+
+        if (!Auth::user()->enclosures->contains($enclosure) && !Auth::user()->admin) {
+            abort(401);
+        }
+
+        return view('enclosures.enclosure', [
+            'enclosure' => $enclosure,
+            'animals' => $enclosure->animals()->orderBy('species')->orderBy('born_at')->get(),
+        ]);
     }
 
     /**

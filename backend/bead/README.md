@@ -7,7 +7,7 @@
 [ ] - Kifutó létrehozása (3 pont)
 [ ] - Kifutó szerkesztése (3 pont)
 [x] - Kifutó törlése (3 pont)
-[ ] - Kifutó megjelenítése (4 pont)
+[x] - Kifutó megjelenítése (4 pont)
 [ ] - Állat létrehozása (4 pont)
 [ ] - Állat szerkesztése (5 pont)
 [ ] - Állat archiválása (5 pont)

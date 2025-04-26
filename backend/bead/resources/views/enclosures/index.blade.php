@@ -7,13 +7,6 @@
 
     <div class="py-12">
         <div class="flex flex-col gap-3 max-w-7xl mx-auto sm:px-6 lg:px-8">
-            @if (session('success'))
-                <div class="bg-green-300 overflow-hidden shadow-sm sm:rounded-lg">
-                    <div class="p-6 text-gray-900">
-                        {{ session('success') }}
-                    </div>
-                </div>
-            @endif
             @foreach ($enclosures as $enclosure)
                 <div class="flex justify-between items-center bg-white overflow-hidden shadow-sm sm:rounded-lg">
                     <div class="p-6 text-gray-900">
@@ -39,9 +32,12 @@
                                 Szerkesztés
                             </button>
                         @endif
-                        <button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+                        <a href="{{ route('enclosures.show', [
+                            'enclosure' => $enclosure->id,
+                        ]) }}"
+                            class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
                             Megjelenítés
-                        </button>
+                        </a>
                     </div>
                 </div>
             @endforeach
