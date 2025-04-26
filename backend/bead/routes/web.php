@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\EnclosureController;
 use App\Http\Controllers\ProfileController;
 use App\Models\Animal;
 use App\Models\Enclosure;
@@ -28,6 +29,8 @@ Route::middleware('auth')->group(function () {
             }),
         ]);
     });
+
+    Route::resource('enclosures', EnclosureController::class);
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

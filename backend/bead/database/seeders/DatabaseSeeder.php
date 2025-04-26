@@ -20,6 +20,12 @@ class DatabaseSeeder extends Seeder
             'password' => Hash::make('q'),
             'admin' => true,
         ]);
+        User::factory()->create([
+            'name' => 'John Doe',
+            'email' => 'a@a.hu',
+            'password' => Hash::make('a'),
+            'admin' => false,
+        ]);
 
         User::factory(10)->create();
 

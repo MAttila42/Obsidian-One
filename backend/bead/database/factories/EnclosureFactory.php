@@ -17,7 +17,7 @@ class EnclosureFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->word(),
+            'name' => fake()->unique()->word(),
             'limit' => fake()->numberBetween(1, 20),
             'feeding_at' => now()->addHours(fake()->numberBetween(1, 24)),
         ];

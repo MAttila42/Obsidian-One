@@ -14,18 +14,17 @@ class EnclosureSeeder extends Seeder
      */
     public function run(): void
     {
-        for ($i = 0; $i < 5; $i++) {
+        for ($i = 0; $i < 10; $i++) {
             Enclosure::factory()
                 ->hasAttached(User::all()->random(3))
                 ->create();
+            Enclosure::factory()
+                ->hasAttached(User::find(2))
+                ->create([
+                    'name' => 'My Enclosure ' . fake()->unique()->word(),
+                    'limit' => fake()->numberBetween(10, 20),
+                    'feeding_at' => now()->addHour()->addMinutes(fake()->numberBetween(1, 59)),
+                ]);
         }
-
-        Enclosure::factory()
-            ->hasAttached(User::find(1))
-            ->create([
-                'name' => 'My Enclosure',
-                'limit' => 10,
-                'feeding_at' => now()->addHour(),
-            ]);
     }
 }
