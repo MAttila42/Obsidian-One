@@ -205,6 +205,12 @@ void CMyApp::SetCommonUniforms()
 	// view és projekciós mátrix 
 	glUniformMatrix4fv(ul("viewProj"), 1, GL_FALSE, glm::value_ptr(m_camera.GetViewProj()));
 	glUniform3fv(ul("cameraPosition"), 1, glm::value_ptr(m_camera.GetEye()));
+
+	glUniform4fv(ul("lightPosition"), 1, glm::value_ptr(m_lightPosition));
+
+	glUniform1f(ul("lightConstantAttenuation"), m_lightConstantAttenuation);
+	glUniform1f(ul("lightLinearAttenuation"), m_lightLinearAttenuation);
+	glUniform1f(ul("lightQuadraticAttenuation"), m_lightQuadraticAttenuation);
 }
 
 void CMyApp::DrawObject(OGLObject& obj, const glm::mat4& world) {
@@ -276,7 +282,7 @@ void CMyApp::Render()
 	RenderTable();
 	RenderBall();
 	RenderSuzanne();
-	RenderTest();
+	//RenderTest();
 
 	// shader kikapcsolása 
 	glUseProgram( 0 );
@@ -292,7 +298,25 @@ void CMyApp::Render()
 
 void CMyApp::RenderGUI()
 {
-	// ImGui::ShowDemoWindow();
+	 //ImGui::ShowDemoWindow();
+
+	 if (ImGui::Begin("Lightning"))
+	 {
+		 ImGui::SliderFloat3("Position/Direction", &m_lightPosition.x, -1, 1);
+		 
+		 char* type = m_lightPosition.w == 0.0 ? "Direction" : "Point";
+		 if (ImGui::Button(type))
+		 {
+			 m_lightPosition.w = m_lightPosition.w == 0.0 ? 1.0 : 0.0;
+		 }
+
+		 ImGui::Spacing();
+
+		 ImGui::SliderFloat("Const Att", &m_lightConstantAttenuation, 0.f, 1.f);
+		 ImGui::SliderFloat("Lin Att", &m_lightLinearAttenuation, 0.f, 1.f);
+		 ImGui::SliderFloat("Quad Att", &m_lightQuadraticAttenuation, 0.f, 1.f);
+	 }
+	 ImGui::End();
 }
 
 // https://wiki.libsdl.org/SDL2/SDL_KeyboardEvent

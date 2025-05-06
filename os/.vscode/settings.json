@@ -5,6 +5,9 @@
     "stdio.h": "c",
     "stat.h": "c",
     "feladat_uzenet": "cpp",
-    "unistd.h": "c"
+    "unistd.h": "c",
+    "msg.h": "c",
+    "signal.h": "c",
+    "wait.h": "c"
   }
 }

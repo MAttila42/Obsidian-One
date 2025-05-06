@@ -76,6 +76,8 @@ protected:
 
 	static constexpr glm::vec3 TEST_POS = glm::vec3( 0.f, 1.f, 0.f );
 
+	glm::vec4 m_lightPosition = glm::vec4(0.0, -1.0, 0.0, 0.0);
+
 	// Kamera 
 	Camera m_camera;
 	CameraManipulator m_cameraManipulator;
@@ -92,13 +94,13 @@ protected:
 	// Fényforrás - ...
 	// glm::vec4 m_lightPosition = glm::vec4( 0.0f, 1.0f, 0.0f, 0.0f );
 
-	// glm::vec3 m_La = glm::vec3(0.0, 0.0, 0.0 );
-	// glm::vec3 m_Ld = glm::vec3(1.0, 1.0, 1.0 );
-	// glm::vec3 m_Ls = glm::vec3(1.0, 1.0, 1.0 );
+	// glm::vec3 m_la = glm::vec3(0.0, 0.0, 0.0 );
+	// glm::vec3 m_ld = glm::vec3(1.0, 1.0, 1.0 );
+	// glm::vec3 m_ls = glm::vec3(1.0, 1.0, 1.0 );
 
-	// float m_lightConstantAttenuation    = 1.0;
-	// float m_lightLinearAttenuation      = 0.0;
-	// float m_lightQuadraticAttenuation   = 0.0;
+	float m_lightConstantAttenuation    = 1.0;
+	float m_lightLinearAttenuation      = 0.0;
+	float m_lightQuadraticAttenuation   = 0.0;
 
 	// ...  és anyagjellemzők 
 	// glm::vec3 m_Ka = glm::vec3( 1.0 );

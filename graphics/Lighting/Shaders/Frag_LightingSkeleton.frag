@@ -18,7 +18,7 @@ uniform vec3 cameraPosition;
 // fényforrás tulajdonságok 
 uniform vec4 lightPosition = vec4( 0.0, -1.0, 0.0, 0.0);
 
-uniform vec3 La = vec3(0.5, 0.5, 0.5 );
+uniform vec3 La = vec3(0.2, 0.2, 0.2 );
 uniform vec3 Ld = vec3(1.0, 1.0, 1.0 );
 uniform vec3 Ls = vec3(1.0, 1.0, 1.0 );
 
@@ -63,22 +63,34 @@ struct MaterialProperties
 vec3 lighting(LightProperties light, vec3 position, vec3 normal, MaterialProperties material)
 {
 	vec3 toLight;
+	float lightDistance = 0.0;
 
 	if (light.pos.w == 0.0) // Directional light
 	{
 		toLight = -light.pos.xyz;
 	}
-	// TODO: POINT?
+	else if (light.pos.w == 1.0) // Point light
+	{
+		position /= 10.0;
+		toLight = light.pos.xyz - position;
+		lightDistance = length(toLight);
+		toLight /= lightDistance;
+	}
+
+	float attenuation = 1.0 / (
+		light.constantAttenuation +
+		light.linearAttenuation * lightDistance +
+		light.quadraticAttenuation * lightDistance * lightDistance);
 
 	vec3 ambient = light.La * material.Ka;
 
-	float diffuseIntensity = max(dot(toLight, normal), 0);
+	float diffuseIntensity = max(dot(toLight, normal), 0) * attenuation;
 	vec3 diffuse = diffuseIntensity * light.Ld * material.Kd;
 
 	vec3 toCamera = normalize(cameraPosition - position);
 	vec3 reflectedLight = reflect(-toLight, normal);
 
-	float specularIntensity = pow(max(dot(reflectedLight, toCamera), 0), material.Shininess);
+	float specularIntensity = pow(max(dot(reflectedLight, toCamera), 0), material.Shininess) * attenuation;
 	vec3 specular = specularIntensity * light.Ls * material.Ks;
 
 	return ambient + diffuse + specular;
@@ -103,5 +115,9 @@ void main()
 
 	vec3 normal = normalize(worldNormal);
 	vec3 shadedColor = lighting(light, worldPosition, normal, material);
+
+	light.pos *= vec4(-1, 1, -1, 1);
+	shadedColor += lighting(light, worldPosition, normal, material);
+
 	outputColor = vec4(shadedColor, 1) * texture(textureImage, textureCoords);
 }
