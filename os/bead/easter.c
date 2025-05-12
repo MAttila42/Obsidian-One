@@ -1,11 +1,19 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <fcntl.h>
-#include <sys/types.h>
-#include <sys/stat.h>
-#include <errno.h>
 #include <unistd.h>
+#include <errno.h>
 #include <string.h>
+#include <signal.h>
+#include <fcntl.h>
+#include <time.h>
+#include <mqueue.h>
+#include <sys/msg.h>
+#include <sys/sem.h>
+#include <sys/shm.h>
+#include <sys/stat.h>
+#include <sys/time.h>
+#include <sys/types.h>
+#include <sys/wait.h>
 
 #define DATA_FILE "easter.data"
 
@@ -16,12 +24,17 @@ struct bunny_data
   int eggs;
 };
 
+void handler(int signumber)
+{
+  printf("The bunnies arrived to the house!\n\n");
+}
+
 void save_data(struct bunny_data *bunnies, int count)
 {
   int file = open(DATA_FILE, O_WRONLY | O_CREAT | O_TRUNC, S_IRUSR | S_IWUSR);
   if (file < 0)
   {
-    perror("Error opening file for saving");
+    perror("\n!!! Error opening file for saving");
     return;
   }
 
@@ -32,6 +45,8 @@ void save_data(struct bunny_data *bunnies, int count)
 
 int load_data(struct bunny_data **bunnies)
 {
+  // Első feladatrész
+
   int file = open(DATA_FILE, O_RDONLY);
   if (file < 0)
   {
@@ -40,14 +55,14 @@ int load_data(struct bunny_data **bunnies)
       *bunnies = NULL;
       return 0;
     }
-    perror("Error opening file for loading");
+    perror("\n!!! Error opening file for loading");
     return -1;
   }
 
   int count;
   if (read(file, &count, sizeof(count)) != sizeof(count))
   {
-    perror("Error reading count");
+    perror("\n!!! Error reading count");
     close(file);
     return -1;
   }
@@ -55,14 +70,14 @@ int load_data(struct bunny_data **bunnies)
   *bunnies = (struct bunny_data *)malloc(count * sizeof(struct bunny_data));
   if (*bunnies == NULL)
   {
-    perror("Memory allocation failed");
+    perror("\n!!! Memory allocation failed");
     close(file);
     return -1;
   }
 
   if (read(file, *bunnies, count * sizeof(struct bunny_data)) != count * sizeof(struct bunny_data))
   {
-    perror("Error reading bunny data");
+    perror("\n!!! Error reading bunny data");
     free(*bunnies);
     *bunnies = NULL;
     close(file);
@@ -140,7 +155,7 @@ int main(int argc, char **argv)
     printf("[p] Previous page\n");
     printf("[n] Next page\n");
     printf("[a] Print all data\n");
-    printf("[q] Quit\n");
+    printf("[s] Start simulation\n");
     printf("--------------------------\n");
 
     input = getchar();
@@ -152,7 +167,7 @@ int main(int argc, char **argv)
       struct bunny_data *new_bunnies = (struct bunny_data *)realloc(bunnies, (bunny_count + 1) * sizeof(struct bunny_data));
       if (new_bunnies == NULL)
       {
-        perror("Failed to allocate memory for new bunny");
+        perror("\n!!! Failed to allocate memory for new bunny");
         continue;
       }
       bunnies = new_bunnies;
@@ -190,7 +205,7 @@ int main(int argc, char **argv)
       while (getchar() != '\n')
         ;
     }
-    else if (input == 'q')
+    else if (input == 's')
       break;
     else
     {
@@ -249,6 +264,70 @@ int main(int argc, char **argv)
       else
         printf("Invalid selection!\n");
     }
+  }
+
+  // Második feladatrész
+  printf("--------------------------\n");
+
+  int pipefd[2];
+  pid_t pid;
+  if (pipe(pipefd) == -1)
+  {
+    perror("\n!!! Pipe opening was not successful\n");
+    return -1;
+  }
+
+  int status;
+  pid_t c = fork();
+  if (c < 0)
+  {
+    perror("\n!!! The fork calling was not succesful\n");
+    return -1;
+  }
+
+  if (c > 0) // parent
+  {
+    signal(SIGTERM, handler);
+    close(pipefd[1]);
+    pause();
+
+    int highest_id = 0;
+    int value;
+    for (int i = 0; i < bunny_count; i++)
+    {
+      read(pipefd[0], &value, sizeof(int));
+      bunnies[i].eggs = value;
+      if (value > bunnies[highest_id].eggs)
+        highest_id = i;
+    }
+    save_data(bunnies, bunny_count);
+
+    printf("--------------------------\n");
+    printf("Húsvéti Locsolókirály: %s with %i eggs\n",
+           bunnies[highest_id].name, bunnies[highest_id].eggs);
+    printf("--------------------------\n");
+
+    close(pipefd[0]);
+    waitpid(c, &status, 0);
+  }
+  else // child
+  {
+    close(pipefd[0]);
+    sleep(1); // "A nyuszik elmennek a házhoz..."
+    kill(getppid(), SIGTERM);
+
+    sleep(1);
+    srand(time(NULL));
+    for (int i = 0; i < bunny_count; i++)
+    {
+      printf("%s: \"%s\"\n", bunnies[i].name, bunnies[i].poem);
+      int r = rand() % 20 + 1;
+      printf("Recieved: %i eggs\n\n", r);
+      write(pipefd[1], &r, sizeof(int));
+    }
+
+    printf("The bunnies finished with the sprinkling!\n");
+    close(pipefd[1]);
   }
 
   free(bunnies);
