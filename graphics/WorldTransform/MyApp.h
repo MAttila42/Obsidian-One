@@ -52,7 +52,9 @@ protected:
 
 	float m_ElapsedTimeInSec = 0.0f;
 
+	glm::mat4 m_originWorldTransform;
 	glm::mat4 m_objectWorldTransform;
+	glm::mat4 m_objectWorldTransforms[6];
 
 	// Kamera 
 	Camera m_camera;

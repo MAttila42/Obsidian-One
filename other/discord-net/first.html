@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Első lépések | Discord.NET Tutorial</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./print.css" media="print">
+</head>
+
+<body onload="contrastCheck()" class="m-0 p-0 font-sans flex flex-col justify-between min-h-100vh">
+  <header>
+    <a class="sr-only focus:not-sr-only" href="#content">Ugrás a tartalomra</a>
+    <nav class="bg-black w-full flex flex-col gap-2 mp-50px mb-2px">
+      <div class="m-2 flex flex-col gap-4">
+        <div class="flex flex-col gap-2 md:flex-row items-center justify-between">
+          <div class="flex flex-col md:flex-row gap-2 md:gap-xl items-center">
+            <a href="./index.html" class="text-2xl text-white">
+              Discord.NET Tutorial
+            </a>
+            <button onclick="contrastToggle()" id="contrastButton" class="px-2 py-1 h-full">
+              Akadálymentes nézet
+            </button>
+          </div>
+          <a href="./error.html" class="text-2xl text-white">
+            Hiba bejelentése
+          </a>
+        </div>
+        <div class="flex flex-col md:flex-row items-center justify-center gap-1 md:gap-xl">
+          <a href="./create.html" class="text-xl text-white">
+            Bot létrehozása
+          </a>
+          <a href="./first.html" class="text-xl text-white font-bold">
+            Első lépések
+          </a>
+          <a href="./commands.html" class="text-xl text-white">
+            Parancsok
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="content" class="m-auto w-100vw lg:w-1024px">
+    <article class="m-2 flex flex-col gap-2 lg:flex-row-reverse lg:justify-between">
+      <div>
+        <aside class="bg-black flex flex-col p-4 gap-2">
+          <a href="#template" lang="en">C# template</a>
+          <a href="#structure">Váz kiépítése</a>
+        </aside>
+      </div>
+      <div class="flex-shrink">
+        <div class="lg:w-160">
+          <h1 class="title text-left">Első lépések</h1>
+          <section id="template">
+            <h2 lang="en"><cite>C#</cite> template</h2>
+            <p>Az előző posztban létrehoztunk egy botot, amit most online állapotba fogunk hozni. A legújabb <cite>.NET</cite> verzió, amit a könyvtár jelenleg támogat az a <strong>6</strong>-os, így azt fogjuk használni.</p>
+            <p>Nulladik lépésnek ajánlom ezt a <a href="https://github.com/MAttila42/CSharp" target="_blank" lang="en"><cite>C#</cite> template</a>-et, amit én készítettem kifejezetten <cite>VSCode</cite>-hoz. Ha inkább használnál <cite>Visual Studio</cite>t, akkor hozz létre azzal egy <cite>.NET</cite> 6-os konzolos applikációt, és kövess onnan.</p>
+            <p>A <span lang="en">template</span>-em egy kis előkészületet igényel, amiről olvashatsz a <em>README.md</em> állományban. Továbbá <cite>.NET</cite> 7-et akar használni, ami nekünk nem lesz jó, ezért 2 helyen ezt át kell írni. Az első az <em>/src/MyProject.csproj</em> fájlban. Írjuk át a <em>net7.0</em>-t <em>net6.0</em>-ra. Másik ilyen, ahol ugyan ezt kell átírni a <em>/.vscode/launch.json</em> fájlban található. Végül néhány dolgot törölhetünk is, mert nem fogjuk használni. Ilyen a <em>docs</em> és a <em>tests</em> mappák, illetve ha gondolod, akkor a <em>README.md</em>-t is kidobhatod.</p>
+          </section>
+          <section id="structure">
+            <h2>Váz kiépítése</h2>
+            <p>Első lépés a <strong><cite>Discord.NET</cite> <cite>NuGet</cite> csomag</strong> telepítése. <cite>Visual Studio</cite>ban ezt könnyedén megteheted a beépített <cite>NuGet Package Manager</cite>rel. <cite>VSCode</cite>-ban az ajánlott kiegészítők között az egyikkel lehet a <em lang="en">Command Prompt</em>ból telepíteni a név megadásával. Telepítsük a legújabb verziót (nekem 3.8.1) és futtassunk egy <em>dotnet restore</em> parancsot a projektünkre (<cite>Visual Studio</cite>ban nem kell, <cite>VSCode</cite>-ban felugró ablak ajánlja).</p>
+            <p>Én amondó vagyok, hogy a <em>Program.cs</em> fájlba majd csak egyedül a bot indítását tegyük, a logikát pedig külön. Erre létrehozok egy <cite>C#</cite> állományt azzal a névvel, aminek elneveztem a botomat. A projekt <em lang="en">namespace</em>-e is ez lesz. Itt csinálok egy ilyen osztályt:</p>
+            <pre class="of-scroll"><code>using Discord;
+using Discord.WebSocket;
+
+namespace DNetTutorial;
+
+public class DNetTutorial
+{
+    // A kliens, ami a Discord API-val kommunikál
+    public DiscordSocketClient Client { get; }
+
+    public DNetTutorial()
+    {
+        Client = new();
+    }
+
+    // Innen indul a bot.
+    // Az asyncot szokjuk meg, mert a DC API-nak async metódusai vannak.
+    public async Task MainAsync()
+    {
+
+    }
+
+    // Log metódus kifejezetten a Discord.NET-hez.
+    // Minden fontosabb történést fog logolni formázva. 
+    private Task Log(LogMessage message)
+    {
+        Console.WriteLine(message.ToString());
+        return Task.CompletedTask;
+    }
+}</code></pre>
+            <p>A <em>MainAsync()</em> metódusból fog minden kiindulni, és itt is fogjuk elindítani a botot. Hozzárendelünk <span lang="en">event</span>eket, amik az egyes történéseket fogják figyelni. Itt egy példa:</p>
+            <pre class="of-scroll"><code>using Discord;
+using Discord.WebSocket;
+
+namespace DNetTutorial;
+
+public class DNetTutorial
+{
+    public DiscordSocketClient Client { get; }
+
+    public DNetTutorial()
+    {
+        Client = new();
+    }
+
+    public async Task MainAsync()
+    {
+        Client.Log += Log;
+
+        // !!! A token-edet így ne tedd ki publikusan sehova !!!
+        string token = "A.BOTOD.TOKENE.AMIT.KIMÁSOLTÁL";
+
+        await Client.LoginAsync(TokenType.Bot, token);
+        await Client.StartAsync();
+
+        await Task.Delay(-1);
+    }
+
+    private Task Log(LogMessage msg)
+    {
+        Console.WriteLine(msg.ToString());
+        return Task.CompletedTask;
+    }
+}</code></pre>
+            <p>Már csak egy dolog kell ahhoz, hogy végre elinduljon ez a fránya emberutánzó szoftverdarabka. Meg kell hívni a fő <em>Main()</em> metódusból a mi saját <em>MainAsync()</em> metódusunkat. Ezért ezt tesszük a <em>Program.cs</em> fájlba:</p>
+            <pre class="of-scroll"><code>namespace DNetTutorial;
+
+class Program
+{
+    static void Main() =>
+        new DNetTutorial().MainAsync().GetAwaiter().GetResult();
+
+    private Program() { }
+}</code></pre>
+            <p>Most már el is indíthatjuk a programot, és voilá! a botunk <strong>Online</strong> van, de nem tudunk vele semmit se csinálni. A következő posztban megtanuljuk, hogy hogyan bírjuk működésre néhány alapvető <span lang="en">event</span> segítségével.</p>
+          </section>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="bg-black color-white w-full mt-8">
+    <div class="w-764px m-auto lt-md:w-100vw">
+      <div class="px-2 py-4">
+        <p>
+          A példa projekt elérhető
+          <a class="color-white visited-color-gray" href="https://github.com/14A-MA/DNetTutorial" target="_blank">
+            GitHubon
+          </a>
+        </p>
+        <a class="color-white visited-color-gray" href="#">Ugrás az oldal tetejére</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+
+</html>

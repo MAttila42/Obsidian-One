@@ -46,10 +46,11 @@ void CMyApp::InitGeometry()
 
 	meshCPU.vertexArray =
 	{
-		{ glm::vec3( -1.0, -1.0, 0.0), glm::vec3( 0.0 , 0.0, 1.0 ) },
-		{ glm::vec3(  1.0, -1.0, 0.0), glm::vec3( 1.0 , 0.0, 0.0 ) },
-		{ glm::vec3( -1.0,  1.0, 0.0), glm::vec3( 0.0 , 0.0, 1.0 ) },
-		{ glm::vec3(  1.0,  1.0, 0.0), glm::vec3( 1.0 , 0.0, 1.0 ) },
+		{ glm::vec3( -1.0, 0.0, -1.0), glm::vec3( 0.0 , 0.0, 1.0 ) },
+		{ glm::vec3(  1.0, 0.0, -1.0), glm::vec3( 1.0 , 0.0, 0.0 ) },
+		{ glm::vec3( -1.0, 0.0,  1.0), glm::vec3( 0.0 , 0.0, 1.0 ) },
+		{ glm::vec3(  1.0, 0.0,  1.0), glm::vec3( 1.0 , 0.0, 1.0 ) },
+		{ glm::vec3(  0.0, glm::root_two<float>(),  0.0), glm::vec3(1.0 , 0.7, 0.0)},
 	};
 
 	meshCPU.indexArray =
@@ -57,7 +58,15 @@ void CMyApp::InitGeometry()
 		// 1. háromszög 
 		0,1,2,
 		// 2. háromszög 
-		2,1,3
+		2,1,3,
+		//+X
+		4, 3, 1,
+		//-Z
+		4, 1, 0,
+		//-X
+		4, 0, 2,
+		//+Z
+		4, 2, 3
 	};
 
 	// hozzunk létre egy új VBO erőforrás nevet
@@ -158,7 +167,25 @@ void CMyApp::Update( const SUpdateInfo& updateInfo )
 
 	*/
 
-    m_objectWorldTransform = glm::identity<glm::mat4>();
+
+
+	m_originWorldTransform = glm::scale(glm::vec3(0.1, 0.1, 0.1));
+
+	//m_objectWorldTransform = glm::identity<glm::mat4>();
+	//m_objectWorldTransform = glm::translate(glm::vec3(2, -1, 0));
+	//m_objectWorldTransform = glm::scale(glm::vec3(2, 0.5f, 0.25f));
+	//m_objectWorldTransform = glm::rotate(glm::pi<float>() / 8.f, glm::vec3(1, 0, 0));
+	
+	m_objectWorldTransform = glm::rotate(glm::pi<float>() / 4.f, glm::vec3(0, 1, 0)) *
+		glm::translate(glm::vec3(5, 0, 0));
+
+	for (int i = 0; i < 6; i++)
+	{
+		m_objectWorldTransforms[i] = glm::rotate(m_ElapsedTimeInSec, glm::vec3(0, 0, 1)) *
+			glm::translate(glm::vec3(12, 0, 0)) *
+			glm::rotate(glm::two_pi<float>() / 6.f * i + m_ElapsedTimeInSec, glm::vec3(0, 1, 0)) *
+			glm::translate(glm::vec3(5, 0, 0));
+	}
 }
 
 void CMyApp::Render()
@@ -170,25 +197,22 @@ void CMyApp::Render()
 	// shader bekapcsolása 
 	glUseProgram( m_programID );
 
+	// - VAO beállítása 
+	glBindVertexArray(vaoID);
+
+
 	// - Uniform paraméterek
 	// view és projekciós mátrix
 	glUniformMatrix4fv( ul("viewProj"), 1, GL_FALSE, glm::value_ptr( m_camera.GetViewProj() ) );
 
-	// https://registry.khronos.org/OpenGL-Refpages/gl4/html/glUniform.xhtml
-	glUniformMatrix4fv( ul("world"),// erre a helyre töltsünk át adatot 
-						1,			// egy darab mátrixot 
-						GL_FALSE,	// NEM transzponálva 
-						glm::value_ptr( m_objectWorldTransform ) ); // innen olvasva a 16 x sizeof(float)-nyi adatot 
+	glUniformMatrix4fv(ul("world"), 1, GL_FALSE, glm::value_ptr(m_originWorldTransform)); // innen olvasva a 16 x sizeof(float)-nyi adatot 
+	glDrawElements(GL_TRIANGLES, count, GL_UNSIGNED_INT, nullptr);       // hagyjuk nullptr-en! 
 
-	// - VAO beállítása 
-	glBindVertexArray( vaoID );
-	
-	// Rajzolási parancs kiadása 
-	// https://registry.khronos.org/OpenGL-Refpages/gl4/html/glDrawElements.xhtml
-	glDrawElements( GL_TRIANGLES,    // primitív típusa; u.a mint glDrawArrays esetén 
-					count,			 // mennyi indexet rajzoljunk 
-					GL_UNSIGNED_INT, // indexek típusa 
-					nullptr );       // hagyjuk nullptr-en! 
+	for (int i = 0; i < 6; i++)
+	{
+		glUniformMatrix4fv( ul("world"), 1, GL_FALSE, glm::value_ptr( m_objectWorldTransforms[i])); // innen olvasva a 16 x sizeof(float)-nyi adatot 
+		glDrawElements( GL_TRIANGLES, count, GL_UNSIGNED_INT, nullptr );       // hagyjuk nullptr-en! 
+	}
 
 	// shader kikapcsolása 
 	glUseProgram( 0 );

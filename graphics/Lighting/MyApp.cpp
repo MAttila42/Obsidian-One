@@ -282,7 +282,7 @@ void CMyApp::Render()
 	RenderTable();
 	RenderBall();
 	RenderSuzanne();
-	//RenderTest();
+	RenderTest();
 
 	// shader kikapcsolása 
 	glUseProgram( 0 );
