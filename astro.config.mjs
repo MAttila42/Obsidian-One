@@ -1,15 +1,17 @@
 import { defineConfig } from 'astro/config';
 import tailwind from '@astrojs/tailwind';
 import react from '@astrojs/react';
+import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  integrations: [tailwind(), react()],
+  integrations: [tailwind(), react(), sitemap()],
   output: 'static',
   site: 'https://borokahaus.example.com',
   base: '/',
   build: {
-    assets: '_astro'
+    assets: '_astro',
+    format: 'directory'
   },
   vite: {
     css: {
@@ -18,10 +20,16 @@ export default defineConfig({
           additionalData: `@import "./src/styles/variables.scss";`
         }
       }
+    },
+    optimizeDeps: {
+      include: ['@astrojs/react/client.js']
     }
   },
   server: {
     port: 3000,
     host: true
+  },
+  experimental: {
+    assets: true
   }
 });
