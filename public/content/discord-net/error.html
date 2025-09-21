@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hiba bejelentése | Discord.NET Tutorial</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./print.css" media="print">
+</head>
+
+<body onload="contrastCheck()" class="m-0 p-0 font-sans flex flex-col justify-between min-h-100vh">
+  <header>
+    <a class="sr-only focus:not-sr-only" href="#content">Ugrás a tartalomra</a>
+    <nav class="bg-black w-full flex flex-col gap-2 mp-50px mb-2px">
+      <div class="m-2 flex flex-col gap-4">
+        <div class="flex flex-col gap-2 md:flex-row items-center justify-between">
+          <div class="flex flex-col md:flex-row gap-2 md:gap-xl items-center">
+            <a href="./index.html" class="text-2xl text-white">
+              Discord.NET Tutorial
+            </a>
+            <button onclick="contrastToggle()" id="contrastButton" class="px-2 py-1 h-full">
+              Akadálymentes nézet
+            </button>
+          </div>
+          <a href="./error.html" class="text-2xl text-white font-bold">
+            Hiba bejelentése
+          </a>
+        </div>
+        <div class="flex flex-col md:flex-row items-center justify-center gap-1 md:gap-xl">
+          <a href="./create.html" class="text-xl text-white">
+            Bot létrehozása
+          </a>
+          <a href="./first.html" class="text-xl text-white">
+            Első lépések
+          </a>
+          <a href="./commands.html" class="text-xl text-white">
+            Parancsok
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="content" class="w-764px m-auto lt-md:w-100vw">
+    <div class="m-2">
+      <h1 class="title">Hiba bejelentése</h1>
+      <form action="mailto:an.email@somewhere.com" method="post" enctype="text/plain">
+        <label for="subject">Tárgy</label>
+        <input type="text" name="subject" id="subject" class="w-full mb-2" maxlength="80">
+        <label for="body">Tartalom</label>
+        <textarea name="body" id="body" maxlength="1000" class="min-w-full max-w-full min-h-20" placeholder="Kérlek fejtsd ki, hogy hol és mit vettél észre"></textarea>
+        <p>Hiba típusa</p>
+        <input type="radio" name="type" id="text" value="szoveg" required>
+        <label for="text">Szöveg</label>
+        <input type="radio" name="type" id="code" value="kod">
+        <label for="code">Kód</label>
+        <input type="radio" name="type" id="site" value="oldal">
+        <label for="site">Oldal</label>
+        <input type="radio" name="type" id="other" value="egyeb">
+        <label for="other">Egyéb</label>
+        <br class="mb-2">
+        <input type="checkbox" id="acknowledge" name="acknowledge" value="igen" required>
+        <label for="acknowledge">
+          Megértem, hogy az általam bejelentett hiba nem lesz garantáltan kijavítva.
+        </label><br class="mb-8">
+        <div class="flex gap-2 justify-center">
+          <input type="submit" value="Elküld" class="text-lg px-4">
+          <input type="reset" value="Újratölt" class="text-lg px-4">
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="bg-black color-white w-full mt-8">
+    <div class="w-764px m-auto lt-md:w-100vw">
+      <div class="px-2 py-4">
+        <p>
+          A példa projekt elérhető
+          <a class="color-white visited-color-gray" href="https://github.com/14A-MA/DNetTutorial" target="_blank">
+            GitHubon
+          </a>
+        </p>
+        <a class="color-white visited-color-gray" href="#">Ugrás az oldal tetejére</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+
+</html>

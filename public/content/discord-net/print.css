@@ -1,0 +1,12 @@
+header,
+footer,
+video,
+aside,
+details,
+.video {
+	display: none !important;
+}
+
+figure {
+	width: 40%;
+}

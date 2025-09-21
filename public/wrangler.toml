@@ -1,0 +1,6 @@
+name = "elte-projects"
+main = "src/index.js"
+compatibility_date = "2025-09-20"
+
+[site]
+bucket = "./content"

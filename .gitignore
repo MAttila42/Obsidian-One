@@ -8,6 +8,7 @@ package-lock.json
 x64
 *.jar
 .DS_Store
+.wrangler
 
 /prog/People/nbproject/private/
 /prog/People/build/

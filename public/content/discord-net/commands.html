@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parancsok | Discord.NET Tutorial</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./print.css" media="print">
+</head>
+
+<body onload="contrastCheck()" class="m-0 p-0 font-sans flex flex-col justify-between min-h-100vh">
+  <header>
+    <a class="sr-only focus:not-sr-only" href="#content">Ugrás a tartalomra</a>
+    <nav class="bg-black w-full flex flex-col gap-2 mp-50px mb-2px">
+      <div class="m-2 flex flex-col gap-4">
+        <div class="flex flex-col gap-2 md:flex-row items-center justify-between">
+          <div class="flex flex-col md:flex-row gap-2 md:gap-xl items-center">
+            <a href="./index.html" class="text-2xl text-white">
+              Discord.NET Tutorial
+            </a>
+            <button onclick="contrastToggle()" id="contrastButton" class="px-2 py-1 h-full">
+              Akadálymentes nézet
+            </button>
+          </div>
+          <a href="./error.html" class="text-2xl text-white">
+            Hiba bejelentése
+          </a>
+        </div>
+        <div class="flex flex-col md:flex-row items-center justify-center gap-1 md:gap-xl">
+          <a href="./create.html" class="text-xl text-white">
+            Bot létrehozása
+          </a>
+          <a href="./first.html" class="text-xl text-white">
+            Első lépések
+          </a>
+          <a href="./commands.html" class="text-xl text-white font-bold">
+            Parancsok
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="content" class="m-auto w-100vw lg:w-1024px">
+    <article class="m-2 flex flex-col gap-2 lg:flex-row-reverse lg:justify-between">
+      <div>
+        <aside class="bg-black flex flex-col p-4 gap-2">
+          <a href="#first-command">Első parancsunk</a>
+          <a href="#command-groups">Parancs csoportok</a>
+          <a href="#bot-usage">Bot használata</a>
+        </aside>
+      </div>
+      <div class="flex-shrink">
+        <div class="lg:w-160">
+          <h1 class="title text-left">Parancsok</h1>
+          <section id="first-command">
+            <h2>Első parancsunk</h2>
+            <p>A legegyértelműbb kommunikációs forma a <strong>parancsok</strong> használata. Erre a feladatra egy csodálatos <strong>keretrendszer</strong> áll rendelkezésünkre.</p>
+            <p>Hozzunk is létre gyorsan egy mappát a parancsaiknak, abba pedig egy új <cite>C#</cite> fájlt. Próbálgatni a dolgokat én készítek egy <em lang="en">Test</em> parancsot. A <span lang="en">namespace</span>-t annyival módosítom, hogy kövesse a mappastruktúrát.</p>
+            <pre class="of-scroll"><code>using Discord.Interactions;
+
+namespace DNetTutorial.Commands;
+
+// Az InteractionModuleBase-ből örökölünk, hogy a Interactions-ben
+// lévő metódusokat használhassuk.
+public class Test : InteractionModuleBase
+{
+  [RequireOwner] // Hogy csak a tulajdonos használhassa
+  [SlashCommand("test", "Teszt parancs")] // (név, leírás)
+  public async Task Run()
+  {
+    await RespondAsync("Hello World!");
+  }
+}</code></pre>
+            <p>Ezzel egy nagyon egyszerű parancs létre is lett hozva. Most menjünk vissza a kiinduló osztályunkhoz, hogy elkészítsük a logikát, ami meg fogja hívni a megfelelő parancs metódusát.</p>
+            <pre class="of-scroll"><code>using Discord;
+using Discord.Interactions;
+using Discord.WebSocket;
+using Microsoft.Extensions.DependencyInjection; // NuGet-ről telepíteni
+
+namespace DNetTutorial;
+
+public class DNetTutorial
+{
+    private readonly IServiceProvider services;
+
+    public DiscordSocketClient Client { get; }
+    // A Discord Interactions API-val kommunikáló osztály
+    public InteractionService Interaction { get; }
+
+    public DNetTutorial()
+    {
+        Client = new();
+        Interaction = new(Client);
+
+        // Összegyűjtjük a szükséges osztályokat, hogy injektálva
+        // lehessenek. Ez azért hasznos, mert így nem kell mindenhol
+        // újra példányosítani az osztályokat. Az eltárolt értékek is
+        // megmaradnak. A parancsoknál is könnyedén lesznek.
+        this.services = new ServiceCollection()
+            .AddSingleton(Client)
+            .AddSingleton(Interaction)
+            .BuildServiceProvider();
+    }
+
+    public async Task MainAsync()
+    {
+        Client.Log += Log;
+
+        string token = "A.TOKEN.AMIT.KIMÁSOLTÁL";
+
+        await Client.LoginAsync(TokenType.Bot, token);
+        await Client.StartAsync();
+
+        // Minden perjeles parancs használatánál lefut ez a metódus.
+        Client.SlashCommandExecuted += async (interaction) =>
+        {
+            // Itt létrehozunk egy Context-et, amiben eltárol
+            // néhány hasznos információt, amit a parancsok 
+            // használnak/használhatnak.
+            SocketInteractionContext context = new(
+                Client, interaction);
+            // Majd kegyes egszerűséggel futtatjuk a parancsot.
+            await Interaction.ExecuteCommandAsync(
+                context, this.services);
+        };
+
+        // Ha a bot elindult, akkor ez a metódus fog lefutni.
+        Client.Ready += async () =>
+        {
+            // Ez a metódus megkeresi az összes osztály a
+            // projektünkben, ami örökli a korábban a parancsnál
+            // használt ModuleBase osztályt.
+            await Interaction.AddModulesAsync(
+                typeof(DNetTutorial).Assembly, this.services);
+
+            // Az már ismert modulok segítségével regisztráljuk a
+            // létrehozott parancsokat egy általunk kiválasztott
+            // szerverre.
+            // A true azt jelenti, hogy törli azokat a parancsokat,
+            // amiket nem talál meg a modulok között.
+            await Interaction.RegisterCommandsToGuildAsync(
+                712287958274801695, true);
+        };
+
+        await Task.Delay(-1);
+    }
+
+    private Task Log(LogMessage message)
+    {
+        Console.WriteLine(message.ToString());
+        return Task.CompletedTask;
+    }
+}</code></pre>
+            <p>Ezennel el is készült minden, ami a parancs futtatásához szükséges. Innentől akármennyit létrehozhatunk, és biztosak lehetünk benne, hogy regisztrálva lesz, és használható.</p>
+            <p>Ha futtatjuk a <em lang="en">/test</em> parancsot, akkor a botunk válaszol is az előre beállított szöveggel.</p>
+            <figure>
+              <a href="./public/test-command.png">
+                <img src="./public/test-command-thumbnail.png" alt="A /test parancs futtatásának eredménye. A bot kiírta a chatre, hogy Hello World!">
+              </a>
+              <figcaption>
+                A <em lang="en">/test</em> parancs futtatásának eredménye. A bot kiírta a <span lang="en">chat</span>re, hogy <em lang="en">Hello World!</em>
+              </figcaption>
+            </figure>
+          </section>
+          <section id="command-groups">
+            <h2>Parancs csoportok</h2>
+            <p>Az egyszerű parancsok unalmasak. Mi lenne, ha parancs csoportokat csinálnánk? Szerencsére ehhez szinte semmi speciálisat nem kell csinálni. Menjünk vissza a <em lang="en">Test</em> parancsunkhoz és csináljunk belőle <strong>alparancsot</strong>!</p>
+            <pre class="of-scroll"><code>using Discord;
+using Discord.Interactions;
+using Discord.WebSocket;
+
+namespace DNetTutorial.Commands;
+
+[RequireOwner] // Így az összes al-parancsot csak a használhatja
+[Group("test", "Teszt parancsok")] // (név, leírás)
+public class Test : InteractionModuleBase
+{
+    // Ha létrehozunk egy publikusan elérhető property-t, akkor a
+    // DI automatikusan beinjektálja a fő osztályunkban property-k
+    // alapján, ha a név megegyezik. Ebben a példában a kérjük
+    // be, hogy az egyik parancsban kiolvashassunk belőle egy
+    // információt.
+    public DiscordSocketClient Client { get; set;}
+
+    [SlashCommand("hello-world", "Hello World parancs")]
+    public async Task HelloWorld()
+    {
+        await RespondAsync("Hello World!");
+    }
+
+    // A metódus paraméterei a parancsban megadott argumentumok.
+    // A Summary attribútummal felülírhatjuk a paraméterek nevét és
+    // leírását.
+    [SlashCommand("hi", "Üdvözlő parancs")]
+    public async Task Hi(
+        [Summary(name: "Tag", description: "Akit üdvözölünk")]
+        IUser user)
+    {
+        await RespondAsync($"Hello {user.Mention}!");
+    }
+
+    // Most nem számuljuk ki a bot pingjét, hanem csak kipróbáljuk,
+    // hogyan lehet megemlíteni az aktuális felhasználót.
+    [SlashCommand("ping", "Ping parancs")]
+    public async Task Ping()
+    {
+        // A Context változóban találunk jópár hasznos dolgot.
+        await RespondAsync($"Pong! {Context.User.Mention}");
+    }
+
+    [SlashCommand("guild-count", "Szerverek száma, ahol a bot van")]
+    public async Task GuildCount()
+    {
+        await RespondAsync(
+            $"A bot **`{Client.Guilds.Count}`** szerveren van bent."
+        );
+    }
+}</code></pre>
+            <p>Végül nézzük meg <cite>Discord</cite>on, hogy mit alkottunk. A parancsok mind megjelennek ugyan abban a kategóriában.</p>
+            <figure>
+              <a href="./public/commands.png">
+                <img src="./public/commands-thumbnail.png" alt="A Discordon megjelenő parancsok listája.">
+              </a>
+              <figcaption>
+                A <cite>Discord</cite>on megjelenő parancsok listája.
+              </figcaption>
+            </figure>
+            <p>Az egyes parancsokat futtatva pedig ezeket a válaszokat kapjuk:</p>
+            <figure>
+              <a href="./public/ran-commands.png">
+                <img src="./public/ran-commands-thumbnail.png" alt="Képernyőkép a parancsok futtatásakor visszakapott üzenetekről.">
+              </a>
+              <figcaption>
+                Képernyőkép a parancsok futtatásakor visszakapott üzenetekről.
+              </figcaption>
+            </figure>
+            <p>Köszönöm, hogy végigolvastad ezt az egyszerű kis tutorialt! Remélem tanultál valami újat. Ha meglesnéd a kész botot, akkor látogass el <cite lang="en"><a href="https://github.com/14A-MA/DNetTutorial">GitHub Repository</a></cite>jába. További információt a <cite>Discord.NET</cite>-ről a <a href="https://docs.discordnet.dev/">hivatalos oldalukon</a> találsz.</p>
+          </section>
+          <section id="bot-usage">
+            <h2>Bot használata</h2>
+            <p>A bot használatához az alábbi videó nyújt segítséget.</p>
+            <figure class="video">
+              <video src="public/bemutato.mp4" controls poster="public/bemutato-thumbnail.png" class="w-full"></video>
+              <figcaption>
+                <h3 class="mb-0">Teljes szövegű leírás</h3>
+                <p>Alapvetően a Discord botokat nagyon egyszerű használni.</p>
+                <p>Miután be van hívva egy szerverre a botunk, a chaten mindössze a perjel beírásával már fel is dobja a Discord a lehetséges parancsok futtatását.</p>
+                <p>Mi ezek közül a saját botunk parancsaira vagyunk kíváncsi.</p>
+                <p>Ha rákattintunk az ikonunkra, akkor feldobja az összes lehetőséget.</p>
+                <p>Jelenleg a teszt parancsunk áll rendelkezésre, ezen belül négy alparancs.</p>
+                <p>Bármelyiket ki lehet választani, és akkor betölti.</p>
+                <p>Kattintással betöltötte az egészet, de gépelni is tökéletesen megfelel.</p>
+                <p>Most például üzenni fogok EricTheBestnek.</p>
+                <p>A parancsot mindössze az ENTER lenyomásával el lehet küldeni, és meg is kapjuk a választ.</p>
+                <p>Másik parancsot ha futtatni akarok, akkor beírom, TAB lenyomásával kiegészíti, ez is segít, és ez is tökéletesen működik.</p>
+              </figcaption>
+            </figure>
+          </section>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="bg-black color-white w-full mt-8">
+    <div class="w-764px m-auto lt-md:w-100vw">
+      <div class="px-2 py-4">
+        <p>
+          A példa projekt elérhető
+          <a class="color-white visited-color-gray" href="https://github.com/14A-MA/DNetTutorial" target="_blank">
+            GitHubon
+          </a>
+        </p>
+        <a class="color-white visited-color-gray" href="#">Ugrás az oldal tetejére</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+
+</html>
